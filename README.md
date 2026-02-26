@@ -14,6 +14,7 @@ Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo de
 * Darly Ribeiro Paim
 * Erick Alexandre Mariano Lopes da Costa
 * Jefferson Torres do Patrocinio
+* José Carlos Miranda Leite
 * Maria Luisa Resende Greco Madeira Silva
 
 ## Orientador
