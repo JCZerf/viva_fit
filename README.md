@@ -1,4 +1,4 @@
-# TÍTULO DO PROJETO
+# VivaFit
 
 `Análise e Desenvolvimento de Sistemas`
 
