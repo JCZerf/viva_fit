@@ -6,7 +6,7 @@
 
 `Turma 06 - 2026/1 (3º Eixo)`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O VivaFit se destina a ajudar os praticantes de academia a organizar seus treinos e monitorar seu progresso físico. A aplicação possibilitará o planejamento de rotinas de exercícios, o registro de cargas e repetições, bem como a visualização do progresso ao longo do tempo, proporcionando maior controle, motivação e regularidade na prática de atividades físicas. O projeto, em consonância com a ODS 3 - Saúde e Bem-Estar, visa promover hábitos saudáveis por meio do uso acessível da tecnologia.
 
 ## Integrantes
 
