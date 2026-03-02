@@ -1,46 +1,51 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+A prática constante de exercícios físicos é amplamente considerada um dos principais fatores para promover a saúde e prevenir doenças. Contudo, muitas pessoas têm problemas para manter a regularidade nos treinos, estabelecer rotinas apropriadas e monitorar sua evolução física de maneira organizada. Nesse cenário, o progresso das tecnologias móveis cria oportunidades para a criação de soluções digitais que ajudem a organizar e monitorar atividades físicas de forma prática e acessível.
+
+O projeto sugere a criação de um aplicativo móvel destinado à organização de treinos, acompanhamento do progresso físico e planejamento de rotinas de exercícios. A proposta está em conformidade com a `ODS 3 - Saúde e Bem-Estar`, que visa garantir uma vida saudável e promover o bem-estar para todas as pessoas, em todas as idades. O aplicativo visa ajudar na promoção de hábitos saudáveis, oferecendo ferramentas que estimulem a prática constante de atividades físicas.
 
 ## Problema
-Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
 
-Descreva também o contexto em que essa aplicação será usada, se  houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de  fato existir, pois ainda não é a hora de apresentar requisitos  detalhados ou projetos.
+Embora haja uma crescente conscientização sobre a importância da atividade física, muitas pessoas ainda enfrentam desafios para estabelecer uma rotina de treinos consistente.
 
-Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thinking, que permite um olhar de ponta a ponta para o problema.
+Dentre os principais obstáculos, destacam-se:
 
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
+- Falta de um planejamento adequado
+- Inexistência de um registro estruturado de cargas e repetições
+- Complexidade em acompanhar a evolução ao longo do tempo
+
+Essas restrições podem levar à desmotivação, à realização de treinos ineficazes e ao abandono da atividade.
+
+O cenário atual é caracterizado pelo uso constante de aparelhos móveis, principalmente smartphones, que se transformaram em ferramentas comuns no dia a dia das pessoas. Apesar de haver muitas aplicações direcionadas ao segmento fitness, muitos usuários ainda enfrentam problemas de usabilidade, excesso de recursos complexos ou falta de personalização. Portanto, há uma demanda por uma solução móvel simples e intuitiva, voltada para a organização prática do treino e monitoramento do progresso físico.
 
 ## Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
+Criar um aplicativo móvel para a organização de treinos e acompanhamento do progresso físico, com ênfase no planejamento de rotinas, registro de cargas e repetições, além da visualização da evolução progressiva, auxiliando na promoção da saúde e bem-estar, de acordo com a ODS 3.
 
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+Objetivos específicos:
+
+- Examinar os principais desafios que os praticantes de atividades físicas enfrentam ao controlar e organizar seus treinos.
+
+- Criar uma interface de fácil utilização que simplifique o registro de exercícios, cargas e repetições.
+
+- Incorporar recursos que possibilitem o monitoramento visual do progresso físico em perspectiva temporal.
+
+- Identificar oportunidades de melhoria ao avaliar a usabilidade do aplicativo por meio de testes com usuários.
 
 ## Justificativa
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
+A escolha do tema é justificada pela importância social de promover a saúde e incentivar a prática regular de atividades físicas. A ODS 3 enfatiza a relevância de assegurar uma vida saudável e fomentar o bem-estar, com a prática de atividade física sendo um dos pilares essenciais para alcançar essa meta. Nesse contexto, soluções tecnológicas que promovam e estruturem a prática de exercícios físicos podem ter um impacto considerável na melhoria da qualidade de vida das pessoas.
 
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
-
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+Ademais, a criação deste aplicativo permite a aplicação prática de conhecimentos acadêmicos ligados à engenharia de software, design de interfaces e experiência do usuário. Além disso, a proposta possibilita a realização de estudos mais aprofundados sobre a usabilidade e o comportamento do usuário, levando em conta que motivação e constância são elementos fundamentais para o êxito na prática de atividades físicas.
 
 ## Público-Alvo
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações
-hierárquicas, etc.
+A aplicação é direcionada a indivíduos que se exercitam com frequência ou que desejam começar uma rotina de treinos, especialmente aqueles que frequentam academias e praticam exercícios em casa. Em geral, esses usuários têm um conhecimento básico de smartphones e aplicativos móveis, mas nem sempre possuem um entendimento técnico avançado sobre o planejamento de treinos.
 
-Adicione informações sobre o público-alvo por meio de uma descrição textual, diagramas de personas e mapa de stakeholders.
+Estão incluídos entre os perfis identificados:
 
-> **Links Úteis**:
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Como definir o público alvo](https://exame.com/pme/5-dicas-essenciais-para-definir-o-publico-alvo-do-seu-negocio/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+- Estudantes e jovens adultos que desejam organizar e monitorar seu desempenho;
+- Adultos que buscam aprimorar sua forma física e qualidade de vida;
+- Iniciantes que precisam de mais suporte para manter a regularidade nos treinos.
+
+Trata-se de um público que tem acesso constante à tecnologia móvel, valoriza a praticidade, a visualização clara de resultados e ferramentas que ajudem a manter a motivação. A aplicação visa atender a variados níveis de experiência, proporcionando uma solução simples, eficaz e que atende às demandas reais dos usuários.
