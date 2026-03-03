@@ -21,17 +21,17 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
+|Ricardo Oliveira - Analista de TI       | Registrar cargas e repetições em menos de 5 segundos durante o descanso.  | Não perder o ritmo do treino e manter o foco.      |
+|Dayane Menezes - Advogada      | Acessar cronogramas de treinos curtos e eficientes (30-40 min).      | Conciliar a atividade física com prazos judiciais apertados. |
+|Cleverson da Silva - Caminhoneiro      | Visualizar sugestões de exercícios rápidos que podem ser feitos em qualquer lugar.     | Manter a saúde em dia mesmo durante longas viagens na estrada.  |
+|Beatriz Dias - Estagiária     | Receber orientações claras e tutoriais simples sobre como executar cada exercício.    | Evitar lesões por inexperiência e ganhar confiança na academia.  |
+|Juliana Martins - Médica     | Adaptar meu plano de treino conforme a disponibilidade da minha agenda de plantões.    | Manter a constância sem o estresse de seguir horários fixos.    |
+|Sebastião de Assis - Eletricista    | Monitorar meu progresso físico e de saúde de forma visual e simplificada.    | Sentir-me motivado ao ver que minha condição física está melhorando.   |
+|Ricardo Oliveira - Analista de TI  | Visualizar gráficos de linha detalhados sobre minha evolução de força por grupamento muscular. | Analisar meu desempenho técnico e superar platôs de resultados. |
+|Dayane Menezes - Advogada      | Registrar meu peso e medidas antropométricas periodicamente.    | Acompanhar a perda de peso e a redução de medidas de forma organizada.  |   
+|Administrador | Gerenciar o banco de dados de exercícios, adicionando novas modalidades e vídeos explicativos.  | Manter o catálogo do aplicativo atualizado e útil para todos os níveis de usuários. |
+|Administrador  | Extrair relatórios de engajamento e frequência dos usuários por faixa etária e localização. | Identificar perfis que precisam de mais incentivo e melhorar as funcionalidades do app.|
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-> **Links Úteis**:
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-> - [User Stories: requisitos que humanos entendem](https://www.luiztools.com.br/post/user-stories-descricao-de-requisitos-que-humanos-entendem/)
-> - [Histórias de Usuários: mais exemplos](https://www.reqview.com/doc/user-stories-example.html)
-> - [9 Common User Story Mistakes](https://airfocus.com/blog/user-story-mistakes/)
 
 ## Modelagem do Processo de Negócio 
 
