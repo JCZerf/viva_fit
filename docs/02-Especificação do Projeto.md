@@ -37,21 +37,128 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ### Análise da Situação Atual
 
-Apresente aqui os problemas existentes que viabilizam sua proposta. Apresente o modelo do sistema como ele funciona hoje. Caso sua proposta seja inovadora e não existam processos claramente definidos, apresente como as tarefas que o seu sistema pretende implementar são executadas atualmente, mesmo que não se utilize tecnologia computacional. 
+Atualmente, a maioria dos praticantes de academia gerencia seus treinos de forma manual e descentralizada, utilizando cadernos físicos, planilhas eletrônicas, aplicativos genéricos de notas ou até mesmo a memória. Esse modelo apresenta diversos problemas que dificultam a evolução e a consistência dos treinos:
+
+**Registro de Treinos:** Os usuários anotam cargas e repetições em cadernos ou no próprio celular usando aplicativos de notas básicos. Esse processo é lento, desorganizado e não oferece visualização clara do progresso ao longo do tempo. Profissionais como Ricardo (Analista de TI) perdem tempo precioso durante o descanso entre séries tentando registrar os dados de forma eficiente.
+
+**Planejamento de Rotinas:** A elaboração de cronogramas de treino geralmente depende de planilhas complexas fornecidas por personal trainers ou impressas em papel. Usuários com agendas imprevisíveis, como Dayane (Advogada) e Juliana (Médica), enfrentam dificuldade em adaptar esses planos fixos às suas rotinas variáveis, resultando em abandono ou inconsistência nos treinos.
+
+**Acompanhamento de Progresso:** A visualização da evolução física (peso, medidas, força) é praticamente inexistente ou depende de gráficos feitos manualmente em planilhas. Usuários como Sebastião (Eletricista) têm dificuldade em perceber sua própria evolução, o que impacta negativamente a motivação para continuar.
+
+**Orientação sobre Exercícios:** Iniciantes como Beatriz (Estagiária) dependem exclusivamente de instrutores presenciais para aprender a execução correta dos exercícios. Não há acesso fácil a tutoriais ou demonstrações visuais durante o treino, aumentando o risco de lesões por técnica inadequada.
+
+**Adaptação para Diferentes Contextos:** Profissionais com rotinas atípicas, como Cleverson (Caminhoneiro), não possuem ferramentas que sugiram exercícios alternativos para ambientes fora da academia, limitando a prática de atividades físicas durante viagens ou deslocamentos.
+
+Essa fragmentação de ferramentas e a falta de integração entre planejamento, execução e acompanhamento de treinos criam barreiras significativas para que os usuários mantenham regularidade, visualizem resultados concretos e se sintam motivados a persistir em seus objetivos de saúde e bem-estar. 
 
 ### Descrição Geral da Proposta
 
-Apresente aqui uma descrição da sua proposta abordando seus limites e suas ligações com as estratégias e objetivos do negócio. Apresente aqui as oportunidades de melhorias.
+O **VivaFit** propõe uma solução integrada e acessível para o gerenciamento completo de treinos de academia, consolidando em uma única aplicação móvel as funcionalidades de planejamento, registro, acompanhamento e orientação de atividades físicas. A proposta visa eliminar as barreiras identificadas na situação atual, oferecendo uma experiência fluida e motivadora para praticantes de todos os níveis de experiência.
 
-### Processo 1 – NOME DO PROCESSO
+**Escopo e Funcionalidades Principais:**
 
-Apresente aqui o nome e as oportunidades de melhorias para o processo 1. Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN. 
+A aplicação permitirá que os usuários:
+- Registrem rapidamente cargas, repetições e séries durante o treino (em menos de 5 segundos)
+- Planejem rotinas de exercícios personalizadas e adaptáveis a diferentes contextos (academia, casa, viagem)
+- Acompanhem sua evolução através de gráficos visuais detalhados de peso, medidas e força por grupamento muscular
+- Acessem tutoriais e orientações sobre a execução correta de exercícios
+- Adaptem seus planos de treino conforme disponibilidade e mudanças na rotina
+
+**Alinhamento com Objetivos de Negócio e ODS 3:**
+
+O VivaFit está diretamente alinhado com a ODS 3 (Saúde e Bem-Estar) da ONU, promovendo a prática regular de atividades físicas através da democratização do acesso a ferramentas de planejamento e monitoramento. A solução atende a uma demanda crescente por autonomia no gerenciamento da saúde pessoal, especialmente relevante em um contexto pós-pandêmico onde a busca por hábitos saudáveis se intensificou.
+
+**Oportunidades de Melhoria:**
+
+1. **Redução de Fricção no Registro:** Eliminar o tempo perdido com anotações manuais, permitindo registro ultrarrápido de dados durante o treino
+2. **Visualização de Progresso:** Substituir planilhas complexas por dashboards intuitivos com gráficos automáticos de evolução
+3. **Acessibilidade de Conhecimento:** Democratizar o acesso a orientações técnicas sobre exercícios, reduzindo a dependência de instrutores presenciais
+4. **Flexibilidade de Rotina:** Permitir adaptação dinâmica de treinos para diferentes perfis (profissionais com horários irregulares, viajantes, iniciantes)
+5. **Motivação Contínua:** Criar um ciclo de feedback visual que mantenha os usuários engajados ao verem resultados concretos
+
+**Limites da Solução:**
+
+- A aplicação não substitui a orientação de profissionais de educação física para prescrição inicial de treinos ou necessidades específicas de reabilitação
+- Não contempla funcionalidades de nutrição ou acompanhamento médico especializado
+- Depende de autogestão e disciplina do usuário para inserção consistente de dados
+- Versão inicial focará em treinos de musculação e exercícios funcionais, não incluindo modalidades específicas como natação, lutas ou esportes coletivos
+
+A proposta representa uma evolução significativa em relação aos métodos tradicionais, integrando tecnologia móvel acessível com as necessidades práticas dos praticantes de academia contemporâneos.
+
+### Processo 1 – REGISTRO E EXECUÇÃO DE TREINO
+
+Este processo representa o fluxo completo de uma sessão de treino, desde o início até o registro final dos dados de desempenho. É o processo central da aplicação, executado diariamente pelos usuários.
+
+**Fluxo do Processo:**
+
+1. **Início:** Usuário acessa o aplicativo e seleciona "Iniciar Treino"
+2. **Selecionar Plano de Treino:** Sistema apresenta os treinos programados para o dia (Treino A, B, C, etc.)
+3. **Decisão:** Usuário escolhe seguir o treino programado ou criar treino livre
+   - Se programado: Sistema carrega exercícios pré-definidos
+   - Se livre: Usuário seleciona exercícios manualmente do catálogo
+4. **Executar Série:** Para cada exercício:
+   - Sistema exibe nome, grupo muscular e tutorial (se solicitado)
+   - Usuário executa a série
+   - Usuário registra: carga utilizada, número de repetições, observações
+5. **Decisão:** Há mais séries/exercícios?
+   - Se sim: Retorna ao passo 4
+   - Se não: Avança para finalização
+6. **Finalizar Treino:** Sistema registra data/hora, duração total e calcula volume de treino
+7. **Feedback Visual:** Sistema exibe resumo da sessão e atualiza gráficos de progresso
+8. **Fim:** Dados salvos no histórico do usuário
+
+**Oportunidades de Melhoria:**
+
+- **Velocidade de Registro:** Reduzir de ~30 segundos (método manual) para menos de 5 segundos por série
+- **Precisão de Dados:** Eliminar erros de transcrição comuns em anotações manuais
+- **Contexto em Tempo Real:** Mostrar carga/repetições da última sessão para comparação imediata
+- **Adaptação Dinâmica:** Permitir substituição de exercícios durante o treino (equipamento ocupado, lesão, etc.)
+- **Gamificação:** Notificações de conquistas ao superar recordes pessoais
 
 ![Processo 1](img/02-bpmn-proc1.png)
 
-### Processo 2 – NOME DO PROCESSO
+### Processo 2 – PLANEJAMENTO E ADAPTAÇÃO DE ROTINA DE TREINO
 
-Apresente aqui o nome e as oportunidades de melhorias para o processo 2. Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN.
+Este processo descreve como os usuários criam, personalizam e adaptam suas rotinas de treino semanais/mensais, garantindo flexibilidade para diferentes perfis e agendas.
+
+**Fluxo do Processo:**
+
+1. **Início:** Usuário acessa "Meus Planos de Treino"
+2. **Decisão:** Criar novo plano ou editar existente?
+   - Se novo: Sistema solicita informações (objetivo, dias disponíveis, nível de experiência)
+   - Se editar: Sistema carrega plano selecionado
+3. **Definir Parâmetros:**
+   - Objetivo (hipertrofia, emagrecimento, condicionamento, força)
+   - Frequência semanal (3x, 4x, 5x, 6x)
+   - Duração estimada por sessão (30-40 min, 60 min, 90+ min)
+   - Divisão muscular (ABC, ABCD, Push-Pull-Legs, Full Body, etc.)
+4. **Sistema Sugere Template:** Baseado nos parâmetros, sistema oferece modelos prontos
+5. **Decisão:** Aceitar template ou personalizar?
+   - Se aceitar: Avança para passo 7
+   - Se personalizar: Prossegue para passo 6
+6. **Personalizar Treino:**
+   - Adicionar/remover exercícios do catálogo
+   - Ajustar séries, repetições, descanso
+   - Reorganizar ordem dos exercícios (arrastar e soltar)
+   - Adicionar observações/lembretes
+7. **Validação:** Sistema verifica:
+   - Equilíbrio entre grupos musculares
+   - Tempo estimado vs. disponibilidade declarada
+   - Compatibilidade com nível de experiência
+8. **Decisão:** Validação aprovada?
+   - Se não: Sistema exibe alertas/sugestões e retorna ao passo 6
+   - Se sim: Avança para passo 9
+9. **Ativar Plano:** Usuário define data de início e sistema agenda treinos no calendário
+10. **Notificações:** Sistema configura lembretes para dias de treino
+11. **Fim:** Plano salvo e ativo
+
+**Oportunidades de Melhoria:**
+
+- **Automação Inteligente:** Templates predefinidos eliminam necessidade de criar do zero (economia de 60-90 minutos)
+- **Flexibilidade:** Troca de dias/exercícios em tempo real sem recriar todo o plano
+- **Adaptação Contextual:** Sugestões automáticas para treinos em casa, hotel ou com equipamentos limitados (atende Cleverson - Caminhoneiro)
+- **Progressão Automática:** Sistema sugere aumento de cargas baseado em desempenho histórico
+- **Acessibilidade:** Interface visual simplificada para iniciantes (atende Beatriz - Estagiária)
 
 ![Processo 2](img/02-bpmn-proc2.png)
 
@@ -66,36 +173,42 @@ Obs.: todas as informações para gerar os indicadores devem estar no diagrama d
 
 ## Requisitos
 
-As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, aplicar uma técnica de priorização de requisitos e detalhar como a técnica foi aplicada.
+As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, foi aplicada a técnica **MoSCoW** (Must have, Should have, Could have, Won't have), adaptada para as categorias ALTA, MÉDIA e BAIXA, considerando:
+- **ALTA:** Funcionalidades essenciais para o MVP, sem as quais o aplicativo não cumpre seu propósito básico
+- **MÉDIA:** Funcionalidades importantes que agregam valor significativo à experiência do usuário
+- **BAIXA:** Funcionalidades desejáveis que podem ser implementadas em versões futuras
+
+A priorização considerou o prazo de desenvolvimento (3 meses), a equipe disponível (6 integrantes) e a viabilidade técnica para um projeto acadêmico.
 
 ### Requisitos Funcionais
 
-|ID    | Descrição do Requisito  | Prioridade |
-|------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | 
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA |
+|ID    | Descrição do Requisito  | Prioridade | Persona Atendida |
+|------|-------------------------|------------|------------------|
+|RF-001| O sistema deve permitir que o usuário realize cadastro com e-mail e senha | ALTA | Todas |
+|RF-002| O sistema deve permitir que o usuário faça login e logout da aplicação | ALTA | Todas |
+|RF-003| O sistema deve permitir criar um plano de treino personalizado definindo exercícios, séries e repetições | ALTA | Dayane, Juliana |
+|RF-004| O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos | ALTA | Ricardo |
+|RF-005| O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas | ALTA | Sebastião, Ricardo |
+|RF-006| O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica | MÉDIA | Beatriz |
+|RF-007| O sistema deve permitir visualizar gráfico de evolução de carga por exercício ao longo do tempo | MÉDIA | Ricardo, Sebastião |
+|RF-008| O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista | MÉDIA | Dayane |
+|RF-009| O sistema deve permitir editar ou substituir exercícios durante a execução do treino | MÉDIA | Juliana, Cleverson |
+|RF-010| O sistema deve incluir cronômetro de descanso entre séries com notificação sonora | BAIXA | Ricardo |
+|RF-011| O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto | BAIXA | Beatriz |
+|RF-012| O sistema deve permitir duplicar um plano de treino existente para criar variações | BAIXA | Juliana |
+|RF-013| O sistema deve permitir ao administrador adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | BAIXA | Administrador |
+|RF-014| O sistema deve permitir ao administrador visualizar relatório básico com número total de usuários cadastrados e treinos registrados | BAIXA | Administrador |
 
 ### Requisitos não Funcionais
 
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
-
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
+|ID     | Descrição do Requisito  |Prioridade | Justificativa |
+|-------|-------------------------|-----------|---------------|
+|RNF-001| O sistema deve ser responsivo e funcionar em dispositivos móveis Android e iOS | ALTA | Aplicação mobile-first para uso na academia |
+|RNF-002| O sistema deve armazenar dados localmente no dispositivo do usuário | ALTA | Funcionar offline e garantir acesso durante treinos |
+|RNF-003| A interface de registro de exercícios deve permitir entrada de dados em no máximo 5 segundos | ALTA | Atender requisito crítico de velocidade (Ricardo) |
+|RNF-004| O sistema deve utilizar paleta de cores com bom contraste para facilitar leitura em ambientes claros (academia) | MÉDIA | Usabilidade em diferentes condições de iluminação |
+|RNF-005| O sistema deve manter o desempenho estável com até 500 exercícios cadastrados no histórico | MÉDIA | Garantir performance com uso prolongado |
+|RNF-006| O sistema deve seguir diretrizes de acessibilidade básica (WCAG 2.1 nível A) | BAIXA | Inclusão de usuários com diferentes necessidades | 
 
 ## Restrições
 
