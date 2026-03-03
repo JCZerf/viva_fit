@@ -214,16 +214,13 @@ A priorização considerou o prazo de desenvolvimento (3 meses), a equipe dispon
 
 O projeto está restrito pelos itens apresentados na tabela a seguir.
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+| ID | Restrição |
+|----|------------|
+| R-01 | O projeto deverá ser entregue até o final do semestre letivo. |
+| R-02 | Não será desenvolvido módulo de backend, devendo o sistema funcionar apenas com armazenamento local no dispositivo. |
+| R-03 | O projeto contará com equipe composta por 6 integrantes. |
+| R-05 | A aplicação será desenvolvida exclusivamente para ambiente mobile, não contemplando versão web nesta etapa. |
 
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
-
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
 
 ## Diagrama de Casos de Uso
 
@@ -268,18 +265,12 @@ O cronograma seguirá uma ordem organizada, onde uma fase só começa depois que
 
 Com essa organização, o projeto pode avançar de forma mais controlada, evitando improvisações e retrabalho.
 
-![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
-
-![Gráfico de Gantt](img/02-grafico-gantt.png)
-
 ## Gerenciamento de Equipe
 
 A equipe será organizada com divisão clara de funções, como desenvolvimento, design, documentação e testes. Essa divisão facilita o acompanhamento das tarefas e melhora a produtividade. Reuniões periódicas e atualizações sobre o andamento das atividades ajudarão a manter o controle do progresso.
 
-![Simple Project Timeline](img/02-project-timeline.png)
 
 ## Gestão de Orçamento
 
 O processo de determinar o orçamento do projeto é uma tarefa que depende, além dos produtos (saídas) dos processos anteriores do gerenciamento de custos, também de produtos oferecidos por outros processos de gerenciamento, como o escopo e o tempo.
 
-![Orçamento](img/02-orcamento.png)
