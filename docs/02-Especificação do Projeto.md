@@ -254,21 +254,27 @@ A matriz deve contemplar todos os elementos relevantes que fazem parte do sistem
 
 # Gerenciamento de Projeto
 
-De acordo com o PMBoK v6 as dez áreas que constituem os pilares para gerenciar projetos, e que caracterizam a multidisciplinaridade envolvida, são: Integração, Escopo, Cronograma (Tempo), Custos, Qualidade, Recursos, Comunicações, Riscos, Aquisições, Partes Interessadas. Para desenvolver projetos um profissional deve se preocupar em gerenciar todas essas dez áreas. Elas se complementam e se relacionam, de tal forma que não se deve apenas examinar uma área de forma estanque. É preciso considerar, por exemplo, que as áreas de Escopo, Cronograma e Custos estão muito relacionadas. Assim, se eu amplio o escopo de um projeto eu posso afetar seu cronograma e seus custos.
+O desenvolvimento do aplicativo de organização de treinos será conduzido de forma planejada, com definição clara das etapas, responsabilidades e objetivos. O foco principal é garantir que o sistema seja entregue dentro do prazo, com qualidade e atendendo à proposta inicial.
+
+O projeto envolve a definição do escopo (o que o aplicativo terá), o planejamento do cronograma, a organização da equipe, o controle de possíveis custos e a análise de riscos. Essas áreas estão diretamente relacionadas. Caso novas funcionalidades sejam incluídas, como relatórios mais completos ou integração com outros dispositivos, isso poderá impactar o tempo de desenvolvimento e o esforço necessário.
+
+O aplicativo tem como objetivo auxiliar na organização de rotinas de exercícios e no acompanhamento da evolução física dos usuários, incentivando hábitos saudáveis e contribuindo para a promoção da saúde e do bem-estar, em alinhamento com a ODS 3.
 
 ## Gerenciamento de Tempo
 
-Com diagramas bem organizados que permitem gerenciar o tempo nos projetos, o gerente de projetos agenda e coordena tarefas dentro de um projeto para estimar o tempo necessário de conclusão.
+O projeto será dividido em etapas claras: levantamento de requisitos, definição das funcionalidades, desenvolvimento, testes e ajustes finais.
+
+O cronograma seguirá uma ordem organizada, onde uma fase só começa depois que a anterior for concluída. Isso facilita o acompanhamento das atividades e ajuda a perceber possíveis atrasos.
+
+Com essa organização, o projeto pode avançar de forma mais controlada, evitando improvisações e retrabalho.
 
 ![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
-
-O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utilizada para controlar e gerenciar o cronograma de atividades de um projeto. Com ele, é possível listar tudo que precisa ser feito para colocar o projeto em prática, dividir em atividades e estimar o tempo necessário para executá-las.
 
 ![Gráfico de Gantt](img/02-grafico-gantt.png)
 
 ## Gerenciamento de Equipe
 
-O gerenciamento adequado de tarefas contribuirá para que o projeto alcance altos níveis de produtividade. Por isso, é fundamental que ocorra a gestão de tarefas e de pessoas, de modo que os times envolvidos no projeto possam ser facilmente gerenciados. 
+A equipe será organizada com divisão clara de funções, como desenvolvimento, design, documentação e testes. Essa divisão facilita o acompanhamento das tarefas e melhora a produtividade. Reuniões periódicas e atualizações sobre o andamento das atividades ajudarão a manter o controle do progresso.
 
 ![Simple Project Timeline](img/02-project-timeline.png)
 
