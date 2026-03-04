@@ -164,12 +164,19 @@ Este processo descreve como os usuários criam, personalizam e adaptam suas roti
 
 ## Indicadores de Desempenho
 
-Apresente aqui os principais indicadores de desempenho e algumas metas para o processo. Atenção: as informações necessárias para gerar os indicadores devem estar contempladas no diagrama de classe. Colocar no mínimo 5 indicadores. 
+Para acompanhar a eficácia do VivaFit, foram definidos indicadores alinhados aos processos de registro de treino, planejamento e evolução do usuário. As métricas abaixo utilizam dados que serão armazenados nas entidades de usuário, treino, sessão, exercício, série, plano e registros corporais, garantindo viabilidade no diagrama de classes.
 
-Usar o seguinte modelo: 
+| Indicador | Objetivos | Descrição | Cálculo | Fonte dados | Perspectiva |
+|-----------|-----------|-----------|---------|-------------|-------------|
+| Tempo médio de registro por série | Medir a eficiência do registro durante o treino | Tempo médio, em segundos, entre abrir o registro e salvar a série | Soma do tempo de registro das séries / Total de séries registradas | Tabela Série, Tabela Registro de Série | Processos internos |
+| Taxa de conclusão de treinos | Avaliar a consistência na execução dos treinos iniciados | Percentual de treinos iniciados que foram finalizados | (Treinos finalizados / Treinos iniciados) × 100 | Tabela Sessão de Treino | Processos internos |
+| Frequência semanal de treino | Medir regularidade de uso do app | Média de sessões concluídas por usuário na semana | Total de sessões concluídas na semana / Nº de usuários ativos na semana | Tabela Sessão de Treino, Tabela Usuário | Clientes |
+| Aderência ao plano | Verificar aderência ao planejamento proposto | Percentual de exercícios planejados que foram executados | (Exercícios do plano executados / Exercícios planejados) × 100 | Tabela Plano de Treino, Tabela Exercício, Tabela Sessão de Treino | Processos internos |
+| Evolução de carga por exercício | Avaliar progresso de força ao longo do tempo | Percentual médio de aumento de carga por exercício em 4 semanas | ((Carga média semana 4 − Carga média semana 1) / Carga média semana 1) × 100 | Tabela Registro de Série, Tabela Exercício | Crescimento e aprendizado |
+| Atualização de medidas corporais | Medir engajamento com o acompanhamento físico | Percentual de usuários com registro de peso/medidas no mês | (Usuários com registro corporal no mês / Total de usuários ativos no mês) × 100 | Tabela Registro Corporal, Tabela Usuário | Clientes |
 
-![Indicadores de Desempenho](img/02-indic-desemp.png)
-Obs.: todas as informações para gerar os indicadores devem estar no diagrama de classe a ser apresentado a posteriori. 
+
+Obs.: todas as informações para gerar os indicadores devem estar no diagrama de classe a ser apresentado a posteriori.
 
 ## Requisitos
 
