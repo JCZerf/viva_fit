@@ -174,7 +174,7 @@ Para acompanhar a eficácia do VivaFit, foram definidos indicadores alinhados ao
 | Aderência ao plano | Verificar aderência ao planejamento proposto | Percentual de exercícios planejados que foram executados | (Exercícios do plano executados / Exercícios planejados) × 100 | Tabela Plano de Treino, Tabela Exercício, Tabela Sessão de Treino | Processos internos |
 | Evolução de carga por exercício | Avaliar progresso de força ao longo do tempo | Percentual médio de aumento de carga por exercício em 4 semanas | ((Carga média semana 4 − Carga média semana 1) / Carga média semana 1) × 100 | Tabela Registro de Série, Tabela Exercício | Crescimento e aprendizado |
 | Atualização de medidas corporais | Medir engajamento com o acompanhamento físico | Percentual de usuários com registro de peso/medidas no mês | (Usuários com registro corporal no mês / Total de usuários ativos no mês) × 100 | Tabela Registro Corporal, Tabela Usuário | Clientes |
-
+| Retenção de 30 dias | Avaliar permanência de usuários após cadastro | Percentual de usuários que treinam 30 dias após cadastro | (Usuários com ≥ 1 treino após 30 dias / Usuários cadastrados há 30 dias) × 100 | Tabela Usuário, Tabela Sessão de Treino | Crescimento e processos internos |
 
 Obs.: todas as informações para gerar os indicadores devem estar no diagrama de classe a ser apresentado a posteriori.
 
