@@ -233,18 +233,10 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 O diagrama de casos de uso será elaborado para ilustrar as interações entre as personas e o sistema da VivaFit. Cada persona terá casos de uso específicos que refletem suas necessidades e interações com o sistema. 
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Casos de Uso”.
-
-# Diagrama Gráfico
 
 ![Diagrama de caso de uso](img/UseCase_Diagram_VivaFit.jpg)
 
-> **Links Úteis**:
-> - [Criando Casos de Uso](https://www.ibm.com/docs/pt-br/elm/6.0?topic=requirements-creating-use-cases)
-> - [Como Criar Diagrama de Caso de Uso: Tutorial Passo a Passo](https://gitmind.com/pt/fazer-diagrama-de-caso-uso.html/)
-> - [Lucidchart](https://www.lucidchart.com/)
-> - [Astah](https://astah.net/)
-> - [Diagrams](https://app.diagrams.net/)
+
 
 # Matriz de Rastreabilidade
 
