@@ -239,7 +239,7 @@ Usuário — persona principal (Ricardo, Dayane, Beatriz, Juliana, Cleverson, Se
 
 Administrador — ator secundário com acesso ao catálogo e relatórios
 
-![Diagrama de caso de uso](img/UseCase_Diagram_VivaFit.jpg)
+![Diagrama de caso de uso](img/UseCase_Diagram_VivaFitV2.png)
 
 
 
