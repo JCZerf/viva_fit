@@ -233,7 +233,7 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 O diagrama de casos de uso será elaborado para ilustrar as interações entre as personas e o sistema da VivaFit. Cada persona terá casos de uso específicos que refletem suas necessidades e interações com o sistema. 
 
-### Atores identificados:
+Atores identificados:
 
 Usuário — persona principal (Ricardo, Dayane, Beatriz, Juliana, Cleverson, Sebastião)
 Administrador — ator secundário com acesso ao catálogo e relatórios
