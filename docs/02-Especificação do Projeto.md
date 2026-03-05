@@ -231,9 +231,11 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 ## Diagrama de Casos de Uso
 
-O diagrama de casos de uso é o próximo passo após a elicitação de requisitos, que utiliza um modelo gráfico e uma tabela com as descrições sucintas dos casos de uso e dos atores. Ele contempla a fronteira do sistema e o detalhamento dos requisitos funcionais com a indicação dos atores, casos de uso e seus relacionamentos. 
+O diagrama de casos de uso será elaborado para ilustrar as interações entre as personas e o sistema da VivaFit. Cada persona terá casos de uso específicos que refletem suas necessidades e interações com o sistema. 
 
 As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Casos de Uso”.
+
+# Diagrama Gráfico
 
 ![Diagrama de caso de uso](img/UseCase_Diagram_VivaFit.jpg)
 
