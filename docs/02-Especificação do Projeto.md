@@ -1,10 +1,9 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
+Esta seção apresenta a definição do problema e a proposta de solução do projeto a partir da perspectiva dos usuários. Para isso, são utilizadas técnicas de análise e especificação de requisitos que permitem compreender as necessidades dos diferentes perfis de usuários e traduzi-las em funcionalidades para o sistema.
 
-Definição do problema e ideia de solução a partir da perspectiva do usuário. É composta pela definição do  diagrama de personas, histórias de usuários, requisitos funcionais e não funcionais além das restrições do projeto.
+Nesta parte do documento são apresentados as **personas**, as **histórias de usuários**, os **requisitos funcionais e não funcionais** e as **restrições do projeto**, elementos fundamentais para estruturar as funcionalidades e limitações da solução proposta. Complementando essa etapa de especificação, a seção também inclui a **modelagem dos processos de negócio**, os **indicadores de desempenho**, o **diagrama de casos de uso** e a **matriz de rastreabilidade**. Essas ferramentas auxiliam na organização, compreensão e validação das funcionalidades do sistema, permitindo estruturar de forma clara como o aplicativo atenderá às necessidades dos usuários e garantindo o alinhamento entre o problema identificado, os requisitos definidos e a solução proposta.
 
-Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
 
 ## Personas
 
@@ -21,13 +20,13 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Ricardo Oliveira - Analista de TI       | Registrar cargas e repetições em menos de 5 segundos durante o descanso.  | Não perder o ritmo do treino e manter o foco.      |
+|Ricardo Oliveira - Analista de Sistemas       | Registrar cargas e repetições em menos de 5 segundos durante o descanso.  | Não perder o ritmo do treino e manter o foco.      |
 |Dayane Menezes - Advogada      | Acessar cronogramas de treinos curtos e eficientes (30-40 min).      | Conciliar a atividade física com prazos judiciais apertados. |
 |Cleverson da Silva - Caminhoneiro      | Visualizar sugestões de exercícios rápidos que podem ser feitos em qualquer lugar.     | Manter a saúde em dia mesmo durante longas viagens na estrada.  |
 |Beatriz Dias - Estagiária     | Receber orientações claras e tutoriais simples sobre como executar cada exercício.    | Evitar lesões por inexperiência e ganhar confiança na academia.  |
 |Juliana Martins - Médica     | Adaptar meu plano de treino conforme a disponibilidade da minha agenda de plantões.    | Manter a constância sem o estresse de seguir horários fixos.    |
 |Sebastião de Assis - Eletricista    | Monitorar meu progresso físico e de saúde de forma visual e simplificada.    | Sentir-me motivado ao ver que minha condição física está melhorando.   |
-|Ricardo Oliveira - Analista de TI  | Visualizar gráficos de linha detalhados sobre minha evolução de força por grupamento muscular. | Analisar meu desempenho técnico e superar platôs de resultados. |
+|Ricardo Oliveira - Analista de Sistemas  | Visualizar gráficos de linha detalhados sobre minha evolução de força por grupamento muscular. | Analisar meu desempenho técnico e superar platôs de resultados. |
 |Dayane Menezes - Advogada      | Registrar meu peso e medidas antropométricas periodicamente.    | Acompanhar a perda de peso e a redução de medidas de forma organizada.  |   
 |Administrador | Gerenciar o banco de dados de exercícios, adicionando novas modalidades e vídeos explicativos.  | Manter o catálogo do aplicativo atualizado e útil para todos os níveis de usuários. |
 |Administrador  | Extrair relatórios de engajamento e frequência dos usuários por faixa etária e localização. | Identificar perfis que precisam de mais incentivo e melhorar as funcionalidades do app.|
@@ -245,7 +244,7 @@ Administrador — ator secundário com acesso ao catálogo e relatórios
 
 # Matriz de Rastreabilidade
 
-![Matriz de Rastreabilidade Viva Fit](docs/img/Matriz_Rastreabilidade_VivaFit.jpg)
+![Matriz de Rastreabilidade Viva Fit](img/Matriz_Rastreabilidade_VivaFit.jpg)
 
 
 # Gerenciamento de Projeto
