@@ -249,26 +249,41 @@ Administrador — ator secundário com acesso ao catálogo e relatórios
 
 # Gerenciamento de Projeto
 
-O desenvolvimento do aplicativo de organização de treinos será conduzido de forma planejada, com definição clara das etapas, responsabilidades e objetivos. O foco principal é garantir que o sistema seja entregue dentro do prazo, com qualidade e atendendo à proposta inicial.
+O gerenciamento do projeto do aplicativo VivaFit será realizado de forma organizada, com definição das etapas, responsabilidades e objetivos de cada fase. O projeto inicia com o levantamento de requisitos e definição do problema, seguido pelo desenvolvimento das funcionalidades do aplicativo.
 
-O projeto envolve a definição do escopo (o que o aplicativo terá), o planejamento do cronograma, a organização da equipe, o controle de possíveis custos e a análise de riscos. Essas áreas estão diretamente relacionadas. Caso novas funcionalidades sejam incluídas, como relatórios mais completos ou integração com outros dispositivos, isso poderá impactar o tempo de desenvolvimento e o esforço necessário.
+Durante o desenvolvimento, são realizados o planejamento e a execução de testes de funcionalidades e usabilidade, permitindo validar o funcionamento do sistema e identificar possíveis melhorias. Por fim, são feitas as considerações finais e a preparação da entrega do projeto.
 
-O aplicativo tem como objetivo auxiliar na organização de rotinas de exercícios e no acompanhamento da evolução física dos usuários, incentivando hábitos saudáveis e contribuindo para a promoção da saúde e do bem-estar, em alinhamento com a ODS 3.
+O aplicativo tem como objetivo auxiliar na organização de rotinas de exercícios e no acompanhamento da evolução física dos usuários, incentivando hábitos saudáveis e contribuindo para a promoção da saúde e do bem-estar, em alinhamento com o Objetivo de Desenvolvimento Sustentável 3 (ODS 3).
+
 
 ## Gerenciamento de Tempo
 
-O projeto será dividido em etapas claras: levantamento de requisitos, definição das funcionalidades, desenvolvimento, testes e ajustes finais.
+O gerenciamento de tempo do projeto foi definido a partir de um cronograma que organiza as principais etapas de desenvolvimento do aplicativo VivaFit. O projeto inicia com o levantamento de requisitos e definição do problema, etapa responsável por identificar as necessidades dos usuários e estabelecer o escopo do sistema.
 
-O cronograma seguirá uma ordem organizada, onde uma fase só começa depois que a anterior for concluída. Isso facilita o acompanhamento das atividades e ajuda a perceber possíveis atrasos.
+Em seguida ocorre a programação das funcionalidades do aplicativo, fase mais extensa do projeto. Durante esse período também são realizados o planejamento e a execução dos testes de funcionalidades e usabilidade, que acontecem em paralelo ao desenvolvimento para garantir a qualidade do sistema.
 
-Com essa organização, o projeto pode avançar de forma mais controlada, evitando improvisações e retrabalho.
+Por fim, são realizadas as considerações finais e a preparação da entrega do projeto. Esse planejamento permite acompanhar a evolução das atividades ao longo do tempo, facilitando o controle do progresso e a identificação de possíveis atrasos.
+
+<img width="551" height="211" alt="Diagrama" src="https://github.com/user-attachments/assets/b1903553-996f-4869-a000-a611bc2f0fe0" />
+<img width="1264" height="221" alt="Gráfico Gant" src="https://github.com/user-attachments/assets/a13b6be5-8aed-4411-a62d-45392c38c3a8" />
+
 
 ## Gerenciamento de Equipe
 
-A equipe será organizada com divisão clara de funções, como desenvolvimento, design, documentação e testes. Essa divisão facilita o acompanhamento das tarefas e melhora a produtividade. Reuniões periódicas e atualizações sobre o andamento das atividades ajudarão a manter o controle do progresso.
+A equipe do projeto foi organizada com divisão de responsabilidades entre as áreas de análise de requisitos, desenvolvimento, testes e documentação final. Inicialmente, a equipe de análise é responsável pelo levantamento de requisitos e definição do problema. Em seguida, a equipe de desenvolvimento realiza a programação das funcionalidades do aplicativo.
+
+Durante o desenvolvimento, a equipe de testes atua no planejamento e execução dos testes de funcionalidades e usabilidade, garantindo a qualidade do sistema. Por fim, a equipe de documentação é responsável pelas considerações finais e pela preparação da entrega do projeto.
+
+Essa organização facilita a distribuição das tarefas, melhora a produtividade da equipe e permite acompanhar o progresso das atividades ao longo do projeto.
+
+<img width="879" height="291" alt="Equipe" src="https://github.com/user-attachments/assets/701e1131-844b-41ef-8cf8-45d5cb04913c" />
 
 
 ## Gestão de Orçamento
 
-O processo de determinar o orçamento do projeto é uma tarefa que depende, além dos produtos (saídas) dos processos anteriores do gerenciamento de custos, também de produtos oferecidos por outros processos de gerenciamento, como o escopo e o tempo.
+A gestão de orçamento do projeto considera os recursos necessários para o desenvolvimento do aplicativo VivaFit. Foram estimados custos relacionados aos recursos humanos envolvidos nas etapas de análise, desenvolvimento, testes e documentação, além de recursos de hardware, infraestrutura de rede, ferramentas de software e serviços externos utilizados durante o projeto. Os valores apresentados representam uma estimativa fictícia de custos caso o projeto fosse desenvolvido em um ambiente profissional.
+
+<img width="317" height="159" alt="Orçamento" src="https://github.com/user-attachments/assets/d6ce6a3d-059d-41f8-ac47-bb4aaf8a6bf3" />
+
+
 
