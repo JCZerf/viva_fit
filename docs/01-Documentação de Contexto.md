@@ -1,8 +1,8 @@
 # Introdução
 
-A prática constante de exercícios físicos é amplamente considerada um dos principais fatores para promover a saúde e prevenir doenças. Contudo, muitas pessoas têm problemas para manter a regularidade nos treinos, estabelecer rotinas apropriadas e monitorar sua evolução física de maneira organizada. Nesse cenário, o progresso das tecnologias móveis cria oportunidades para a criação de soluções digitais que ajudem a organizar e monitorar atividades físicas de forma prática e acessível.
+A prática constante de exercícios físicos é amplamente considerada um dos principais fatores para promover a saúde e prevenir doenças. Contudo, muitas pessoas têm problemas para manter a regularidade nos treinos, estabelecer rotinas apropriadas e monitorar sua evolução física de maneira organizada. Nesse cenário, o progresso das tecnologias móveis gera oportunidades para a criação de soluções digitais que ajudem a organizar e monitorar atividades físicas de forma prática e acessível.
 
-O projeto sugere a criação de um aplicativo móvel destinado à organização de treinos, acompanhamento do progresso físico e planejamento de rotinas de exercícios. A proposta está em conformidade com a `ODS 3 - Saúde e Bem-Estar`, que visa garantir uma vida saudável e promover o bem-estar para todas as pessoas, em todas as idades. O aplicativo visa ajudar na promoção de hábitos saudáveis, oferecendo ferramentas que estimulem a prática constante de atividades físicas.
+O projeto sugere a criação de um aplicativo móvel destinado à organização de treinos, acompanhamento do progresso físico e planejamento de rotinas de exercícios. A proposta está em conformidade com a `ODS 3 - Saúde e Bem-Estar`, que visa garantir uma vida saudável e promover o bem-estar para todas as pessoas, em todas as idades. O aplicativo pretende ajudar na promoção de hábitos saudáveis, oferecendo ferramentas que estimulem a prática constante de atividades físicas.
 
 ## Problema
 
@@ -10,9 +10,9 @@ Embora haja uma crescente conscientização sobre a importância da atividade f�
 
 Dentre os principais obstáculos, destacam-se:
 
-- Falta de um planejamento adequado
-- Inexistência de um registro estruturado de cargas e repetições
-- Complexidade em acompanhar a evolução ao longo do tempo
+- Falta de um planejamento adequado;
+- Inexistência de um registro estruturado de cargas e repetições;
+- Complexidade em acompanhar a evolução ao longo do tempo.
 
 Essas restrições podem levar à desmotivação, à realização de treinos ineficazes e ao abandono da atividade.
 
@@ -20,23 +20,20 @@ O cenário atual é caracterizado pelo uso constante de aparelhos móveis, princ
 
 ## Objetivos
 
-Criar um aplicativo móvel para a organização de treinos e acompanhamento do progresso físico, com ênfase no planejamento de rotinas, registro de cargas e repetições, além da visualização da evolução progressiva, auxiliando na promoção da saúde e bem-estar, de acordo com a ODS 3.
+O objetivo deste projeto é criar um aplicativo móvel para a organização de treinos e acompanhamento do progresso físico, com ênfase no planejamento de rotinas, registro de cargas e repetições, além da visualização da evolução gradual do usuário, auxiliando na promoção da saúde e bem-estar, de acordo com a ODS 3.
 
-Objetivos específicos:
+Dentre os objetivos específicos estão:
 
-- Examinar os principais desafios que os praticantes de atividades físicas enfrentam ao controlar e organizar seus treinos.
-
-- Criar uma interface de fácil utilização que simplifique o registro de exercícios, cargas e repetições.
-
-- Incorporar recursos que possibilitem o monitoramento visual do progresso físico em perspectiva temporal.
-
+- Examinar os principais desafios que os praticantes de atividades físicas enfrentam ao controlar e organizar seus treinos;
+- Criar uma interface de fácil utilização que simplifique o registro de exercícios, cargas e repetições;
+- Incorporar recursos que possibilitem o monitoramento visual do progresso físico em perspectiva temporal;
 - Identificar oportunidades de melhoria ao avaliar a usabilidade do aplicativo por meio de testes com usuários.
 
 ## Justificativa
 
-A escolha do tema é justificada pela importância social de incentivar a saúde e estimular a prática constante de exercícios físicos. A falta de atividade física é vista como um dos maiores fatores de risco para mortalidade em todo o mundo, pois está ligada ao crescimento da incidência de doenças cardiovasculares, diabetes tipo 2 e outras complicações de saúde. Nesse cenário, ações que promovam a adoção de hábitos saudáveis são fundamentais para melhorar a qualidade de vida das pessoas. A Organização Mundial da Saúde enfatiza a relevância da prática regular de atividade física para a prevenção de doenças e promoção do bem-estar ([WHO, 2020](https://www.who.int/publications/i/item/9789240015128)). Nesse sentido, soluções tecnológicas que ajudam a organizar e monitorar treinos podem incentivar a prática regular. Assim, soluções tecnológicas que ajudem na organização e monitoramento de treinos podem incentivar a prática regular de exercícios, alinhando-se diretamente aos objetivos da ODS 3 – Saúde e Bem-Estar ([ONU, 2015](https://sdgs.un.org/goals/goal3)).
+A escolha do tema é justificada pela importância social de incentivar a saúde e estimular a prática constante de exercícios físicos. Atualmente, a falta de atividade física é considerada um dos maiores fatores de risco para mortalidade em todo o mundo, uma vez que está associada ao aumento da incidência de doenças cardiovasculares, diabetes tipo 2 e outras complicações de saúde. Nesse contexto, iniciativas que promovam a adoção de hábitos saudáveis tornam-se fundamentais para melhorar a qualidade de vida da população. A Organização Mundial da Saúde enfatiza a relevância da prática regular de atividade física para a prevenção de doenças e promoção do bem-estar ([WHO, 2020](https://www.who.int/publications/i/item/9789240015128)). Dessa forma, soluções tecnológicas que auxiliem na organização e no monitoramento de treinos podem contribuir para incentivar a prática regular de exercícios, alinhando-se diretamente aos objetivos da ODS 3 – Saúde e Bem-Estar ([ONU, 2015](https://sdgs.un.org/goals/goal3)).
 
-Além do efeito social, pesquisas indicam que acompanhar atividades e documentar o progresso de forma sistemática são elementos cruciais para elevar a motivação e a adesão a programas de exercícios físicos. Aplicativos móveis voltados à saúde têm mostrado capacidade para auxiliar na alteração de comportamentos, possibilitando que os usuários monitorem suas metas, progresso e regularidade das atividades executadas ([Free et al., 2013](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001363)). Nesse contexto, a criação do aplicativo também representa uma chance de aplicar conhecimentos acadêmicos em engenharia de software, design de interfaces e experiência do usuário, ao passo que permite a investigação de elementos de usabilidade e engajamento em tecnologias destinadas à promoção da saúde.
+Além do efeito social, pesquisas indicam que acompanhar atividades e documentar o progresso de forma sistemática são elementos cruciais para elevar a motivação e a adesão a programas de exercícios físicos. Aplicativos móveis voltados à saúde têm mostrado capacidade para auxiliar na alteração de comportamentos, possibilitando que os usuários monitorem suas metas, progresso e regularidade das atividades executadas ([Free et al., 2013](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001363)). Além disso, a criação do aplicativo também representa uma chance de aplicar conhecimentos acadêmicos em engenharia de software, design de interfaces e experiência do usuário, ao passo que permite a investigação de elementos de usabilidade e engajamento em tecnologias destinadas à promoção da saúde.
 
 ## Público-Alvo
 
