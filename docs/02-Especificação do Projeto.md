@@ -260,11 +260,13 @@ O aplicativo tem como objetivo auxiliar na organização de rotinas de exercíci
 
 O gerenciamento de tempo do projeto foi definido a partir de um cronograma que organiza as principais etapas de desenvolvimento do aplicativo VivaFit. O projeto inicia com o levantamento de requisitos e definição do problema, etapa responsável por identificar as necessidades dos usuários e estabelecer o escopo do sistema.
 
+<img width="551" height="211" alt="Diagrama" src="https://github.com/user-attachments/assets/b1903553-996f-4869-a000-a611bc2f0fe0" />
+
 Em seguida ocorre a programação das funcionalidades do aplicativo, fase mais extensa do projeto. Durante esse período também são realizados o planejamento e a execução dos testes de funcionalidades e usabilidade, que acontecem em paralelo ao desenvolvimento para garantir a qualidade do sistema.
 
 Por fim, são realizadas as considerações finais e a preparação da entrega do projeto. Esse planejamento permite acompanhar a evolução das atividades ao longo do tempo, facilitando o controle do progresso e a identificação de possíveis atrasos.
 
-<img width="551" height="211" alt="Diagrama" src="https://github.com/user-attachments/assets/b1903553-996f-4869-a000-a611bc2f0fe0" />
+
 <img width="1264" height="221" alt="Gráfico Gant" src="https://github.com/user-attachments/assets/a13b6be5-8aed-4411-a62d-45392c38c3a8" />
 
 
