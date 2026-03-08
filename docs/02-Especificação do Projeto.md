@@ -38,7 +38,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 Atualmente, a maioria dos praticantes de academia gerencia seus treinos de forma manual e descentralizada, utilizando cadernos físicos, planilhas eletrônicas, aplicativos genéricos de notas ou até mesmo a memória. Esse modelo apresenta diversos problemas que dificultam a evolução e a consistência dos treinos:
 
-**Registro de Treinos:** Os usuários anotam cargas e repetições em cadernos ou no próprio celular usando aplicativos de notas básicos. Esse processo é lento, desorganizado e não oferece visualização clara do progresso ao longo do tempo. Profissionais como Ricardo (Analista de TI) perdem tempo precioso durante o descanso entre séries tentando registrar os dados de forma eficiente.
+**Registro de Treinos:** Os usuários anotam cargas e repetições em cadernos ou no próprio celular usando aplicativos de notas básicos. Esse processo é lento, desorganizado e não oferece visualização clara do progresso ao longo do tempo. Profissionais como Ricardo (Analista de Sistemas) perdem tempo precioso durante o descanso entre séries tentando registrar os dados de forma eficiente.
 
 **Planejamento de Rotinas:** A elaboração de cronogramas de treino geralmente depende de planilhas complexas fornecidas por personal trainers ou impressas em papel. Usuários com agendas imprevisíveis, como Dayane (Advogada) e Juliana (Médica), enfrentam dificuldade em adaptar esses planos fixos às suas rotinas variáveis, resultando em abandono ou inconsistência nos treinos.
 
