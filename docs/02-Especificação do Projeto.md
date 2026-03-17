@@ -28,8 +28,8 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |Sebastião de Assis - Eletricista    | Monitorar meu progresso físico e de saúde de forma visual e simplificada.    | Sentir-me motivado ao ver que minha condição física está melhorando.   |
 |Ricardo Oliveira - Analista de Sistemas  | Visualizar gráficos de linha detalhados sobre minha evolução de força por grupamento muscular. | Analisar meu desempenho técnico e superar platôs de resultados. |
 |Dayane Menezes - Advogada      | Registrar meu peso e medidas antropométricas periodicamente.    | Acompanhar a perda de peso e a redução de medidas de forma organizada.  |   
-|Administrador | Gerenciar o banco de dados de exercícios, adicionando novas modalidades e vídeos explicativos.  | Manter o catálogo do aplicativo atualizado e útil para todos os níveis de usuários. |
-|Administrador  | Extrair relatórios de engajamento e frequência dos usuários por faixa etária e localização. | Identificar perfis que precisam de mais incentivo e melhorar as funcionalidades do app.|
+|Darly Paim - Adm. do Aplicativo | Gerenciar o banco de dados de exercícios, adicionando novas modalidades e vídeos explicativos, em parceria com os profissionais da área de Ed. Física.  | Manter o catálogo do aplicativo atualizado e útil para todos os níveis de usuários. |
+|Darly Paim - Adm. do Aplicativo | Extrair relatórios de engajamento e frequência dos usuários por faixa etária e localização. | Identificar perfis que precisam de mais incentivo e melhorar as funcionalidades do app.|
 
 
 ## Modelagem do Processo de Negócio 
