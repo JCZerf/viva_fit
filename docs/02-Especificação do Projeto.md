@@ -285,7 +285,7 @@ Essa organização facilita a distribuição das tarefas, melhora a produtividad
 
 A gestão de orçamento do projeto considera os recursos necessários para o desenvolvimento do aplicativo VivaFit. Foram estimados custos relacionados aos recursos humanos envolvidos nas etapas de análise, desenvolvimento, testes e documentação, além de recursos de hardware, infraestrutura de rede, ferramentas de software e serviços externos utilizados durante o projeto. Os valores apresentados representam uma estimativa fictícia de custos caso o projeto fosse desenvolvido em um ambiente profissional.
 
+<img width="320" height="164" alt="Orçamento" src="https://github.com/user-attachments/assets/45fdfeb2-c9d6-4376-a7a2-f6f8f0f66063" />
 
-<img width="324" height="163" alt="Orçamento" src="https://github.com/user-attachments/assets/b22fdef0-fef5-407c-8b17-a2273d957da6" />
 
 
