@@ -13,6 +13,7 @@ Nesta parte do documento são apresentados as **personas**, as **histórias de u
 <img width="826" height="1125" alt="image" src="https://github.com/user-attachments/assets/87c7268e-b10b-427f-a2a2-798b8431312c" />
 <img width="826" height="1125" alt="image" src="https://github.com/user-attachments/assets/8d2b72fc-3b38-45ef-8ce1-c507228620e1" />
 <img width="826" height="1125" alt="image" src="https://github.com/user-attachments/assets/b78e7642-34cb-4f9d-80fb-674273a76142" />
+<img width="880" height="1232" alt="Darly Paim_Persona" src="https://github.com/user-attachments/assets/d943f5c2-0836-4aff-b64e-3f2e56bf0846" />
 
 ## Histórias de Usuários
 
