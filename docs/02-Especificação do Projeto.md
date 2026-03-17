@@ -289,7 +289,8 @@ A gestão de orçamento do projeto considera os recursos necessários para o des
 Além disso, foram incluídos custos com hardware, infraestrutura de rede, ferramentas de software e serviços externos utilizados durante o projeto. Os valores apresentados representam uma estimativa fictícia de custos caso o projeto fosse desenvolvido em um ambiente profissional, sendo proporcionais ao escopo do projeto, que contempla apenas o desenvolvimento front-end da aplicação.
 
 
-<img width="320" height="164" alt="Orçamento" src="https://github.com/user-attachments/assets/45fdfeb2-c9d6-4376-a7a2-f6f8f0f66063" />
+<img width="319" height="164" alt="Orçamento" src="https://github.com/user-attachments/assets/e17f9153-453d-4bfd-aea6-0d2ef70d7d5e" />
+
 
 
 
