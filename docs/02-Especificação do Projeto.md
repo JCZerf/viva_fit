@@ -273,13 +273,19 @@ Por fim, são realizadas as considerações finais e a preparação da entrega d
 
 ## Gerenciamento de Equipe
 
-A equipe do projeto foi organizada com divisão de responsabilidades entre as áreas de análise de requisitos, desenvolvimento, testes e documentação final. Inicialmente, a equipe de análise é responsável pelo levantamento de requisitos e definição do problema. Em seguida, a equipe de desenvolvimento realiza a programação das funcionalidades do aplicativo.
+Para a organização e execução do projeto VivaFit, foi adotada a metodologia ágil Scrum, que estrutura o desenvolvimento por meio de ciclos iterativos (sprints) e define papéis específicos dentro da equipe.
 
-Durante o desenvolvimento, a equipe de testes atua no planejamento e execução dos testes de funcionalidades e usabilidade, garantindo a qualidade do sistema. Por fim, a equipe de documentação é responsável pelas considerações finais e pela preparação da entrega do projeto.
+A equipe é composta por seis integrantes, distribuídos da seguinte forma:
 
-Essa organização facilita a distribuição das tarefas, melhora a produtividade da equipe e permite acompanhar o progresso das atividades ao longo do projeto.
+Product Owner (PO): Maria Luisa, responsável por definir os requisitos do sistema e priorizar as funcionalidades a serem desenvolvidas.
 
-<img width="879" height="291" alt="Equipe" src="https://github.com/user-attachments/assets/701e1131-844b-41ef-8cf8-45d5cb04913c" />
+Scrum Master: Jefferson, responsável por garantir a aplicação da metodologia Scrum, organizar as atividades e remover possíveis impedimentos durante o desenvolvimento.
+
+Equipe de Desenvolvimento: Erick, Aline, Darliy e José, responsáveis pela implementação das funcionalidades do aplicativo, bem como pela realização de testes e ajustes necessários.
+
+<img width="1046" height="341" alt="image" src="https://github.com/user-attachments/assets/9346bb0f-4168-4653-b5b4-e81d9f63f57d" />
+
+
 
 
 ## Gestão de Orçamento
