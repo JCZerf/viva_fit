@@ -283,7 +283,8 @@ Scrum Master: Jefferson, responsável por garantir a aplicação da metodologia 
 
 Equipe de Desenvolvimento: Erick, Aline, Darliy e José, responsáveis pela implementação das funcionalidades do aplicativo, bem como pela realização de testes e ajustes necessários.
 
-<img width="1046" height="341" alt="image" src="https://github.com/user-attachments/assets/9346bb0f-4168-4653-b5b4-e81d9f63f57d" />
+<img width="1046" height="365" alt="Equipe 2" src="https://github.com/user-attachments/assets/55461b48-b0d1-4d23-af36-23c2d5abc9f9" />
+
 
 
 
