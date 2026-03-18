@@ -1,4 +1,4 @@
-# Especificações do Projeto
+﻿# Especificações do Projeto
 
 Esta seção apresenta a proposta de solução do projeto VivaFit a partir da perspectiva dos usuários, considerando as necessidades relacionadas à organização de treinos, ao registro estruturado de cargas e repetições e ao acompanhamento da evolução física ao longo do tempo. Para isso, são utilizadas técnicas de análise e especificação de requisitos que permitem compreender os diferentes perfis de usuários e traduzir essas necessidades em funcionalidades para o sistema, com foco em tornar o processo de treino mais organizado, acessível e motivador.
 
@@ -180,10 +180,11 @@ Obs.: todas as informações para gerar os indicadores devem estar no diagrama d
 
 ## Requisitos
 
-As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, foi aplicada a técnica **MoSCoW** (Must have, Should have, Could have, Won't have), adaptada para as categorias ALTA, MÉDIA e BAIXA, considerando:
-- **ALTA:** Funcionalidades essenciais para o MVP, sem as quais o aplicativo não cumpre seu propósito básico
-- **MÉDIA:** Funcionalidades importantes que agregam valor significativo à experiência do usuário
-- **BAIXA:** Funcionalidades desejáveis que podem ser implementadas em versões futuras
+As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, foi aplicada a técnica **MoSCoW** (Must have, Should have, Could have, Won't have), considerando:
+- **Must have:** Funcionalidades essenciais para o MVP, sem as quais o aplicativo não cumpre seu propósito básico
+- **Should have:** Funcionalidades importantes que agregam valor significativo à experiência do usuário
+- **Could have:** Funcionalidades desejáveis que podem ser implementadas em versões futuras
+- **Won't have:** Funcionalidades explicitamente fora do escopo desta versão.
 
 A priorização considerou o prazo de desenvolvimento (3 meses), a equipe disponível (6 integrantes) e a viabilidade técnica para um projeto acadêmico.
 
@@ -191,31 +192,31 @@ A priorização considerou o prazo de desenvolvimento (3 meses), a equipe dispon
 
 |ID    | Descrição do Requisito  | Prioridade | Persona Atendida |
 |------|-------------------------|------------|------------------|
-|RF-001| O sistema deve permitir que o usuário realize cadastro com e-mail e senha | ALTA | Todas |
-|RF-002| O sistema deve permitir que o usuário faça login e logout da aplicação | ALTA | Todas |
-|RF-003| O sistema deve permitir criar um plano de treino personalizado definindo exercícios, séries e repetições | ALTA | Dayane, Juliana |
-|RF-004| O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos | ALTA | Ricardo |
-|RF-005| O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas | ALTA | Sebastião, Ricardo |
-|RF-006| O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica | MÉDIA | Beatriz |
-|RF-007| O sistema deve permitir visualizar gráfico de evolução de carga por exercício ao longo do tempo | MÉDIA | Ricardo, Sebastião |
-|RF-008| O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista | MÉDIA | Dayane |
-|RF-009| O sistema deve permitir editar ou substituir exercícios durante a execução do treino | MÉDIA | Juliana, Cleverson |
-|RF-010| O sistema deve incluir cronômetro de descanso entre séries com notificação sonora | BAIXA | Ricardo |
-|RF-011| O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto | BAIXA | Beatriz |
-|RF-012| O sistema deve permitir duplicar um plano de treino existente para criar variações | BAIXA | Juliana |
-|RF-013| O sistema deve permitir ao administrador adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | BAIXA | Administrador |
-|RF-014| O sistema deve permitir ao administrador visualizar relatório básico com número total de usuários cadastrados e treinos registrados | BAIXA | Administrador |
+|RF-001| O sistema deve permitir que o usuário realize cadastro com e-mail e senha | Must have | Todas |
+|RF-002| O sistema deve permitir que o usuário faça login e logout da aplicação | Must have | Todas |
+|RF-003| O sistema deve permitir criar um plano de treino personalizado definindo exercícios, séries e repetições | Must have | Dayane, Juliana |
+|RF-004| O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos | Must have | Ricardo |
+|RF-005| O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas | Must have | Sebastião, Ricardo |
+|RF-006| O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica | Should have | Beatriz |
+|RF-007| O sistema deve permitir visualizar gráfico de evolução de carga por exercício ao longo do tempo | Should have | Ricardo, Sebastião |
+|RF-008| O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista | Should have | Dayane |
+|RF-009| O sistema deve permitir editar ou substituir exercícios durante a execução do treino | Should have | Juliana, Cleverson |
+|RF-010| O sistema deve incluir cronômetro de descanso entre séries com notificação sonora | Could have | Ricardo |
+|RF-011| O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto | Could have | Beatriz |
+|RF-012| O sistema deve permitir duplicar um plano de treino existente para criar variações | Could have | Juliana |
+|RF-013| O sistema deve permitir ao administrador adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | Could have | Administrador |
+|RF-014| O sistema deve permitir ao administrador visualizar relatório básico com número total de usuários cadastrados e treinos registrados | Could have | Administrador |
 
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade | Justificativa |
 |-------|-------------------------|-----------|---------------|
-|RNF-001| O sistema deve ser responsivo e funcionar em dispositivos móveis Android e iOS | ALTA | Aplicação mobile-first para uso na academia |
-|RNF-002| O sistema deve armazenar dados localmente no dispositivo do usuário | ALTA | Funcionar offline e garantir acesso durante treinos |
-|RNF-003| A interface de registro de exercícios deve permitir entrada de dados em no máximo 5 segundos | ALTA | Atender requisito crítico de velocidade (Ricardo) |
-|RNF-004| O sistema deve utilizar paleta de cores com bom contraste para facilitar leitura em ambientes claros (academia) | MÉDIA | Usabilidade em diferentes condições de iluminação |
-|RNF-005| O sistema deve manter o desempenho estável com até 500 exercícios cadastrados no histórico | MÉDIA | Garantir performance com uso prolongado |
-|RNF-006| O sistema deve seguir diretrizes de acessibilidade básica (WCAG 2.1 nível A) | BAIXA | Inclusão de usuários com diferentes necessidades | 
+|RNF-001| O sistema deve ser responsivo e funcionar em dispositivos móveis Android e iOS | Must have | Aplicação mobile-first para uso na academia |
+|RNF-002| O sistema deve armazenar dados localmente no dispositivo do usuário | Must have | Funcionar offline e garantir acesso durante treinos |
+|RNF-003| A interface de registro de exercícios deve permitir entrada de dados em no máximo 5 segundos | Must have | Atender requisito crítico de velocidade (Ricardo) |
+|RNF-004| O sistema deve utilizar paleta de cores com bom contraste para facilitar leitura em ambientes claros (academia) | Should have | Usabilidade em diferentes condições de iluminação |
+|RNF-005| O sistema deve manter o desempenho estável com até 500 exercícios cadastrados no histórico | Should have | Garantir performance com uso prolongado |
+|RNF-006| O sistema deve seguir diretrizes de acessibilidade básica (WCAG 2.1 nível A) | Could have | Inclusão de usuários com diferentes necessidades | 
 
 ## Restrições
 
@@ -297,6 +298,8 @@ Além disso, foram incluídos custos com hardware, infraestrutura de rede, ferra
 
 
 <img width="319" height="164" alt="Orçamento" src="https://github.com/user-attachments/assets/e17f9153-453d-4bfd-aea6-0d2ef70d7d5e" />
+
+
 
 
 
