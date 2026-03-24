@@ -117,6 +117,8 @@ Este processo representa o fluxo completo de uma sessão de treino, desde o iní
 
 ![Processo 1](img/02-bpmn-proc1.png)
 
+Para visualizar o BPMN do Processo 1 com mais detalhes, acesse: [Lucidchart - Processo 1](https://lucid.app/lucidchart/fb3c4803-13df-4c93-8a6f-876eb24a5b1b/edit?viewport_loc=-19189%2C-2278%2C26329%2C13382%2C0_0&invitationId=inv_c3bfc88c-75e5-42d6-b432-377d36a6fc55)
+
 ### Processo 2 – PLANEJAMENTO E ADAPTAÇÃO DE ROTINA DE TREINO
 
 Este processo descreve como os usuários criam, personalizam e adaptam suas rotinas de treino semanais/mensais, garantindo flexibilidade para diferentes perfis e agendas.
@@ -161,6 +163,10 @@ Este processo descreve como os usuários criam, personalizam e adaptam suas roti
 - **Acessibilidade:** Interface visual simplificada para iniciantes (atende Beatriz - Estagiária)
 
 ![Processo 2](img/02-bpmn-proc2.png)
+
+Para visualizar o BPMN do Processo 2 com mais detalhes, acesse: [Lucidchart - Processo 2](https://lucid.app/lucidchart/2a1847c9-9b0f-46ef-8b5d-77f5a7b4831d/edit?viewport_loc=-5406%2C-3825%2C10194%2C5181%2C0_0&invitationId=inv_cd5f6769-6c6c-4043-a85c-c594bfb269e2)
+
+
 
 ## Indicadores de Desempenho
 
@@ -298,7 +304,6 @@ Além disso, foram incluídos custos com hardware, infraestrutura de rede, ferra
 
 
 <img width="319" height="164" alt="Orçamento" src="https://github.com/user-attachments/assets/e17f9153-453d-4bfd-aea6-0d2ef70d7d5e" />
-
 
 
 
