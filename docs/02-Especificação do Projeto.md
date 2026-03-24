@@ -115,7 +115,7 @@ Este processo representa o fluxo completo de uma sessão de treino, desde o iní
 - **Adaptação Dinâmica:** Permitir substituição de exercícios durante o treino (equipamento ocupado, lesão, etc.)
 - **Gamificação:** Notificações de conquistas ao superar recordes pessoais
 
-![Processo 1](img/02-bpmn-proc1.svg)
+![Processo 1](img/02-bpmn-proc1.png)
 
 ### Processo 2 – PLANEJAMENTO E ADAPTAÇÃO DE ROTINA DE TREINO
 
@@ -160,7 +160,7 @@ Este processo descreve como os usuários criam, personalizam e adaptam suas roti
 - **Progressão Automática:** Sistema sugere aumento de cargas baseado em desempenho histórico
 - **Acessibilidade:** Interface visual simplificada para iniciantes (atende Beatriz - Estagiária)
 
-![Processo 2](img/02-bpmn-proc2.svg)
+![Processo 2](img/02-bpmn-proc2.png)
 
 ## Indicadores de Desempenho
 
