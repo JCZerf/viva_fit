@@ -1,8 +1,6 @@
 
 # Metodologia
 
-<span style="color:red">Pré-requisitos: <a href="02-Especificação do Projeto.md"> Documentação de Especificação</a></span>
-
 A metodologia do projeto VivaFit foi definida para orientar o desenvolvimento de uma aplicação móvel voltada à organização de treinos, ao registro de cargas e repetições e ao acompanhamento da evolução física dos usuários, em alinhamento com o problema apresentado na Documentação de Contexto e com os requisitos descritos na Especificação do Projeto. Considerando o objetivo de oferecer uma solução simples, intuitiva e acessível, capaz de incentivar hábitos saudáveis e contribuir para a promoção da saúde e do bem-estar, a equipe adotou uma abordagem organizada e incremental, com planejamento das atividades, definição de responsabilidades e validação contínua dos artefatos produzidos.
 
 Além da construção da solução, esta seção apresenta os ambientes de trabalho utilizados pela equipe, a forma de organização do repositório e do código-fonte, bem como o processo de gestão das tarefas e da colaboração entre os integrantes. Dessa forma, a metodologia busca garantir coerência entre as necessidades dos usuários identificadas nas personas e histórias de usuário, as restrições do projeto e as decisões práticas que orientam o desenvolvimento da proposta.
