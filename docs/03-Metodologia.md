@@ -60,7 +60,7 @@ A equipe foi organizada da seguinte forma:
 
 ### Processo
 
-O projeto VivaFit será desenvolvido com base no framework Scrum, permitindo uma organização iterativa e melhor acompanhamento do progresso ao longo do desenvolvimento.
+O projeto VivaFit será desenvolvido com base no framework Scrum, permitindo uma organização em etapas e melhor acompanhamento do progresso ao longo do desenvolvimento.
 Inicialmente, será criado um backlog do projeto, que reunirá as principais etapas e funcionalidades do aplicativo. 
 
 O desenvolvimento será dividido em sprints, nas quais as tarefas serão distribuídas entre os integrantes da equipe. Ao longo do processo, serão realizadas reuniões para alinhamento das atividades, acompanhamento do andamento do projeto e identificação de possíveis dificuldades.
