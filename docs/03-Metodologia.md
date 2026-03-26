@@ -48,9 +48,12 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 Para o desenvolvimento do projeto VivaFit, a equipe adotou a metodologia ágil Scrum. Essa escolha ajudou a organizar melhor as tarefas e manter um fluxo de trabalho mais eficiente.
 A equipe foi organizada da seguinte forma:
 
-•	Scrum Master: Maria Luisa, responsável por acompanhar o andamento do projeto, organizar as reuniões e ajudar a resolver impedimentos que surgirem durante o desenvolvimento. 
+•	Scrum Master: Maria Luisa, responsável por acompanhar o andamento do projeto, organizar as reuniões e ajudar a resolver impedimentos que surgirem durante o desenvolvimento.
+
 •	Product Owner: Jefferson, responsável por definir e priorizar as funcionalidades do aplicativo, sempre pensando na experiência do usuário. 
+
 •	Equipe de Desenvolvimento: Erick, Dairly e José, responsáveis por construir as telas, componentes e funcionalidades do aplicativo. 
+
 •	Equipe de Design: Alyne, responsável pela parte visual do aplicativo, incluindo layout, organização das informações e usabilidade.
 
 
