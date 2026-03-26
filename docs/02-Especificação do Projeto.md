@@ -174,13 +174,13 @@ Para acompanhar a eficácia do VivaFit, foram definidos indicadores alinhados ao
 
 | Indicador | Objetivos | Descrição | Cálculo | Fonte dados | Perspectiva |
 |-----------|-----------|-----------|---------|-------------|-------------|
-| Tempo médio de registro por série | Medir a eficiência do registro durante o treino | Tempo médio, em segundos, entre abrir o registro e salvar a série | Soma do tempo de registro das séries / Total de séries registradas | Tabela Série, Tabela Registro de Série | Processos internos |
-| Taxa de conclusão de treinos | Avaliar a consistência na execução dos treinos iniciados | Percentual de treinos iniciados que foram finalizados | (Treinos finalizados / Treinos iniciados) × 100 | Tabela Sessão de Treino | Processos internos |
-| Frequência semanal de treino | Medir regularidade de uso do app | Média de sessões concluídas por usuário na semana | Total de sessões concluídas na semana / Nº de usuários ativos na semana | Tabela Sessão de Treino, Tabela Usuário | Clientes |
-| Aderência ao plano | Verificar aderência ao planejamento proposto | Percentual de exercícios planejados que foram executados | (Exercícios do plano executados / Exercícios planejados) × 100 | Tabela Plano de Treino, Tabela Exercício, Tabela Sessão de Treino | Processos internos |
-| Evolução de carga por exercício | Avaliar progresso de força ao longo do tempo | Percentual médio de aumento de carga por exercício em 4 semanas | ((Carga média semana 4 − Carga média semana 1) / Carga média semana 1) × 100 | Tabela Registro de Série, Tabela Exercício | Crescimento e aprendizado |
-| Atualização de medidas corporais | Medir engajamento com o acompanhamento físico | Percentual de usuários com registro de peso/medidas no mês | (Usuários com registro corporal no mês / Total de usuários ativos no mês) × 100 | Tabela Registro Corporal, Tabela Usuário | Clientes |
-| Retenção de 30 dias | Avaliar permanência de usuários após cadastro | Percentual de usuários que treinam 30 dias após cadastro | (Usuários com ≥ 1 treino após 30 dias / Usuários cadastrados há 30 dias) × 100 | Tabela Usuário, Tabela Sessão de Treino | Crescimento e processos internos |
+Evolução de carga por exercício | Medir progresso de força do usuário | % de aumento de carga média por exercício em 4 semanas | ((Carga média semana 4 − semana 1) / semana 1) × 100 | Tabela Registro de Série, Exercício | Crescimento do usuário
+Frequência semanal de treino | Medir regularidade do usuário | Média de sessões concluídas por usuário na semana | Total de sessões / Nº de usuários ativos na semana | Tabela Sessão, Usuário | Comportamento do usuário
+Aderência ao plano de treino | Avaliar se o usuário segue o que planejou | % de exercícios planejados efetivamente executados | (Exercícios executados / Exercícios planejados) × 100 | Tabela Plano, Sessão, Exercício | Comportamento do usuário
+Taxa de registro de progresso físico | Medir se o usuário acompanha sua evolução corporal | % de usuários que registraram peso/medidas ao menos 1x por mês | (Usuários com registro / Total ativos no mês) × 100 | Tabela Registro Corporal, Usuário | Engajamento do usuário
+Tempo médio até primeiro treino | Avaliar se o app facilita o início da jornada do usuário | Dias entre o cadastro e a primeira sessão concluída | Soma dos dias (cadastro → 1ª sessão) / Total usuários | Tabela Usuário, Sessão | Experiência do usuário
+Progressão de volume semanal | Medir se o usuário está evoluindo na quantidade total de treino | Variação do volume total (séries × reps × carga) semana a semana por usuário | (Volume semana atual − semana anterior) / Volume semana anterior × 100 | Tabela Registro de Série | Crescimento do usuário
+Taxa de conclusão de treinos | Verificar se o usuário termina o que começa | % de sessões iniciadas que foram finalizadas | (Sessões finalizadas / Sessões iniciadas) × 100 | Tabela Sessão de Treino | Experiência do usuário
 
 Obs.: todas as informações para gerar os indicadores devem estar no diagrama de classe a ser apresentado a posteriori.
 
