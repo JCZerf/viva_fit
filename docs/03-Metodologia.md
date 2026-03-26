@@ -60,15 +60,15 @@ A equipe foi organizada da seguinte forma:
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo deverá fazer uso do recurso de gerenciamento de projeto oferecido pelo GitHub, que permite acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
- 
-> **Links Úteis**:
-> - [Planejamento e Gestáo Ágil de Projetos](https://pucminas.instructure.com/courses/87878/pages/unidade-2-tema-2-utilizacao-de-ferramentas-para-controle-de-versoes-de-software)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/issues/organizing-your-work-with-project-boards/managing-project-boards/about-project-boards)
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+O projeto VivaFit será desenvolvido com base no framework Scrum, permitindo uma organização iterativa e melhor acompanhamento do progresso ao longo do desenvolvimento.
+Inicialmente, será criado um backlog do projeto, que reunirá as principais etapas e funcionalidades do aplicativo. 
+
+O desenvolvimento será dividido em sprints, nas quais as tarefas serão distribuídas entre os integrantes da equipe. Ao longo do processo, serão realizadas reuniões para alinhamento das atividades, acompanhamento do andamento do projeto e identificação de possíveis dificuldades.
+
+O gerenciamento será feito por meio do GitHub, utilizando issues para registro das tarefas, labels para organização e associação entre commits e issues, garantindo maior controle e rastreabilidade.
+
+Ao final de cada etapa, serão realizadas revisões do que foi desenvolvido e discussões para identificar melhorias, contribuindo para a evolução contínua do projeto.
+
 
 ### Ferramentas
 
