@@ -170,7 +170,7 @@ Para visualizar o BPMN do Processo 2 com mais detalhes, acesse: [Lucidchart - Pr
 
 ## Indicadores de Desempenho
 
-Para acompanhar a eficácia do VivaFit, foram definidos indicadores alinhados aos processos de registro de treino, planejamento e evolução do usuário. As métricas abaixo utilizam dados que serão armazenados nas entidades de usuário, treino, sessão, exercício, série, plano e registros corporais, garantindo viabilidade no diagrama de classes.
+Para acompanhar a eficácia do VivaFit, foram definidos indicadores orientados à experiência e aos resultados concretos dos usuários ao longo dos processos de registro de treino, planejamento e acompanhamento da evolução física. As métricas abaixo medem o que o usuário conquista ao utilizar o aplicativo, se está progredindo, mantendo regularidade e atingindo seus objetivos de saúde e bem-estar.
 
 | Indicador | Objetivos | Descrição | Cálculo | Fonte dados | Perspectiva |
 |-----------|-----------|-----------|---------|-------------|-------------|
