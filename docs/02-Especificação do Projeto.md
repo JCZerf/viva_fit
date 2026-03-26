@@ -284,11 +284,13 @@ Para a organização e execução do projeto VivaFit, foi adotada a metodologia 
 
 A equipe é composta por seis integrantes, distribuídos da seguinte forma:
 
-Product Owner (PO): Maria Luisa, responsável por definir os requisitos do sistema e priorizar as funcionalidades a serem desenvolvidas.
+•	Scrum Master: Maria Luisa, responsável por acompanhar o andamento do projeto, organizar as reuniões e ajudar a resolver impedimentos que surgirem durante o desenvolvimento.
 
-Scrum Master: Jefferson, responsável por garantir a aplicação da metodologia Scrum, organizar as atividades e remover possíveis impedimentos durante o desenvolvimento.
+•	Product Owner: Jefferson, responsável por definir e priorizar as funcionalidades do aplicativo, sempre pensando na experiência do usuário. 
 
-Equipe de Desenvolvimento: Erick, Aline, Darliy e José, responsáveis pela implementação das funcionalidades do aplicativo, bem como pela realização de testes e ajustes necessários.
+•	Equipe de Desenvolvimento: Erick, Dairly e José, responsáveis por construir as telas, componentes e funcionalidades do aplicativo. 
+
+•	Equipe de Design: Alyne, responsável pela parte visual do aplicativo, incluindo layout, organização das informações e usabilidade.
 
 <img width="1046" height="365" alt="Equipe 2" src="https://github.com/user-attachments/assets/55461b48-b0d1-4d23-af36-23c2d5abc9f9" />
 
