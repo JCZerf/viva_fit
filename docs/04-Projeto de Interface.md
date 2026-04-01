@@ -11,6 +11,7 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 
 O diagrama de fluxo a seguir representa o percurso de interação do usuário dentro do **VivaFit**, evidenciando como o aplicativo organiza, de forma lógica e intuitiva, as etapas de criação de novos treinos, execução e registro das atividades, além do acompanhamento do progresso físico. Essa estrutura contribui para um planejamento mais eficiente das interações, servindo como base para o desenvolvimento de um wireframe alinhado à proposta da aplicação móvel: oferecer praticidade, organização e uma visão clara da evolução do usuário.
 
+![Diagrama de Fluxo - VivaFit 2](img/Diagrama_de_Fluxo_VivaFit.jpg)
 
 ## Wireframes
 
