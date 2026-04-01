@@ -81,7 +81,6 @@ As ferramentas utilizadas ao longo do projeto são:
 
 A definição das ferramentas de desenvolvimento levou em conta o impacto direto no controle de versionamento e na organização geral do projeto. As plataformas de comunicação adotadas, tanto para comunicação de forma instantâneas quanto para a realização de reuniões diárias, mostraram-se fundamentais para manter a integração e o alinhamento contínuo entre os membros da equipe. Na etapa de design, foram empregadas ferramentas especializadas na prototipagem, que possibilitaram a edição simultânea por um ou mais integrantes, favorecendo a colaboração e a agilidade ao longo do processo criativo. Por fim, optou-se por uma ferramenta de diagramação capaz de mapear as necessidades do produto de forma clara e estruturada, oferecendo uma visão abrangente do que está sendo desenvolvido.
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
  
 | CATEGORIA | FERRAMENTA | JUSTIFICATIVA | 
 |------------|---------------| ----------- |
@@ -93,5 +92,3 @@ Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justific
 | Wireframing | Figma | Padrão e eficiente na criação de prototipos. |
 | Diagrama | Astah | Simples e eficiente. |
 | Diagrama | Draw.io | Simples, eficiente, recursos avançados e open source. |
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
