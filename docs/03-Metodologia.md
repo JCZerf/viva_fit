@@ -72,16 +72,26 @@ Ao final de cada etapa, serão realizadas revisões do que foi desenvolvido e di
 
 ### Ferramentas
 
-As ferramentas empregadas no projeto são:
+As ferramentas utilizadas ao longo do projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- Editor de código;
+- Ferramentas de comunicação;
+- Ferramentas de design;
+- Ferramentas de diagramação.
 
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução.
+A definição das ferramentas de desenvolvimento levou em conta o impacto direto no controle de versionamento e na organização geral do projeto. As plataformas de comunicação adotadas, tanto para comunicação de forma instantâneas quanto para a realização de reuniões diárias, mostraram-se fundamentais para manter a integração e o alinhamento contínuo entre os membros da equipe. Na etapa de design, foram empregadas ferramentas especializadas na prototipagem, que possibilitaram a edição simultânea por um ou mais integrantes, favorecendo a colaboração e a agilidade ao longo do processo criativo. Por fim, optou-se por uma ferramenta de diagramação capaz de mapear as necessidades do produto de forma clara e estruturada, oferecendo uma visão abrangente do que está sendo desenvolvido.
 
 Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
  
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
+| CATEGORIA | FERRAMENTA | JUSTIFICATIVA | 
+|------------|---------------| ----------- |
+| Editor de Código | VS Code | Selecionado pela capacidade de personalização, extensões que melhoram a produtividade, incluindo integração nativa com Git, ferramentas de depuração e intuitiva. |
+| Framework | Expo | Adotado para o desenvolvimento de aplicações mobile com React Native, é didatico para ambientes controlados, oferece um ambiente simplificado e acesso a APIs nativas sem exigir configurações complexas. |
+| Comunicação| WhatsApp, Microsoft Teams | Ideal e eficiente na colaboração em tempo real entre os membros da equipe. |
+| Controle de Versão | Git e Github | Padrão e integra bem com o nosso ambiente. |
+| Gerenciamento de Projeto | Github Project | Padrão e eficiente no gerenciamento de tarefas nas etapas do proejto. |
+| Wireframing | Figma | Padrão e eficiente na criação de prototipos. |
+| Diagrama | Astah | Simples e eficiente. |
+| Diagrama | Draw.io | Simples, eficiente, recursos avançados e open source. |
 > - [Slack](https://slack.com/)
 > - [Github](https://github.com/)
