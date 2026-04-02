@@ -7,8 +7,19 @@ Além da construção da solução, esta seção apresenta os ambientes de traba
 
 ## Relação de Ambientes de Trabalho
 
-Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a relação dos ambientes com seu respectivo propósito deverá ser apresentada em uma tabela que especifica que detalha Ambiente, Plataforma e Link de Acesso. 
-Nota: Vide documento modelo do estudo de caso "Portal de Notícias" e defina também os ambientes e frameworks que serão utilizados no desenvolvimento de aplicações móveis.
+Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a relação dos ambientes com seu respectivo propósito é apresentada na tabela abaixo:
+
+| Ambiente                            | Plataforma                         | Link de Acesso                                                                        |
+|-------------------------------------|------------------------------------|--------------------------------------------------------------------------------------|
+| Repositório de código fonte         | GitHub                             | [Link do Repositório](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-01-e3-projvivafit) |
+| Documentação do projeto             | GitHub Docs (Markdown)             | [Pasta de Documentação](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-01-e3-projvivafit/tree/main/docs) |
+| Projeto de Interface (Wireframes)   | Figma / Lucidchart                 | [Link do Protótipo](#)                                                               |
+| Gerenciamento do Projeto (Kanban)   | GitHub Projects                    | [Quadro de Tarefas](#)                                                               |
+| Comunicação da Equipe               | Microsoft Teams / WhatsApp         | N/A (Grupo Privado)                                                                  |
+| Ferramenta de Modelagem (UML)       | Lucidchart                         | [Diagrama de Classes](#)                                                             |
+| Editor de Código                    | Visual Studio Code (VS Code)       | N/A (Ferramenta Local)                                                               |
+| Ferramentas de SDK e Emulação       | Android Studio                     | N/A (Ferramenta Local)                                                               |
+
 
 ## Controle de Versão
 
