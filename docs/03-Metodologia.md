@@ -14,7 +14,7 @@ Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a 
 | Repositório de código fonte         | GitHub                             | [Link do Repositório](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-01-e3-projvivafit) |
 | Documentação do projeto             | GitHub Docs (Markdown)             | [Pasta de Documentação](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-01-e3-projvivafit/tree/main/docs) |
 | Projeto de Interface (Wireframes)   | Figma / Lucidchart                 | [Link do Protótipo](#)                                                               |
-| Gerenciamento do Projeto (Kanban)   | GitHub Projects                    | [Quadro de Tarefas](#)                                                               |
+| Gerenciamento do Projeto (Kanban)   | GitHub Projects                    | [Quadro de Tarefas](https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/2598/views/1)                                                               |
 | Comunicação da Equipe               | Microsoft Teams / WhatsApp         | N/A (Grupo Privado)                                                                  |
 | Ferramenta de Modelagem (UML)       | Lucidchart                         | [Diagrama de Classes](#)                                                             |
 | Editor de Código                    | Visual Studio Code (VS Code)       | N/A (Ferramenta Local)                                                               |
