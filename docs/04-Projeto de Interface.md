@@ -9,21 +9,14 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 
 ## Diagrama de Fluxo
 
-O diagrama de fluxo a seguir representa o percurso de interação do usuário dentro do **VivaFit**, evidenciando como o aplicativo organiza, de forma lógica e intuitiva, as etapas de criação de novos treinos, execução e registro das atividades, além do acompanhamento do progresso físico. Essa estrutura contribui para um planejamento mais eficiente das interações, servindo como base para o desenvolvimento de um wireframe alinhado à proposta da aplicação móvel: oferecer praticidade, organização e uma visão clara da evolução do usuário.
+O diagrama de fluxo a seguir representa o percurso de interação do usuário dentro do VivaFit, evidenciando como o aplicativo organiza, de forma lógica e intuitiva, as etapas de criação de novos treinos, execução e registro das atividades, além do acompanhamento do progresso físico. Essa estrutura contribui para um planejamento mais eficiente das interações, servindo como base para o desenvolvimento de um wireframe alinhado à proposta da aplicação móvel: oferecer praticidade, organização e uma visão clara da evolução do usuário.
 
 ![Diagrama de Fluxo - VivaFit 2](img/Diagrama_de_Fluxo_VivaFit.jpg)
 
 ## Wireframes
 
-![Exemplo de Wireframe](img/wireframe-example.png)
+Os wireframes do VivaFit representam a estrutura inicial das telas da aplicação, organizando de forma clara a disposição dos elementos e funcionalidades principais. Nessa etapa, o foco está na usabilidade e na experiência do usuário, priorizando a simplicidade e a navegação intuitiva, sem a preocupação com aspectos visuais finais, como cores e identidade visual.
 
-São protótipos usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante do layout de elementos fundamentais na interface.
- 
-> **Links Úteis**:
-> - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [Axure](https://www.axure.com/edu) (Licença Educacional)
-> - [InvisionApp](https://www.invisionapp.com/) (Licença Educacional)
+Eles foram desenvolvidos tanto no formato desktop quanto mobile, permitindo visualizar e adaptar a experiência para diferentes dispositivos e contextos de uso. Esses protótipos servem como base para validar o fluxo de interação e garantir que a aplicação atenda às necessidades do público-alvo de maneira prática, eficiente e alinhada aos objetivos do projeto.
+
+![Wireframes VivaFit](img/Wireframes_VivaFit.jpg)
