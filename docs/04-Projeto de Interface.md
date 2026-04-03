@@ -1,7 +1,7 @@
 
 # Projeto de Interface
 
-### Descrição Geral do Projeto de Interface
+### Descrição Geral do Projeto de Interface:
 
 O projeto de interface do **Viva Fit** foi concebido com foco na usabilidade e na eficiência, buscando reduzir o esforço cognitivo do usuário durante a prática de atividades físicas. A interface é dividida em fluxos lógicos que permitem desde a gestão administrativa de treinos até o acompanhamento visual do progresso físico.
 
