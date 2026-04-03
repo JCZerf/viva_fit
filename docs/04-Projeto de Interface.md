@@ -1,11 +1,27 @@
 
 # Projeto de Interface
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
+## Descrição Geral do Projeto de Interface
 
-Visão geral da interação do usuário pelas telas do sistema e protótipo interativo das telas com as funcionalidades que fazem parte do sistema (wireframes).
+O projeto de interface do **Viva Fit** foi concebido com foco na usabilidade e na eficiência, buscando reduzir o esforço cognitivo do usuário durante a prática de atividades físicas. A interface é dividida em fluxos lógicos que permitem desde a gestão administrativa de treinos até o acompanhamento visual do progresso físico.
 
- Apresente as principais interfaces da plataforma. Discuta como ela foi elaborada de forma a atender os requisitos funcionais, não funcionais e histórias de usuário abordados nas <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a>.
+### 1. Fluxo de Navegação e Experiência do Usuário (UX)
+Conforme o diagrama de fluxo, a aplicação utiliza uma estrutura de decisão central ("O que vamos fazer hoje?") que ramifica a experiência em três pilares principais:
+
+* **Gestão de Treinos:** Permite a criação de novos planos personalizados, definindo objetivos e modelos de treino (AB/ABC).
+* **Execução e Registro:** Foco na rotina diária, onde o usuário seleciona o exercício do dia e registra cargas e repetições em tempo real.
+* **Análise de Dados:** Um ambiente dedicado à visualização da frequência de treinos e evolução de cargas através de gráficos.
+
+### 2. Design Visual e Componentes (UI)
+Os wireframes revelam uma interface adaptativa (Mobile e Web), caracterizada pelos seguintes elementos:
+
+* **Arquitetura de Telas:** Utilização de telas de *Splash* e *Login/Cadastro* limpas, com foco em campos de entrada intuitivos e autenticação simplificada.
+* **Dashboard Central:** Uma tela de boas-vindas com botões de ação rápida (*Novo Plano*, *Meus Treinos*, *Ver Progresso*), facilitando o acesso às funções mais importantes.
+* **Interfaces de Listagem e Registro:** Uso de listas expansíveis e campos numéricos otimizados para o registro de exercícios, garantindo que o usuário consiga inserir dados mesmo em ambiente de academia.
+* **Visualização de Dados:** Implementação de componentes de gráficos e cards de resumo na tela de progresso, transformando dados brutos em informações visuais de fácil compreensão.
+
+### 3. Adaptabilidade
+O projeto prevê uma interface **Responsiva**, conforme demonstrado nos wireframes que apresentam as variações para Desktop (Web) e dispositivos móveis (Mobile). A disposição dos elementos é reorganizada em colunas únicas no mobile para garantir o conforto do toque e a legibilidade em telas menores.
 
 ## Diagrama de Fluxo
 
