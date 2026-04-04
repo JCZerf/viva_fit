@@ -15,11 +15,11 @@ Em resumo, o sistema é composto por classes que gerenciam a autenticação e o 
 
 ## Modelo ER
 
-O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
+O Modelo ER do VivaFit foi elaborado em notação conceitual (Chen), representando as entidades, os relacionamentos e os atributos essenciais do domínio da aplicação. O diagrama foi organizado em blocos de usuário, planejamento, execução e progresso para facilitar a leitura e a compreensão da estrutura de dados proposta.
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
+As principais entidades do modelo são Usuario, PlanoTreino, Exercicio, PlanoTreinoExercicio, SessaoTreino, SessaoExercicio, RegistroSerie e RegistroCorporal. Os relacionamentos demonstram como o usuário cria planos, executa sessões de treino, registra o progresso corporal e utiliza exercícios vinculados ao planejamento e à execução dos treinos.
 
-> - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
+![Modelo ER Conceitual - VivaFit](img/01-modelo-er-chan.png)
 
 ## Esquema Relacional
 
