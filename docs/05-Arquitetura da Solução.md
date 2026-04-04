@@ -27,7 +27,8 @@ O Esquema Relacional corresponde à representação dos dados em tabelas juntame
  
 As referências abaixo irão auxiliá-lo na geração do artefato “Esquema Relacional”.
 
-> - [Criando um modelo relacional - Documentação da IBM](https://www.ibm.com/docs/pt-br/cognos-analytics/10.2.2?topic=designer-creating-relational-model)
+> - [Criando um modelo relacional - Documentação da IBM](<img width="4555" height="1321" alt="01-modelo-er-chan" src="https://github.com/user-attachments/assets/b6931fbb-851f-4c84-b3f0-417507079eb6" />
+)
 
 ## Modelo Físico
 
