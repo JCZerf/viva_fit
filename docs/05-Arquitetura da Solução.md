@@ -56,15 +56,47 @@ Explique como a hospedagem e o lançamento da plataforma foi feita.
 
 ## Qualidade de Software
 
-Conceituar qualidade de fato é uma tarefa complexa, mas ela pode ser vista como um método gerencial que através de procedimentos disseminados por toda a organização, busca garantir um produto final que satisfaça às expectativas dos stakeholders.
 
-No contexto de desenvolvimento de software, qualidade pode ser entendida como um conjunto de características a serem satisfeitas, de modo que o produto de software atenda às necessidades de seus usuários. Entretanto, tal nível de satisfação nem sempre é alcançado de forma espontânea, devendo ser continuamente construído. Assim, a qualidade do produto depende fortemente do seu respectivo processo de desenvolvimento.
+Conforme a norma ISO/IEC 25010, a qualidade do software está relacionada à sua capacidade de atender às necessidades dos stakeholders ao longo do processo de desenvolvimento. Para o aplicativo de organização de treinos, foram selecionadas características e subcaracterísticas que orientam diretamente a experiência do usuário durante o uso.
 
-A norma internacional ISO/IEC 25010, que é uma atualização da ISO/IEC 9126, define oito características e 30 subcaracterísticas de qualidade para produtos de software.
-Com base nessas características e nas respectivas sub-características, identifique as sub-características que sua equipe utilizará como base para nortear o desenvolvimento do projeto de software considerando-se alguns aspectos simples de qualidade. Justifique as subcaracterísticas escolhidas pelo time e elenque as métricas que permitirão a equipe avaliar os objetos de interesse.
+---
 
-> **Links Úteis**:
->
-> - [ISO/IEC 25010:2011 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models](https://www.iso.org/standard/35733.html/)
-> - [Análise sobre a ISO 9126 – NBR 13596](https://www.tiespecialistas.com.br/analise-sobre-iso-9126-nbr-13596/)
-> - [Qualidade de Software - Engenharia de Software 29](https://www.devmedia.com.br/qualidade-de-software-engenharia-de-software-29/18209/)
+### Características e Subcaracterísticas Selecionadas
+
+**1. Adequação Funcional**  
+Subcaracterística (Completude Funcional): O app deve permitir o registro completo das informações essenciais (exercício, carga e repetições).
+
+Justificativa: Sem um histórico completo, o acompanhamento da evolução do usuário fica comprometido, impactando diretamente a motivação.
+
+---
+
+**2. Usabilidade**  
+Subcaracterística (Inteligibilidade e Aprendibilidade): O fluxo de uso deve ser intuitivo, permitindo iniciar e registrar treinos sem dificuldade.
+
+Justificativa: O público-alvo inclui iniciantes, que precisam de uma interface simples. Interfaces complexas aumentam a chance de abandono do app.
+
+---
+
+**3. Confiabilidade**  
+Subcaracterística (Tolerância a Falhas): O sistema deve manter os dados do treino mesmo em situações de instabilidade.
+
+Justificativa: A perda de dados durante o treino compromete a confiança do usuário no sistema.
+
+---
+
+**4. Eficiência de Desempenho**  
+Subcaracterística (Comportamento em relação ao Tempo): O carregamento das fichas de treino deve ser rápido.
+
+Justificativa: O uso ocorre em ambiente dinâmico (academia), onde o tempo de resposta impacta diretamente a experiência.
+
+---
+
+### 5.2 Métricas de Avaliação
+
+| Característica | Métrica | Método de Avaliação | Meta |
+|--------------|--------|---------------------|------|
+| Funcionalidade | Taxa de sucesso no registro | Percentual de treinos com dados salvos corretamente | 100% |
+| Usabilidade | Tempo de conclusão | Tempo para registrar uma série | < 5 segundos |
+| Usabilidade | Legibilidade da interface | Avaliação visual (contraste e fonte) | Conforme WCAG |
+| Eficiência | Tempo de carregamento | Tempo para abrir ficha de treino | ≤ 2 segundos (4G) |
+| Confiabilidade | Persistência de dados | Teste de fechamento do app | Dados mantidos localmente |
