@@ -61,7 +61,14 @@ A qualidade de software não está apenas relacionada ao funcionamento do sistem
 
 No contexto deste projeto, que propõe um aplicativo para organização de treinos, a qualidade está diretamente ligada à experiência do usuário durante a atividade física. Um sistema lento, confuso ou que perde dados pode gerar frustração e desmotivação, indo contra o objetivo principal do projeto.
 
-Por isso, foram selecionadas algumas características e subcaracterísticas consideradas mais relevantes para esse cenário.
+Para isso, foram selecionadas subcaracterísticas simples e relevantes, considerando o contexto de uso do aplicativo:
+
+- Funcionalidade → Completude funcional  
+- Usabilidade → Inteligibilidade e Aprendibilidade  
+- Confiabilidade → Tolerância a falhas  
+- Eficiência → Tempo de resposta  
+
+Essas subcaracterísticas foram escolhidas por serem suficientes para avaliar os principais problemas que podem impactar o uso do aplicativo durante o treino.
 
 ### Funcionalidade (Completude Funcional)
 
