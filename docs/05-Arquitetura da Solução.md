@@ -35,9 +35,17 @@ Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do ba
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+## Tecnologias Utilizadas
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+- **Git**: Ferramenta utilizada para o versionamento do código.
+- **GitHub**: Repositório para armazenar os arquivos do projeto.
+
+- **IDEs**: Softwares utilizados para o desenvolvimento do código
+  - Visual Studio Code
+  - Expo
+
+- **SQLite**: Banco de dados não relacional para armazenamento das informações da aplicação.
+- **React Native**: Framework para desenvolvimento da interface do aplicativo.
 
 ## Hospedagem
 
