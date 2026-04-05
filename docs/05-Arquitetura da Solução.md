@@ -57,46 +57,46 @@ Explique como a hospedagem e o lançamento da plataforma foi feita.
 ## Qualidade de Software
 
 
-Conforme a norma ISO/IEC 25010, a qualidade do software está relacionada à sua capacidade de atender às necessidades dos stakeholders ao longo do processo de desenvolvimento. Para o aplicativo de organização de treinos, foram selecionadas características e subcaracterísticas que orientam diretamente a experiência do usuário durante o uso.
+A qualidade de software não está apenas relacionada ao funcionamento do sistema, mas à forma como ele resolve problemas reais do usuário. De acordo com a ISO/IEC 25010 (e sua base na ISO/IEC 9126), a qualidade pode ser analisada a partir de características que ajudam a evitar falhas comuns no uso de sistemas.
 
----
+No contexto deste projeto, que propõe um aplicativo para organização de treinos, a qualidade está diretamente ligada à experiência do usuário durante a atividade física. Um sistema lento, confuso ou que perde dados pode gerar frustração e desmotivação, indo contra o objetivo principal do projeto.
 
-### Características e Subcaracterísticas Selecionadas
+Por isso, foram selecionadas algumas características e subcaracterísticas consideradas mais relevantes para esse cenário.
 
-**1. Adequação Funcional**  
-Subcaracterística (Completude Funcional): O app deve permitir o registro completo das informações essenciais (exercício, carga e repetições).
+### Funcionalidade (Completude Funcional)
 
-Justificativa: Sem um histórico completo, o acompanhamento da evolução do usuário fica comprometido, impactando diretamente a motivação.
+O sistema precisa permitir que o usuário registre todas as informações importantes do treino, como exercício, carga e repetições.
 
----
+Sem esse registro completo, o aplicativo deixa de cumprir seu principal objetivo, que é acompanhar a evolução do usuário ao longo do tempo. Isso pode gerar a sensação de que o treino não está sendo aproveitado corretamente, reduzindo a motivação.
 
-**2. Usabilidade**  
-Subcaracterística (Inteligibilidade e Aprendibilidade): O fluxo de uso deve ser intuitivo, permitindo iniciar e registrar treinos sem dificuldade.
+### Usabilidade (Inteligibilidade e Aprendibilidade)
 
-Justificativa: O público-alvo inclui iniciantes, que precisam de uma interface simples. Interfaces complexas aumentam a chance de abandono do app.
+O aplicativo deve ser fácil de entender desde o primeiro uso. O usuário precisa conseguir iniciar um treino e registrar suas séries sem esforço ou necessidade de aprendizado.
 
----
+Isso é especialmente importante para iniciantes, que já estão lidando com o esforço físico. Se o sistema exigir atenção excessiva ou for confuso, há grande chance de abandono.
 
-**3. Confiabilidade**  
-Subcaracterística (Tolerância a Falhas): O sistema deve manter os dados do treino mesmo em situações de instabilidade.
+### Confiabilidade (Tolerância a Falhas)
 
-Justificativa: A perda de dados durante o treino compromete a confiança do usuário no sistema.
+Durante o treino, o usuário pode alternar entre aplicativos ou enfrentar problemas de conexão. Mesmo assim, o sistema deve manter os dados já registrados.
 
----
+A perda de informações, como uma série já concluída, gera frustração imediata e diminui a confiança no aplicativo.
 
-**4. Eficiência de Desempenho**  
-Subcaracterística (Comportamento em relação ao Tempo): O carregamento das fichas de treino deve ser rápido.
+### Eficiência de Desempenho (Tempo de Resposta)
 
-Justificativa: O uso ocorre em ambiente dinâmico (academia), onde o tempo de resposta impacta diretamente a experiência.
+O aplicativo deve responder rapidamente às ações do usuário, principalmente ao carregar a ficha de treino.
 
----
+Como o uso ocorre em um ambiente dinâmico, atrasos no carregamento ou lentidão nas interações prejudicam a experiência e podem desestimular o uso contínuo.
 
-### 5.2 Métricas de Avaliação
+### Métricas de Avaliação
 
-| Característica | Métrica | Método de Avaliação | Meta |
-|--------------|--------|---------------------|------|
-| Funcionalidade | Taxa de sucesso no registro | Percentual de treinos com dados salvos corretamente | 100% |
-| Usabilidade | Tempo de conclusão | Tempo para registrar uma série | < 5 segundos |
-| Usabilidade | Legibilidade da interface | Avaliação visual (contraste e fonte) | Conforme WCAG |
-| Eficiência | Tempo de carregamento | Tempo para abrir ficha de treino | ≤ 2 segundos (4G) |
-| Confiabilidade | Persistência de dados | Teste de fechamento do app | Dados mantidos localmente |
+| Característica | Métrica | Como medir | Meta |
+|--------------|--------|------------|------|
+| Funcionalidade | Registro completo | % de treinos com todos os dados salvos | 100% |
+| Usabilidade | Tempo de uso | Tempo para registrar uma série | < 5 segundos |
+| Usabilidade | Clareza da interface | Avaliação de legibilidade | Conforme WCAG |
+| Eficiência | Tempo de carregamento | Tempo para abrir ficha | ≤ 2 segundos |
+| Confiabilidade | Persistência de dados | Teste ao fechar o app | Dados mantidos localmente |
+
+### Considerações finais
+
+Dessa forma, a qualidade do sistema não é tratada apenas como um conceito teórico, mas como um conjunto de decisões práticas voltadas para evitar problemas reais durante o uso. A definição de métricas permite avaliar se o aplicativo atende às necessidades do usuário e oferece uma experiência consistente e confiável.
