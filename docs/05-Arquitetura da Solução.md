@@ -15,12 +15,11 @@ Em resumo, o sistema é composto por classes que gerenciam a autenticação e o 
 
 ## Modelo ER
 
-O Modelo ER do VivaFit foi elaborado em notação conceitual (Chen), representando as entidades, os relacionamentos e os atributos essenciais do domínio da aplicação. O diagrama foi organizado em blocos de usuário, planejamento, execução e progresso para facilitar a leitura e a compreensão da estrutura de dados proposta.
+O Modelo ER do VivaFit foi elaborado em notação conceitual (Chen), representando as entidades, os relacionamentos e os atributos centrais do domínio da aplicação. O diagrama apresenta a estrutura de dados necessária para o gerenciamento de usuários, planos de treino, catálogo de exercícios, execuções de séries e acompanhamento da evolução física.
 
-As principais entidades do modelo são Usuario, PlanoTreino, Exercicio, PlanoTreinoExercicio, SessaoTreino, SessaoExercicio, RegistroSerie e RegistroCorporal. Os relacionamentos demonstram como o usuário cria planos, executa sessões de treino, registra o progresso corporal e utiliza exercícios vinculados ao planejamento e à execução dos treinos.
+As principais entidades do modelo são Usuario, Administrador, PlanoTreino, Exercicio, ExecucaoSerie e RegistroProgresso. Os relacionamentos mostram como o usuário possui planos e realiza registros e execuções, como o administrador cadastra exercícios e como os exercícios compõem os planos de treino e geram histórico de execução.
 
-![Modelo ER Conceitual - VivaFit](<img width="4464" height="6084" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/6cfe52d5-0fe9-4203-a041-f4085f112e42" />
-)
+![Modelo ER Conceitual - VivaFit](img/01-modelo-er-chan.png)
 
 ## Esquema Relacional
 
@@ -28,8 +27,7 @@ O Esquema Relacional corresponde à representação dos dados em tabelas juntame
  
 As referências abaixo irão auxiliá-lo na geração do artefato “Esquema Relacional”.
 
-> - [Criando um modelo relacional - Documentação da IBM](<img width="4555" height="1321" alt="01-modelo-er-chan" src="https://github.com/user-attachments/assets/b6931fbb-851f-4c84-b3f0-417507079eb6" />
-)
+> - [Criando um modelo relacional - Documentação da IBM](https://www.ibm.com/docs/pt-br/cognos-analytics/10.2.2?topic=designer-creating-relational-model)
 
 ## Modelo Físico
 
