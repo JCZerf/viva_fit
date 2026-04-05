@@ -132,7 +132,7 @@ Este processo descreve como os usuários criam, personalizam e adaptam suas roti
    - Frequência semanal (3x, 4x, 5x, 6x)
    - Duração estimada por sessão (30-40 min, 60 min, 90+ min)
    - Divisão muscular (ABC, ABCD, Push-Pull-Legs, Full Body, etc.)
-4. **Sistema Sugere Template:** Baseado nos parâmetros, sistema oferece modelos prontos
+4. **Sistema Apresenta Modelos de Referência:** : Baseado nos parâmetros informados, o sistema exibe modelos de treino previamente cadastrados por profissionais de Educação Física parceiros, que podem ser utilizados como ponto de partida mediante orientação profissional
 5. **Decisão:** Aceitar template ou personalizar?
    - Se aceitar: Avança para passo 7
    - Se personalizar: Prossegue para passo 6
@@ -141,10 +141,12 @@ Este processo descreve como os usuários criam, personalizam e adaptam suas roti
    - Ajustar séries, repetições, descanso
    - Reorganizar ordem dos exercícios (arrastar e soltar)
    - Adicionar observações/lembretes
-7. **Validação:** Sistema verifica:
-   - Equilíbrio entre grupos musculares
+7. **Verificação:** Sistema confere:
+   - Equilíbrio entre grupos musculares, de responsabilidade do profissional de 
+     Educação Física
    - Tempo estimado vs. disponibilidade declarada
-   - Compatibilidade com nível de experiência
+   - Compatibilidade com nível de experiência, de responsabilidade do profissional de 
+     Educação Física
 8. **Decisão:** Validação aprovada?
    - Se não: Sistema exibe alertas/sugestões e retorna ao passo 6
    - Se sim: Avança para passo 9
@@ -157,7 +159,7 @@ Este processo descreve como os usuários criam, personalizam e adaptam suas roti
 - **Automação Inteligente:** Templates predefinidos eliminam necessidade de criar do zero (economia de 60-90 minutos)
 - **Flexibilidade:** Troca de dias/exercícios em tempo real sem recriar todo o plano
 - **Adaptação Contextual:** Sugestões automáticas para treinos em casa, hotel ou com equipamentos limitados (atende Cleverson - Caminhoneiro)
-- **Progressão Automática:** Sistema sugere aumento de cargas baseado em desempenho histórico
+- **Progressão Assistida:** Sistema exibe o histórico de desempenho do usuário para que haja a orientação de um profissional na progressão de cargas ao longo do tempo
 - **Acessibilidade:** Interface visual simplificada para iniciantes (atende Beatriz - Estagiária)
 
 ![Processo 2](img/02-bpmn-proc2.png)
@@ -194,7 +196,7 @@ A priorização considerou o prazo de desenvolvimento (3 meses), a equipe dispon
 |------|-------------------------|------------|------------------|
 |RF-001| O sistema deve permitir que o usuário realize cadastro com e-mail e senha | Must have | Todas |
 |RF-002| O sistema deve permitir que o usuário faça login e logout da aplicação | Must have | Todas |
-|RF-003| O sistema deve permitir criar um plano de treino personalizado definindo exercícios, séries e repetições | Must have | Dayane, Juliana |
+|RF-003| O sistema deve permitir que o usuário registre e organize o plano de treino indicado pelo seu profissional de Educação Física, definindo exercícios, séries e repetições | Must have | Dayane, Juliana |
 |RF-004| O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos | Must have | Ricardo |
 |RF-005| O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas | Must have | Sebastião, Ricardo |
 |RF-006| O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica | Should have | Beatriz |
@@ -228,6 +230,7 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 | R-02 | Não será desenvolvido módulo de backend, devendo o sistema funcionar apenas com armazenamento local no dispositivo. |
 | R-03 | O projeto contará com equipe composta por 6 integrantes. |
 | R-05 | A aplicação será desenvolvida exclusivamente para ambiente mobile, não contemplando versão web nesta etapa. |
+| R-06 | O aplicativo não realizará prescrição de treinos, função exclusiva de profissionais habilitados de Educação Física. O sistema atuará como ferramenta de suporte ao registro e acompanhamento do plano indicado pelo profissional. |
 
 
 ## Diagrama de Casos de Uso
