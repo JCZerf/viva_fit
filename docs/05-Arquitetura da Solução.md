@@ -21,7 +21,7 @@ As principais entidades do modelo são Usuario, Administrador, PlanoTreino, Exer
 
 ## Esquema Relacional
 
-O projeto da base de dados corresponde à representação das entidades e relacionamentos identificadas no Modelo ER, no formato de tabelas, com colunas e chaves primárias/estrangeiras necessárias para representar corretamente as restrições de integridade.
+O projeto da base de dados corresponde à representação das entidades e relacionamentos identificados no Modelo ER, no formato de tabelas, com colunas e chaves primárias/estrangeiras necessárias para representar corretamente as restrições de integridade.
 
 ![Esquema Relacional](img/modelo_relacional_vivafit_v8.drawio.png)
 
