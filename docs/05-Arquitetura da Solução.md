@@ -11,7 +11,6 @@ Em resumo, o sistema é composto por classes que gerenciam a autenticação e o 
 ![Diagrama de Classe UML - VivaFit_v 2](https://github.com/user-attachments/assets/f811dd9e-bf94-483d-9af3-494dfa124ea6)
 
 
-
 ## Modelo ER
 
 O Modelo ER do VivaFit foi elaborado em notação conceitual (Chen), representando as entidades, os relacionamentos e os atributos centrais do domínio da aplicação. O diagrama apresenta a estrutura de dados necessária para o gerenciamento de usuários, planos de treino, catálogo de exercícios, execuções de séries e acompanhamento da evolução física.
@@ -29,8 +28,6 @@ O projeto da base de dados corresponde à representação das entidades e relaci
 ## Modelo Físico
 
 Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do banco de dados. Este arquivo deverá ser incluído dentro da pasta src\bd.
-
-## Tecnologias Utilizadas
 
 ## Tecnologias Utilizadas
 
