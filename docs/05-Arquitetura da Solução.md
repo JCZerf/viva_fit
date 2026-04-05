@@ -8,7 +8,8 @@ O aplicativo será desenvolvido para dispositivos móveis com foco principal na 
 
 Em resumo, o sistema é composto por classes que gerenciam a autenticação e o perfil dos usuários (comum e administrador), a criação e duplicação de planos de treinos personalizados, o catálogo de exercícios com suporte a tutoriais, o registro detalhado das execuções de séries (cargas e repetições) e o acompanhamento da evolução física através de registros periódicos de peso e medidas.
 
-![Classe UML - VivaFit](https://github.com/user-attachments/assets/2d49601b-22b2-4f03-a5fb-8b6fef5eaed5)
+![Diagrama de Classe UML - VivaFit_v 2](https://github.com/user-attachments/assets/f811dd9e-bf94-483d-9af3-494dfa124ea6)
+
 
 
 ## Modelo ER
