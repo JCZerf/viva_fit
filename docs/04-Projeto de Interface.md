@@ -35,4 +35,4 @@ Os wireframes do VivaFit representam a estrutura inicial das telas da aplicaçã
 
 Eles foram desenvolvidos tanto no formato desktop quanto mobile, permitindo visualizar e adaptar a experiência para diferentes dispositivos e contextos de uso. Esses protótipos servem como base para validar o fluxo de interação e garantir que a aplicação atenda às necessidades do público-alvo de maneira prática, eficiente e alinhada aos objetivos do projeto.
 
-![Wireframes VivaFit](img/Wireframes_VivaFit.jpg)
+![Wireframes VivaFit](img/Wireframes_VivaFit1.jpg)
