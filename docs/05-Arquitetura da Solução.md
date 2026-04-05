@@ -101,7 +101,7 @@ Como o uso ocorre em um ambiente dinâmico, atrasos no carregamento ou lentidão
 | Funcionalidade | Registro completo | % de treinos com todos os dados salvos | 100% |
 | Usabilidade | Tempo de uso | Tempo para registrar uma série | < 5 segundos |
 | Usabilidade | Clareza da interface | Avaliação de legibilidade | Conforme WCAG |
-| Eficiência | Tempo de carregamento | Tempo para abrir ficha | ≤ 2 segundos |
+| Eficiência | Tempo de carregamento | Tempo para abrir ficha | < 3 segundos |
 | Confiabilidade | Persistência de dados | Teste ao fechar o app | Dados mantidos localmente |
 
 ### Considerações finais
