@@ -8,8 +8,8 @@ Além disso, cada layout possui versões para desktop e mobile, garantindo uma e
 
 ## Layout Padrão 1 (Fundo Escuro)
 
-![Layout Padrão 1 - VivaFit](img/Template-padrão-VivaFit-1.jpg) 
+![Layout Padrão 1 - VivaFit](img/template-padrao-VivaFit-1.jpg) 
 
 ## Layout Padrão 2 (Fundo Claro)
 
-![Layout Padrão 2 - VivaFit](img/Template-padrão-VivaFit-2.jpg)
+![Layout Padrão 2 - VivaFit](img/template-padrao-VivaFit-2.jpg)
