@@ -59,6 +59,8 @@ Explique como a hospedagem e o lançamento da plataforma foi feita.
 
 A qualidade de software não está apenas relacionada ao funcionamento do sistema, mas à forma como ele resolve problemas reais do usuário. De acordo com a ISO/IEC 25010 (e sua base na ISO/IEC 9126), a qualidade pode ser analisada a partir de características que ajudam a evitar falhas comuns no uso de sistemas.
 
+Foi adotado o modelo de qualidade da ISO/IEC 25010 como técnica para definição dos atributos de qualidade do sistema, permitindo estruturar a análise com base em características e subcaracterísticas reconhecidas.
+
 No contexto deste projeto, que propõe um aplicativo para organização de treinos, a qualidade está diretamente ligada à experiência do usuário durante a atividade física. Um sistema lento, confuso ou que perde dados pode gerar frustração e desmotivação, indo contra o objetivo principal do projeto.
 
 Para isso, foram selecionadas subcaracterísticas simples e relevantes, considerando o contexto de uso do aplicativo:
@@ -69,6 +71,8 @@ Para isso, foram selecionadas subcaracterísticas simples e relevantes, consider
 - Eficiência → Tempo de resposta  
 
 Essas subcaracterísticas foram escolhidas por serem suficientes para avaliar os principais problemas que podem impactar o uso do aplicativo durante o treino.
+
+Outras características da ISO/IEC 25010, como segurança, compatibilidade e portabilidade, não foram priorizadas neste projeto, pois não impactam diretamente o uso durante o treino, que é o foco principal da aplicação.
 
 ### Funcionalidade (Completude Funcional)
 
@@ -101,7 +105,7 @@ Como o uso ocorre em um ambiente dinâmico, atrasos no carregamento ou lentidão
 | Funcionalidade | Registro completo | % de treinos com todos os dados salvos | 100% |
 | Usabilidade | Tempo de uso | Tempo para registrar uma série | < 5 segundos |
 | Usabilidade | Clareza da interface | Avaliação de legibilidade | Conforme WCAG |
-| Eficiência | Tempo de carregamento | Tempo para abrir ficha | < 3 segundos |
+| Eficiência | Tempo de carregamento | Tempo para abrir ficha | ≤ 2 segundos |
 | Confiabilidade | Persistência de dados | Teste ao fechar o app | Dados mantidos localmente |
 
 ### Considerações finais
