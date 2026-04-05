@@ -1,12 +1,15 @@
 # Template Padrão da Aplicação
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>
+A seguir, apresenta-se o layout padrão da aplicação VivaFit que será utilizado em todas as páginas, com a definição de identidade visual, aspectos de responsividade e iconografia.
 
-Layout padrão da aplicação que será utilizado em todas as páginas com a definição de identidade visual, aspectos de responsividade e iconografia.
+Foram desenvolvidos dois layouts principais, com variação de cores para melhor adaptação ao contexto de uso: um com fundo escuro, que prioriza conforto visual e destaque dos elementos, e outro com fundo claro, acompanhado de uma barra superior para organização das informações e navegação.
 
-> **Links Úteis**:
->
-> - [CSS Website Layout (W3Schools)](https://www.w3schools.com/css/css_website_layout.asp)
-> - [Website Page Layouts](http://www.cellbiol.com/bioinformatics_web_development/chapter-3-your-first-web-page-learning-html-and-css/website-page-layouts/)
-> - [Perfect Liquid Layout](https://matthewjamestaylor.com/perfect-liquid-layouts)
-> - [How and Why Icons Improve Your Web Design](https://usabilla.com/blog/how-and-why-icons-improve-you-web-design/)
+Além disso, cada layout possui versões para desktop e mobile, garantindo uma experiência consistente e adaptada a diferentes dispositivos. Essas variações asseguram uniformidade visual ao mesmo tempo em que oferecem flexibilidade na experiência do usuário.
+
+## Layout Padrão 1 (Fundo Escuro)
+
+![Layout Padrão 1 - VivaFit](img/Template-padrão-VivaFit-1.jpg) 
+
+## Layout Padrão 2 (Fundo Claro)
+
+![Layout Padrão 2 - VivaFit](img/Template-padrão-VivaFit-2.jpg)
