@@ -1,15 +1,18 @@
 # Programação de Funcionalidades
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="5-Arquitetura da Solução.md"> Arquitetura da Solução</a>
-
-Implementação do sistema descritas por meio dos requisitos funcionais e/ou não funcionais. Deve relacionar os requisitos atendidos os artefatos criados (código fonte) além das estruturas de dados utilizadas e as instruções para acesso e verificação da implementação que deve estar funcional no ambiente de hospedagem.
-
-Para cada requisito funcional, pode ser entregue um artefato desse tipo
-
-> **Links Úteis**:
->
-> - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
-> - [JSON Tutorial](https://www.w3resource.com/JSON)
-> - [JSON Data Set Sample](https://opensource.adobe.com/Spry/samples/data_region/JSONDataSetSample.html)
-> - [JSON - Introduction (W3Schools)](https://www.w3schools.com/js/js_json_intro.asp)
-> - [JSON Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/json/index.htm)
+| ID     | Descrição do Requisito | Artefatos Produzidos | Aluno(a) Responsável |
+|--------|-------------------------|-----------------------|------------------------|
+| **RF-01** | O sistema deve permitir que o usuário realize cadastro com e-mail e senha. |  | Maria Luísa Greco |
+| **RF-02** | O sistema deve permitir que o usuário faça login e logout da aplicação. | | Maria Luísa Greco |
+| **RF-03** | O sistema deve permitir que o usuário registre e organize o plano de treino indicado pelo seu profissional de Educação Física, definindo exercícios, séries e repetições. | | José Carlos Leite |
+| **RF-04** | O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos. | | José Carlos Leite |
+| **RF-05** | O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas. | | Jefferson Torres |
+| **RF-06** |O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica. | | Jefferson Torres |
+| **RF-07** |O sistema deve permitir visualizar gráfico de evolução de carga por exercício ao longo do tempo. | | Darly Paim |
+| **RF-08** | O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista. | | Darly Paim |
+| **RF-09** | O sistema deve permitir editar ou substituir exercícios durante a execução do treino. | | Aline Oliveira |
+| **RF-10** | O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. | | Aline Oliveira |
+| **RF-11** | O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. | | Erick Costa |
+| **RF-12** | O sistema deve permitir duplicar um plano de treino existente para criar variações. | | Erick Costa |
+| **RF-13** | O sistema deve permitir ao administrador adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição. | | Jefferson Torres |
+| **RF-14** | O sistema deve permitir ao administrador visualizar relatório básico com número total de usuários cadastrados e treinos registrados. | | Maria Luísa Greco |
