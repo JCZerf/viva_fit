@@ -1,4 +1,4 @@
-//ainda será usado.
+//Ainda será usado quando for implementado o modo tema dinamico.
 export const lightTheme = {
   // Primary Colors
   primary: '#00B4A6',
@@ -35,6 +35,8 @@ export const lightTheme = {
   disabled: '#CCCCCC',
 };
 
+{/* Já uso como tema padrão do projeto. Quando for implementado o modo tema dinamico, esse tema será o tema claro e o 
+    "darkTheme" será o tema escuro */}
 export const darkTheme = {
   // Primary Colors
   primary: '#00B4A6',
