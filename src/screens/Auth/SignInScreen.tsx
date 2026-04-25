@@ -10,9 +10,6 @@ interface SignInScreenProps {
   navigation: any;
 }
 
-{/*Se tivessemos apenas importando o arquivo de style, não precisaria chamar dentro do componente. Mas como dentro do 
-  arquivo de estyle estamos usando o "theme", precisamos chamar o "style" dentro do componente, passando como parametro 
-  o "theme". */}
 export function SignInScreen({ navigation }: SignInScreenProps) {
 
   const styles = createAuthStyles;
