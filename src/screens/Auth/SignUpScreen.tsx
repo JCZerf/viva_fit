@@ -1,39 +1,20 @@
 import React from 'react';
 import {
-  View,
   Text,
-  StyleSheet,
   SafeAreaView,
 } from 'react-native';
-import { useTheme } from '../../contexts/ThemeContext';
 import { PrimaryButton } from '../../components';
-import { spacing, typography } from '../../config/styles';
+import { createAuthStyles } from './styles';
 
 interface SignUpScreenProps {
   navigation: any;
 }
 
+{/*Se tivessemos apenas importando o arquivo de style, não precisaria chamar dentro do componente. Mas como dentro do 
+  arquivo de estyle estamos usando o "theme", precisamos chamar o "style" dentro do componente, passando como parametro 
+  o "theme". */}
 export function SignUpScreen({ navigation }: SignUpScreenProps) {
-  const { theme } = useTheme();
-
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: theme.background,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: spacing.lg,
-    },
-    text: {
-      fontSize: typography.fontSize.lg,
-      color: theme.text,
-      marginBottom: spacing['2xl'],
-    },
-    button: {
-      marginTop: spacing.lg,
-      width: 200,
-    },
-  });
+  const styles = createAuthStyles;
 
   return (
     <SafeAreaView style={styles.container}>

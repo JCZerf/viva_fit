@@ -6,8 +6,8 @@ import {
   ActivityIndicator,
   ViewStyle,
 } from 'react-native';
-import { useTheme } from '../contexts/ThemeContext';
 import { typography, spacing, borderRadius } from '../config/styles';
+import { darkTheme } from '../config/colors';
 
 interface PrimaryButtonProps {
   label: string;
@@ -24,11 +24,10 @@ export function PrimaryButton({
   disabled = false,
   style,
 }: PrimaryButtonProps) {
-  const { theme } = useTheme();
 
   const styles = StyleSheet.create({
     button: {
-      backgroundColor: disabled ? theme.disabled : theme.primary,
+      backgroundColor: disabled ? darkTheme.disabled : darkTheme.primary,
       paddingVertical: spacing.md,
       paddingHorizontal: spacing.lg,
       borderRadius: borderRadius.lg,
@@ -38,7 +37,7 @@ export function PrimaryButton({
       opacity: disabled ? 0.6 : 1,
     },
     text: {
-      color: theme.textInverse,
+      color: darkTheme.textInverse,
       fontSize: typography.fontSize.base,
       fontWeight: '600',
       marginRight: loading ? spacing.sm : 0,
@@ -53,9 +52,12 @@ export function PrimaryButton({
       activeOpacity={0.7}
     >
       {loading && (
-        <ActivityIndicator color={theme.textInverse} size="small" />
+        <ActivityIndicator color={darkTheme.textInverse} size="small" />
       )}
       <Text style={styles.text}>{label}</Text>
     </TouchableOpacity>
   );
 }
+
+{/* Perceba que por enquanto só estamos utilizando o "darktheme", mas futuramente, quando implementarmos a troca de tema, 
+    poderemos usar o "theme" para acessar as cores dinamicamente. */}

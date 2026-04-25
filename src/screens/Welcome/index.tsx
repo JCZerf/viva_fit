@@ -2,92 +2,17 @@ import React from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   ScrollView,
   SafeAreaView,
-  useWindowDimensions,
 } from 'react-native';
-import { useTheme } from '../../contexts/ThemeContext';
 import { Logo, PrimaryButton, SecondaryButton } from '../../components';
-import { spacing, typography, borderRadius } from '../../config/styles';
+import { createWelcomeStyles } from './styles';
 
 interface WelcomeScreenProps {
   navigation: any;
 }
-
 export function WelcomeScreen({ navigation }: WelcomeScreenProps) {
-  const { theme } = useTheme();
-  const { height } = useWindowDimensions();
-
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#000000',
-    },
-    scrollContent: {
-      flexGrow: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: spacing.lg,
-      paddingVertical: spacing['4xl'],
-    },
-    logoContainer: {
-      marginBottom: spacing['2xl'],
-      alignItems: 'center',
-    },
-    logoWrapper: {
-      alignItems: 'center',
-      marginBottom: spacing.md,
-    },
-    brandName: {
-      fontSize: typography.fontSize['2xl'],
-      fontWeight: '700',
-      color: '#FFFFFF',
-      marginTop: spacing.sm,
-    },
-    tagline: {
-      fontSize: typography.fontSize.sm,
-      color: '#00B4A6',
-      marginTop: spacing.xs,
-      fontWeight: '500',
-    },
-    contentContainer: {
-      alignItems: 'center',
-      marginBottom: spacing['4xl'],
-    },
-    mainTitle: {
-      fontSize: typography.fontSize['3xl'],
-      fontWeight: '700',
-      color: '#FFFFFF',
-      marginBottom: spacing.md,
-      textAlign: 'center',
-      letterSpacing: 0.5,
-    },
-    subtitle: {
-      fontSize: typography.fontSize.base,
-      color: '#CCCCCC',
-      textAlign: 'center',
-      lineHeight: 24,
-      marginBottom: spacing['3xl'],
-      paddingHorizontal: spacing.md,
-    },
-    buttonContainer: {
-      width: '100%',
-      gap: spacing.md,
-    },
-    primaryButtonStyle: {
-      width: '100%',
-    },
-    secondaryButtonStyle: {
-      width: '100%',
-    },
-    footerText: {
-      fontSize: typography.fontSize.xs,
-      color: '#666666',
-      textAlign: 'center',
-      marginTop: spacing['2xl'],
-    },
-  });
+  const styles = createWelcomeStyles;
 
   const handleSignIn = () => {
     navigation.navigate('SignIn');
@@ -108,7 +33,7 @@ export function WelcomeScreen({ navigation }: WelcomeScreenProps) {
           <View style={styles.logoWrapper}>
             <Logo size="large" />
             {/*<Text style={styles.brandName}>VivaFit</Text>*/}
-            <Text style={styles.tagline}>Treine. Evolua. Supere-se.</Text>
+            <Text style={styles.tagline}>Treine. Evolua. Supere-se</Text>
           </View>
         </View>
 

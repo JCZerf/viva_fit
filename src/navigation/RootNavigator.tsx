@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { useTheme } from '../contexts/ThemeContext';
 import { WelcomeScreen } from '../screens/Welcome';
 import { SignInScreen } from '../screens/Auth/SignInScreen';
 import { SignUpScreen } from '../screens/Auth/SignUpScreen';
@@ -15,7 +14,6 @@ export type RootStackParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export function RootNavigator() {
-  const { theme } = useTheme();
 
   return (
     <NavigationContainer>

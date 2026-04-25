@@ -1,3 +1,4 @@
+//ainda será usado.
 export const lightTheme = {
   // Primary Colors
   primary: '#00B4A6',
@@ -70,4 +71,4 @@ export const darkTheme = {
   disabled: '#555555',
 };
 
-export type Theme = typeof lightTheme;
+//export type Theme = typeof lightTheme;

@@ -5,8 +5,8 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-import { useTheme } from '../contexts/ThemeContext';
 import { typography, spacing, borderRadius } from '../config/styles';
+import { darkTheme } from '../config/colors';
 
 interface SecondaryButtonProps {
   label: string;
@@ -21,13 +21,12 @@ export function SecondaryButton({
   disabled = false,
   style,
 }: SecondaryButtonProps) {
-  const { theme } = useTheme();
 
   const styles = StyleSheet.create({
     button: {
       backgroundColor: 'transparent',
       borderWidth: 2,
-      borderColor: disabled ? theme.disabled : theme.primary,
+      borderColor: disabled ? darkTheme.disabled : darkTheme.primary,
       paddingVertical: spacing.md,
       paddingHorizontal: spacing.lg,
       borderRadius: borderRadius.lg,
@@ -36,7 +35,7 @@ export function SecondaryButton({
       opacity: disabled ? 0.6 : 1,
     },
     text: {
-      color: disabled ? theme.disabled : theme.primary,
+      color: disabled ? darkTheme.disabled : darkTheme.primary,
       fontSize: typography.fontSize.base,
       fontWeight: '600',
     },
@@ -53,3 +52,6 @@ export function SecondaryButton({
     </TouchableOpacity>
   );
 }
+
+/* Perceba que por enquanto só estamos utilizando o "darktheme", mas futuramente, quando implementarmos a troca de tema, 
+    poderemos usar o "theme" para acessar as cores dinamicamente. */
