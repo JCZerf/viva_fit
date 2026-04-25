@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 import { spacing, typography } from '../../config/styles';
 import  { darkTheme } from '../../config/colors'; 
 
-// Para chamar o "theme" podemos chamar como parametro na propria função "createAuthStyles"
 export const createAuthStyles = StyleSheet.create({
     container: {
       flex: 1,
