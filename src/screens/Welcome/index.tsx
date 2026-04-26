@@ -15,7 +15,7 @@ export function WelcomeScreen({ navigation }: WelcomeScreenProps) {
   const styles = createWelcomeStyles;
 
   const handleSignIn = () => {
-    navigation.navigate('SignIn');
+    navigation.navigate('Home');
   };
 
   const handleSignUp = () => {

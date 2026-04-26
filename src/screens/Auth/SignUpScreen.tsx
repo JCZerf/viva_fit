@@ -18,7 +18,7 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
       <Text style={styles.text}>Tela de Criar Conta (Em desenvolvimento)</Text>
       <PrimaryButton
         label="Voltar"
-        onPress={() => navigation.goBack()}
+        onPress={() => navigation.navigate('Home')}
         style={styles.button}
       />
     </SafeAreaView>
