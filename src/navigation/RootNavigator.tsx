@@ -4,17 +4,18 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { WelcomeScreen } from '../screens/Welcome';
 import { SignInScreen } from '../screens/Auth/SignInScreen';
 import { SignUpScreen } from '../screens/Auth/SignUpScreen';
+import ProgressScreen from '../screens/ProgressScreen';
 
 export type RootStackParamList = {
   Welcome: undefined;
   SignIn: undefined;
   SignUp: undefined;
+  Progress: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export function RootNavigator() {
-
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -33,6 +34,10 @@ export function RootNavigator() {
         <Stack.Screen
           name="SignUp"
           component={SignUpScreen}
+        />
+        <Stack.Screen
+          name="Progress"
+          component={ProgressScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>
