@@ -1,14 +1,13 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
 import { RootNavigator } from './src/navigation/RootNavigator';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 function AppContent() {
 
   return (
-    <>
+    <SafeAreaProvider>
       <RootNavigator />
-      <StatusBar />
-    </>
+    </SafeAreaProvider>
   );
 }
 
@@ -17,3 +16,6 @@ export default function App() {
       <AppContent />
   );
 }
+
+{/*Navegação com SafeAreaProvider para garantir que as 
+  telas respeitem a area do topo do dispositivo.*/}

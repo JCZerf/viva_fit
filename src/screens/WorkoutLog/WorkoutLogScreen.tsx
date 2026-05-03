@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
 import {
   Alert,
-  SafeAreaView,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { DevNavBar, PrimaryButton, SecondaryButton } from '../../components';
 import { darkTheme } from '../../config/colors';
-import { borderRadius, spacing, typography } from '../../config/styles';
+import { createWorkoutLogStyles } from './styles';
+import { InlineFeedback } from '../../components/InlineFeedback';
+
 
 interface WorkoutLogScreenProps {
   navigation: any;
@@ -27,6 +28,9 @@ interface LoggedSet {
 const plannedExercises = ['Supino reto', 'Remada baixa', 'Desenvolvimento'];
 
 export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
+
+ const styles = createWorkoutLogStyles;
+
   // Mock local da RF-004. Futuro: buscar exercício atual a partir do plano ativo.
   const [currentExercise, setCurrentExercise] = useState(plannedExercises[0]);
   const [load, setLoad] = useState('40');
@@ -67,13 +71,43 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
     Alert.alert('Série registrada', 'Carga e repetições salvas no mock visual.');
   };
 
+  // Feedback temporário para ações do usuário. Futuro: implementar sistema de notificações ou toasts.
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  // Exibe uma mensagem de feedback por alguns segundos.
+  const showFeedback = (message: string) => {
+    setFeedback(message);
+    setTimeout(() => setFeedback(null), 2500);
+  };
+
+  // Finaliza o treino atual. Futuro: implementar salvamento no histórico.
+  const handleFinishWorkout = () => {
+
+    if (loggedSets.length === 0) {
+
+      return showFeedback('Registre ao menos uma série antes de finalizar.');
+      
+    }
+  
+    setLoggedSets([]); // Temporariamente salvando os treinos em um array local.
+    showFeedback('Treino concluído e salvo no histórico!');
+    console.log(loggedSets);
+  };
+
+  // Navega para a tela de histórico de treinos.
+  const handleGoToTrainingHistory = () => {
+    navigation.navigate('TrainingHistory');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+        showsVerticalScrollIndicator={false}> 
+
+        {feedback && <InlineFeedback message={feedback} />}
+
         <View style={styles.header}>
           <Text style={styles.kicker}>Registro rápido</Text>
           <Text style={styles.title}>Treino em execução</Text>
@@ -175,12 +209,13 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
         </View>
 
         <PrimaryButton label="Registrar série" onPress={handleRegisterSet} />
-        <SecondaryButton label="Próximo exercício" onPress={() => setCurrentExercise(plannedExercises[1])} />
+        {/*<SecondaryButton label="Próximo exercício" onPress={() => setCurrentExercise(plannedExercises[1])} />*/}
 
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Séries registradas</Text>
             <Text style={styles.sectionCounter}>{loggedSets.length} hoje</Text>
+            
           </View>
 
           {loggedSets.map((set, index) => (
@@ -188,6 +223,7 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
               <View style={styles.loggedSetNumber}>
                 <Text style={styles.loggedSetNumberText}>{loggedSets.length - index}</Text>
               </View>
+             
 
               <View style={styles.loggedSetInfo}>
                 <Text style={styles.loggedSetTitle}>{set.exercise}</Text>
@@ -195,8 +231,12 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
                   {set.load} kg · {set.reps} repetições
                 </Text>
               </View>
+               
             </View>
           ))}
+          <PrimaryButton label="Finalizar Treino" onPress={handleFinishWorkout} />
+          <SecondaryButton label="Historico de Treinos" onPress={handleGoToTrainingHistory} />
+          
         </View>
       </ScrollView>
 
@@ -210,178 +250,5 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: darkTheme.background,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
-    paddingBottom: spacing.lg,
-  },
-  scroll: {
-    flex: 1,
-  },
-  content: {
-    gap: spacing.lg,
-    paddingBottom: spacing.lg,
-  },
-  header: {
-    gap: spacing.sm,
-  },
-  kicker: {
-    color: darkTheme.primary,
-    fontSize: typography.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
-  title: {
-    color: darkTheme.text,
-    fontSize: typography.fontSize['3xl'],
-    fontWeight: '700',
-  },
-  subtitle: {
-    color: darkTheme.textSecondary,
-    fontSize: typography.fontSize.base,
-    lineHeight: 22,
-  },
-  currentCard: {
-    backgroundColor: darkTheme.surface,
-    borderWidth: 1,
-    borderColor: darkTheme.border,
-    borderRadius: borderRadius.md,
-    padding: spacing.md,
-    gap: spacing.md,
-  },
-  cardLabel: {
-    color: darkTheme.textSecondary,
-    fontSize: typography.fontSize.sm,
-    fontWeight: '600',
-  },
-  currentExercise: {
-    color: darkTheme.secondary,
-    fontSize: typography.fontSize['2xl'],
-    fontWeight: '700',
-  },
-  exerciseTabs: {
-    gap: spacing.sm,
-  },
-  exerciseTab: {
-    borderWidth: 1,
-    borderColor: darkTheme.border,
-    borderRadius: borderRadius.md,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    backgroundColor: darkTheme.surfaceVariant,
-  },
-  exerciseTabActive: {
-    borderColor: darkTheme.primary,
-    backgroundColor: darkTheme.primary,
-  },
-  exerciseTabText: {
-    color: darkTheme.textSecondary,
-    fontSize: typography.fontSize.sm,
-    fontWeight: '700',
-  },
-  exerciseTabTextActive: {
-    color: darkTheme.textInverse,
-  },
-  quickForm: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  metricCard: {
-    flex: 1,
-    backgroundColor: darkTheme.surface,
-    borderWidth: 1,
-    borderColor: darkTheme.border,
-    borderRadius: borderRadius.md,
-    padding: spacing.md,
-    gap: spacing.sm,
-  },
-  label: {
-    color: darkTheme.textSecondary,
-    fontSize: typography.fontSize.sm,
-    fontWeight: '600',
-  },
-  metricInput: {
-    color: darkTheme.text,
-    fontSize: typography.fontSize['3xl'],
-    fontWeight: '700',
-    borderBottomWidth: 1,
-    borderBottomColor: darkTheme.border,
-    paddingVertical: spacing.xs,
-  },
-  quickButtons: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  quickButton: {
-    flex: 1,
-    backgroundColor: darkTheme.surfaceVariant,
-    borderWidth: 1,
-    borderColor: darkTheme.border,
-    borderRadius: borderRadius.md,
-    paddingVertical: spacing.sm,
-    alignItems: 'center',
-  },
-  quickButtonText: {
-    color: darkTheme.text,
-    fontSize: typography.fontSize.base,
-    fontWeight: '700',
-  },
-  section: {
-    gap: spacing.md,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  sectionTitle: {
-    color: darkTheme.text,
-    fontSize: typography.fontSize.lg,
-    fontWeight: '700',
-  },
-  sectionCounter: {
-    color: darkTheme.primary,
-    fontSize: typography.fontSize.sm,
-    fontWeight: '700',
-  },
-  loggedSetCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: darkTheme.surface,
-    borderWidth: 1,
-    borderColor: darkTheme.border,
-    borderRadius: borderRadius.md,
-    padding: spacing.md,
-  },
-  loggedSetNumber: {
-    width: 32,
-    height: 32,
-    borderRadius: borderRadius.full,
-    backgroundColor: darkTheme.secondary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  loggedSetNumberText: {
-    color: darkTheme.textInverse,
-    fontSize: typography.fontSize.sm,
-    fontWeight: '700',
-  },
-  loggedSetInfo: {
-    flex: 1,
-  },
-  loggedSetTitle: {
-    color: darkTheme.text,
-    fontSize: typography.fontSize.base,
-    fontWeight: '700',
-  },
-  loggedSetMeta: {
-    color: darkTheme.textSecondary,
-    fontSize: typography.fontSize.sm,
-    marginTop: spacing.xs,
-  },
-});
+{/*Navegação com SafeAreaView para garantir que as 
+  telas respeitem a area do topo do dispositivo.*/}
