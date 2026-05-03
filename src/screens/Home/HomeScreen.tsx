@@ -1,0 +1,80 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { DevNavBar } from '../../components';
+import { styles } from './styles';
+
+
+interface HomeScreenProps {
+  navigation: any;
+}
+
+export function HomeScreen({ navigation }: HomeScreenProps) {
+
+  const goTrainingPlan = () => {
+    navigation.navigate('TrainingPlan');
+  };
+
+  const goWorkoutLog = () => {
+    navigation.navigate('WorkoutLog');
+  };
+
+  const quickActions = [
+    {
+      id: 'plan',
+      title: 'Plano de Treino',
+      subtitle: 'Organize exercicios, series e repeticoes.',
+      onPress: goTrainingPlan,
+    },
+    {
+      id: 'log',
+      title: 'Registro de Treino',
+      subtitle: 'Registre cargas e repeticoes rapidamente.',
+      onPress: goWorkoutLog,
+    },
+    {
+      id: 'catalog',
+      title: 'Catalogo de Exercicios',
+      subtitle: 'Consulte opcoes para montar variacoes.',
+      //onPress: goWorkoutLog,
+    }
+  ];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.title}>Bem-vindo, Jefferson</Text>
+        <Text style={styles.subtitle}>Acesse rapidamente as principais funcoes.</Text>
+
+        <View style={styles.summaryRow}>
+          {quickActions.map((action) => (
+            <TouchableOpacity
+              key={action.id}
+              style={styles.summaryItem}
+              onPress={action.onPress}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.summaryValue}>{action.title}</Text>
+              <Text style={styles.summaryLabel}>{action.subtitle}</Text>
+            </TouchableOpacity>
+          ))}
+
+        </View>
+      </View>
+
+      <DevNavBar
+        activeRoute="Home"
+        onGoHome={() => navigation.navigate('Home')}
+        onGoTrainingPlan={() => navigation.navigate('TrainingPlan')}
+        onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
+      />
+    </SafeAreaView>
+  );
+}
+
+{/*Navegação com SafeAreaView para garantir que as 
+  telas respeitem a area do topo do dispositivo.*/}

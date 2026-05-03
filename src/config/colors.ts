@@ -39,18 +39,18 @@ export const lightTheme = {
     "darkTheme" será o tema escuro */}
 export const darkTheme = {
   // Primary Colors
-  primary: '#00B4A6',
-  primaryDark: '#008E88',
-  primaryLight: '#33C9BC',
+  primary: '#12F77A',
+  primaryDark: '#08C15D',
+  primaryLight: '#59FF9E',
 
   // Secondary Colors
-  secondary: '#FF6B6B',
-  secondaryLight: '#FF9999',
+  secondary: '#EFFF00',
+  secondaryLight: '#F5FF5A',
 
   // Background & Surface
-  background: '#121212',
-  surface: '#1E1E1E',
-  surfaceVariant: '#2C2C2C',
+  background: '#111216',
+  surface: '#1A1C22',
+  surfaceVariant: '#252933',
 
   // Text
   text: '#FFFFFF',
@@ -59,18 +59,18 @@ export const darkTheme = {
   textInverse: '#000000',
 
   // Border
-  border: '#333333',
-  divider: '#2C2C2C',
+  border: '#2E3340',
+  divider: '#242833',
 
   // Status
   success: '#00C896',
-  warning: '#FFB800',
+  warning: '#EFFF00',
   error: '#FF4444',
   info: '#2196F3',
 
   // Misc
-  placeholder: '#666666',
-  disabled: '#555555',
+  placeholder: '#6D7587',
+  disabled: '#4A5162',
 };
 
 //export type Theme = typeof lightTheme;

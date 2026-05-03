@@ -3,10 +3,11 @@ import {
   View,
   Text,
   ScrollView,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Logo, PrimaryButton, SecondaryButton } from '../../components';
 import { createWelcomeStyles } from './styles';
+import { HomeScreen } from '../Home/HomeScreen';
 
 interface WelcomeScreenProps {
   navigation: any;
@@ -14,12 +15,8 @@ interface WelcomeScreenProps {
 export function WelcomeScreen({ navigation }: WelcomeScreenProps) {
   const styles = createWelcomeStyles;
 
-  const handleSignIn = () => {
-    navigation.navigate('SignIn');
-  };
-
-  const handleSignUp = () => {
-    navigation.navigate('SignUp');
+  const goToHomeScreen = () => {
+    navigation.navigate('Home');
   };
 
   return (
@@ -52,12 +49,12 @@ export function WelcomeScreen({ navigation }: WelcomeScreenProps) {
         <View style={styles.buttonContainer}>
           <PrimaryButton
             label="Entrar"
-            onPress={handleSignIn}
+            onPress={goToHomeScreen}
             style={styles.primaryButtonStyle}
           />
           <SecondaryButton
             label="Criar Conta"
-            onPress={handleSignUp}
+            onPress={goToHomeScreen}
             style={styles.secondaryButtonStyle}
           />
         </View>
@@ -70,3 +67,6 @@ export function WelcomeScreen({ navigation }: WelcomeScreenProps) {
     </SafeAreaView>
   );
 }
+
+{/*Navegação com SafeAreaView para garantir que as 
+  telas respeitem a area do topo do dispositivo.*/}

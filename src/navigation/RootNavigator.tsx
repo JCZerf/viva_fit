@@ -2,13 +2,17 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { WelcomeScreen } from '../screens/Welcome';
-import { SignInScreen } from '../screens/Auth/SignInScreen';
-import { SignUpScreen } from '../screens/Auth/SignUpScreen';
+import { TrainingPlanScreen } from '../screens/TrainingPlan/TrainingPlanScreen';
+import { WorkoutLogScreen } from '../screens/WorkoutLog/WorkoutLogScreen';
+import { TrainingHistoryScreen } from '../screens/TrainingHistory/TrainingHistoryScreen';
+import { HomeScreen } from '../screens/Home/HomeScreen';
 
 export type RootStackParamList = {
   Welcome: undefined;
-  SignIn: undefined;
-  SignUp: undefined;
+  Home: undefined;
+  TrainingPlan: undefined;
+  WorkoutLog: undefined;
+  TrainingHistory: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -27,12 +31,20 @@ export function RootNavigator() {
           component={WelcomeScreen}
         />
         <Stack.Screen
-          name="SignIn"
-          component={SignInScreen}
+          name="Home"
+          component={HomeScreen}
         />
         <Stack.Screen
-          name="SignUp"
-          component={SignUpScreen}
+          name="TrainingPlan"
+          component={TrainingPlanScreen}
+        />
+        <Stack.Screen
+          name="WorkoutLog"
+          component={WorkoutLogScreen}
+        />
+         <Stack.Screen
+          name="TrainingHistory"
+          component={TrainingHistoryScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>
