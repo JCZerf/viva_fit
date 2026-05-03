@@ -23,6 +23,14 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     navigation.navigate('WorkoutLog');
   };
 
+  const goExerciseCatalog = () => {
+    navigation.navigate('ExerciseCatalog');
+  };
+
+  const goTrainingHistory = () => {
+    navigation.navigate('TrainingHistory');
+  };
+
   const quickActions = [
     {
       id: 'plan',
@@ -40,7 +48,13 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       id: 'catalog',
       title: 'Catalogo de Exercicios',
       subtitle: 'Consulte opcoes para montar variacoes.',
-      //onPress: goWorkoutLog,
+      onPress: goExerciseCatalog,
+    },
+    {
+      id: 'logTraining',
+      title: 'Historico de Treino',
+      subtitle: 'Revise seus treinos anteriores.',
+      onPress: goTrainingHistory,
     }
   ];
 
@@ -48,7 +62,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <Text style={styles.title}>Bem-vindo, Jefferson</Text>
-        <Text style={styles.subtitle}>Acesse rapidamente as principais funcoes.</Text>
+        <Text style={styles.subtitle}>Explore de forma rapida seus cards:</Text>
 
         <View style={styles.summaryRow}>
           {quickActions.map((action) => (
