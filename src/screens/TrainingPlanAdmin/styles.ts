@@ -15,7 +15,7 @@ export const createTrainingPlanStyles = StyleSheet.create({
   },
   content: {
     gap: spacing.lg,
-    paddingBottom: spacing.lg,
+    paddingBottom: spacing['4xl'],
   },
   header: {
     gap: spacing.sm,

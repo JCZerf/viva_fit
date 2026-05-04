@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Alert,
   ScrollView,
@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { DevNavBar, PrimaryButton, SecondaryButton } from '../../components';
 import { darkTheme } from '../../config/colors';
 import { createTrainingPlanStyles } from './styles';
+import { saveTrainingPlan, loadLatestTrainingPlan } from '../../database/repositories/trainingPlanRepository';
 
 interface TrainingPlanScreenProps {
   navigation: any;
@@ -23,18 +24,33 @@ interface ExerciseItem {
   reps: string;
 }
 
-export function TrainingPlanScreen({ navigation }: TrainingPlanScreenProps) {
+export function TrainingPlanScreenAdmin({ navigation }: TrainingPlanScreenProps) {
 
   const styles = createTrainingPlanStyles;
 
-  // Mock local para validar a interface. Futuro: trocar por dados persistidos/API.
   const [planName, setPlanName] = useState('Treino A - Superiores');
   const [trainerName, setTrainerName] = useState('Prof. Ricardo Souza');
   const [exercises, setExercises] = useState<ExerciseItem[]>([
-    { id: '1', name: 'Supino reto', sets: '4', reps: '10' },
-    { id: '2', name: 'Remada baixa', sets: '3', reps: '12' },
-    { id: '3', name: 'Desenvolvimento', sets: '3', reps: '10' },
+    
   ]);
+  // Carrega o plano mais recente do banco quando a tela abre.
+  // Se não houver nenhum salvo, mantém os valores padrão acima.
+  useEffect(() => {
+    loadLatestTrainingPlan().then((plan) => {
+      if (!plan) return; // Nenhum plano salvo ainda — usa os padrões.
+
+      setPlanName(plan.name);
+      setTrainerName(plan.trainer_name);
+      setExercises(
+        plan.items.map((item) => ({
+          id: String(item.id),
+          name: item.exercise_name,
+          sets: String(item.sets),
+          reps: String(item.reps),
+        }))
+      );
+    });
+  }, []);
 
   const handleExerciseChange = (
     id: string,
@@ -62,9 +78,28 @@ export function TrainingPlanScreen({ navigation }: TrainingPlanScreenProps) {
     setExercises((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const handleSave = () => {
-    // TODO: integrar persistência real quando a regra de dados estiver definida.
-    Alert.alert('Plano salvo', 'Seu plano de treino foi atualizado no mock visual.');
+  const handleSave = async () => {
+    if (!planName.trim()) {
+      Alert.alert('Campo obrigatório', 'Informe o nome do plano antes de salvar.');
+      return;
+    }
+
+    try {
+      // Converte exercícios da tela para o formato do repositório.
+      // order_index usa o índice para preservar a ordem de exibição.
+      const items = exercises.map((exercise, index) => ({
+        exercise_name: exercise.name,
+        sets: Number(exercise.sets) || 0,
+        reps: Number(exercise.reps) || 0,
+        order_index: index,
+      }));
+
+      await saveTrainingPlan(planName, trainerName, items);
+      Alert.alert('Plano salvo', 'Seu plano de treino foi salvo com sucesso!');
+    } catch (error) {
+      console.error('Erro ao salvar plano:', error);
+      Alert.alert('Erro', 'Não foi possível salvar o plano. Tente novamente.');
+    }
   };
 
   return (
@@ -73,10 +108,11 @@ export function TrainingPlanScreen({ navigation }: TrainingPlanScreenProps) {
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
           {/*<Text style={styles.kicker}>Plano indicado pelo profissional</Text>*/}
-          <Text style={styles.title}>Plano de Treino</Text>
+          <Text style={styles.title}>Plano de Treino (Admin)</Text>
           <Text style={styles.subtitle}>
             Organize exercícios, séries e repetições em uma ficha simples para
             consultar durante o treino.
@@ -221,7 +257,7 @@ export function TrainingPlanScreen({ navigation }: TrainingPlanScreenProps) {
       <DevNavBar
         activeRoute="TrainingPlan"
         onGoHome={() => navigation.navigate('Home')}
-        onGoTrainingPlan={() => navigation.navigate('TrainingPlan')}
+        onGoTrainingPlan={() => navigation.navigate('TrainingPlanUser')}
         onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
       />
     </SafeAreaView>

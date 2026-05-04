@@ -16,7 +16,7 @@ interface HomeScreenProps {
 export function HomeScreen({ navigation }: HomeScreenProps) {
 
   const goTrainingPlan = () => {
-    navigation.navigate('TrainingPlan');
+    navigation.navigate('TrainingPlanUser');
   };
 
   const goWorkoutLog = () => {
@@ -34,8 +34,8 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const quickActions = [
     {
       id: 'plan',
-      title: 'Plano de Treino',
-      subtitle: 'Organize exercicios, series e repeticoes.',
+      title: 'Meu Plano',
+      subtitle: 'Veja os planos criados pelo administrador.',
       onPress: goTrainingPlan,
     },
     {
@@ -83,7 +83,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       <DevNavBar
         activeRoute="Home"
         onGoHome={() => navigation.navigate('Home')}
-        onGoTrainingPlan={() => navigation.navigate('TrainingPlan')}
+        onGoTrainingPlan={() => navigation.navigate('TrainingPlanUser')}
         onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
       />
     </SafeAreaView>

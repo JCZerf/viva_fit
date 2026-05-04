@@ -177,4 +177,15 @@ export const createWorkoutLogStyles = StyleSheet.create({
     fontSize: typography.fontSize.sm,
     marginTop: spacing.xs,
   },
+  noExerciseHint: {
+    color: darkTheme.textSecondary,
+    fontSize: typography.fontSize.base,
+    fontStyle: 'italic',
+  },
+  emptyText: {
+    color: darkTheme.textSecondary,
+    fontSize: typography.fontSize.sm,
+    textAlign: 'center',
+    paddingVertical: spacing.md,
+  },
 });
