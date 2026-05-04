@@ -195,19 +195,19 @@ A priorização considerou o prazo de desenvolvimento (3 meses), a equipe dispon
 |ID    | Descrição do Requisito  | Prioridade | Persona Atendida |
 |------|-------------------------|------------|------------------|
 |RF-001| O sistema deve permitir que o usuário realize cadastro com e-mail e senha | Must have | Todas |
-|RF-002| O sistema deve permitir que o usuário faça login e logout da aplicação | Must have | Todas |
-|RF-003| O sistema deve permitir que o usuário registre e organize o plano de treino indicado pelo seu profissional de Educação Física, definindo exercícios, séries e repetições | Must have | Dayane, Juliana |
+|RF-002| O sistema deve permitir que o usuário administrador/educador físico faça login e logout da aplicação | Must have | Todas |
+|RF-003| O sistema deve permitir que o usuário visualize e siga o plano de treino indicado pelo seu profissional de Educação Física, que define exercícios, séries e repetições | Must have | Dayane, Juliana |
 |RF-004| O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos | Must have | Ricardo |
 |RF-005| O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas | Must have | Sebastião, Ricardo |
 |RF-006| O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica | Should have | Beatriz |
 |RF-007| O sistema deve permitir visualizar gráfico de evolução de carga por exercício ao longo do tempo | Should have | Ricardo, Sebastião |
 |RF-008| O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista | Should have | Dayane |
-|RF-009| O sistema deve permitir editar ou substituir exercícios durante a execução do treino | Should have | Juliana, Cleverson |
+|RF-009| O sistema deve permitir editar ou substituir exercícios | Should have | Juliana, Cleverson |
 |RF-010| O sistema deve incluir cronômetro de descanso entre séries com notificação sonora | Could have | Ricardo |
 |RF-011| O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto | Could have | Beatriz |
 |RF-012| O sistema deve permitir duplicar um plano de treino existente para criar variações | Could have | Juliana |
-|RF-013| O sistema deve permitir ao administrador adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | Could have | Administrador |
-|RF-014| O sistema deve permitir ao administrador visualizar relatório básico com número total de usuários cadastrados e treinos registrados | Could have | Administrador |
+|RF-013| O sistema deve permitir ao administrador/educador físico adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | Could have | Administrador |
+|RF-014| O sistema deve permitir ao administrador/educador físico visualizar relatório básico com número total de usuários cadastrados e treinos registrados | Could have | Administrador |
 
 ### Requisitos não Funcionais
 
