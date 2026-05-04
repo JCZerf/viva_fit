@@ -1,8 +1,9 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { WelcomeScreen } from '../screens/Welcome';
-import { TrainingPlanScreen } from '../screens/TrainingPlan/TrainingPlanScreen';
+import { WelcomeScreen } from '../screens/Welcome/Welcome';
+import { TrainingPlanScreenAdmin } from '../screens/TrainingPlanAdmin/TrainingPlanScreenAdmin';
+import { TrainingPlanScreenUser } from '../screens/TrainingPlanUser/TrainingPlanScreenUser';
 import { WorkoutLogScreen } from '../screens/WorkoutLog/WorkoutLogScreen';
 import { TrainingHistoryScreen } from '../screens/TrainingHistory/TrainingHistoryScreen';
 import { HomeScreen } from '../screens/Home/HomeScreen';
@@ -11,7 +12,8 @@ import { ExerciseCatalogScreen } from '../screens/ExerciseCatalog/ExerciseCatalo
 export type RootStackParamList = {
   Welcome: undefined;
   Home: undefined;
-  TrainingPlan: undefined;
+  TrainingPlanUser: undefined;
+  TrainingPlanAdmin: undefined;
   WorkoutLog: undefined;
   TrainingHistory: undefined;
   ExerciseCatalog: undefined;
@@ -37,8 +39,12 @@ export function RootNavigator() {
           component={HomeScreen}
         />
         <Stack.Screen
-          name="TrainingPlan"
-          component={TrainingPlanScreen}
+          name="TrainingPlanUser"
+          component={TrainingPlanScreenUser}
+        />
+        <Stack.Screen
+          name="TrainingPlanAdmin"
+          component={TrainingPlanScreenAdmin}
         />
         <Stack.Screen
           name="WorkoutLog"

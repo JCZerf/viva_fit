@@ -10,8 +10,11 @@ export const styles = StyleSheet.create({
     paddingVertical: spacing.xl,
     justifyContent: 'space-between',
   },
-  content: {
+  scroll: {
     flex: 1,
+  },
+  content: {
+    flexGrow: 1,
     gap: spacing.md,
     paddingBottom: spacing['4xl'],
   },
