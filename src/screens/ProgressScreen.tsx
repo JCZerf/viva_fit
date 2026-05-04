@@ -4,7 +4,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LineChart } from 'react-native-chart-kit';
 import { Picker } from '@react-native-picker/picker';
 import { Ionicons } from '@expo/vector-icons';
-import { spacing, borderRadius } from '../config/styles';
 import { darkTheme } from '../config/colors';
 
 export default function ProgressScreen() {
@@ -108,7 +107,7 @@ export default function ProgressScreen() {
         </Picker>
       </View>
 
-      <Text style={styles.sectionTitle}>Evolução de Carga (RF-07)</Text>
+      <Text style={styles.sectionTitle}>Evolução de Carga do Peso por Exercício:</Text>
       
       <View style={styles.chartCard}>
         <LineChart
@@ -121,10 +120,13 @@ export default function ProgressScreen() {
             color: (opacity = 1) => `rgba(0, 255, 127, ${opacity})`,
             labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
             decimalPlaces: 1,
-            propsForDots: { r: "5", strokeWidth: "2", stroke: "#00FF7F" }
+            propsForDots: { r: "6", strokeWidth: "2", stroke: "#00FF7F" }
           }}
           bezier
           style={styles.chart}
+            onDataPointClick={({ value, getColor }) =>
+            Alert.alert("Detalhes", `Carga registrada: ${value} kg`)
+          }
         />
       </View>
 
