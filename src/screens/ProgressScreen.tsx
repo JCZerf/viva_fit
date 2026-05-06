@@ -216,7 +216,7 @@ export default function ProgressScreen() {
 
 
 
-      <Text style={styles.sectionTitle}>Progressão de Carga por Exercício</Text>
+      <Text style={styles.sectionTitle}>Progressão de Carga por Exercício:</Text>
 
       
 
