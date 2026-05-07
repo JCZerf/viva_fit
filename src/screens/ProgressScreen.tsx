@@ -1,23 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, Alert, Dimensions, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LineChart } from 'react-native-chart-kit';
+import { useFocusEffect } from '@react-navigation/native'; // Para atualizar ao entrar na tela
 import { darkTheme } from '../config/colors';
+import { listWorkoutHistory, WorkoutSession } from '../database/repositories/workoutRepository';
 
 export default function ProgressScreen() {
   const [weight, setWeight] = useState('');
-  const [history, setHistory] = useState<any[]>([]);
+  const [weightHistory, setWeightHistory] = useState<any[]>([]);
+  const [workoutHistory, setWorkoutHistory] = useState<WorkoutSession[]>([]);
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  // Carrega dados sempre que a tela ganha foco
+  useFocusEffect(
+    useCallback(() => {
+      loadData();
+    }, [])
+  );
 
   const loadData = async () => {
-    const saved = await AsyncStorage.getItem('@viva_fit_progress');
-    if (saved) setHistory(JSON.parse(saved));
+    // 1. Busca peso corporal do AsyncStorage (seu código)
+    const savedWeight = await AsyncStorage.getItem('@viva_fit_progress');
+    if (savedWeight) setWeightHistory(JSON.parse(savedWeight));
+
+    // 2. Busca histórico de cargas do Banco de Dados (Código do Jefferson)
+    const history = await listWorkoutHistory();
+    setWorkoutHistory(history);
   };
 
-  const saveData = async () => {
+  const saveBodyWeight = async () => {
     if (!weight) return Alert.alert("Erro", "Por favor, insira o valor do seu peso.");
 
     const newEntry = {
@@ -27,23 +38,39 @@ export default function ProgressScreen() {
       type: 'weight'
     };
 
-    const newHistory = [newEntry, ...history].slice(0, 50);
+    const newHistory = [newEntry, ...weightHistory].slice(0, 50);
     await AsyncStorage.setItem('@viva_fit_progress', JSON.stringify(newHistory));
-    setHistory(newHistory);
+    setWeightHistory(newHistory);
     setWeight('');
     Alert.alert("Sucesso", "Peso registrado com sucesso!");
   };
 
+  // Função que "limpa" os dados do banco para o gráfico
   const getChartData = () => {
-    const filtered = history
-      .filter(h => h.type === 'load') 
-      .slice(0, 6)
+    // Pegamos as cargas do primeiro exercício que aparecer no histórico para exemplo
+    // Em uma versão futura, você pode colocar um seletor de exercício aqui
+    const allEntries = workoutHistory
+      .flatMap(session => 
+        session.entries.map(e => ({
+          date: session.performed_at.substring(8, 10) + "/" + session.performed_at.substring(5, 7),
+          load: e.load
+        }))
+      )
+      .slice(0, 6) // Pega os últimos 6 registros
       .reverse();
 
+    if (allEntries.length === 0) {
+      return {
+        labels: ["-", "-", "-"],
+        datasets: [{ data: [0, 0, 0] }]
+      };
+    }
+
     return {
-      labels: filtered.length > 0 ? filtered.map(h => h.date) : ["07/05", "07/05", "07/05"],
+      labels: allEntries.map(e => e.date),
       datasets: [{ 
-        data: filtered.length > 0 ? filtered.map(h => h.value) : [20, 24, 30] 
+        data: allEntries.map(e => e.load || 0),
+        strokeWidth: 2 
       }]
     };
   };
@@ -52,11 +79,7 @@ export default function ProgressScreen() {
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
       
       <View style={styles.header}>
-        <Image 
-          source={require('../../assets/icon_3.png')} 
-          style={styles.logo} 
-          resizeMode="contain" 
-        />
+        <Image source={require('../../assets/icon_3.png')} style={styles.logo} resizeMode="contain" />
       </View>
 
       <Text style={styles.mainTitle}>Ver progresso:</Text>
@@ -73,7 +96,7 @@ export default function ProgressScreen() {
             color: (opacity = 1) => `rgba(0, 255, 127, ${opacity})`,
             labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
             decimalPlaces: 1,
-            propsForDots: { r: "6", strokeWidth: "2", stroke: "#00FF7F" }
+            propsForDots: { r: "5", strokeWidth: "2", stroke: "#00FF7F" }
           }}
           bezier
           style={styles.chart}
@@ -92,7 +115,7 @@ export default function ProgressScreen() {
             placeholder="0.0" 
             placeholderTextColor="#666" 
           />
-          <TouchableOpacity style={styles.btnActionLarge} onPress={saveData}>
+          <TouchableOpacity style={styles.btnActionLarge} onPress={saveBodyWeight}>
             <Text style={styles.btnTextLarge}>SALVAR</Text>
           </TouchableOpacity>
         </View>
@@ -100,8 +123,8 @@ export default function ProgressScreen() {
 
       <Text style={styles.sectionTitle}>Histórico do Peso Corporal:</Text>
       <View style={styles.historyContainer}>
-        {history.filter(item => item.type === 'weight').length > 0 ? (
-          history.filter(item => item.type === 'weight').map((item) => (
+        {weightHistory.length > 0 ? (
+          weightHistory.map((item) => (
             <View key={item.id} style={styles.historyRow}>
               <Text style={styles.historyText}>{item.date}: Peso Corporal</Text>
               <Text style={styles.historyValue}>{item.value} kg</Text>
@@ -117,12 +140,7 @@ export default function ProgressScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: darkTheme.background, paddingHorizontal: 20, paddingTop: 50 },
-  header: { 
-    flexDirection: 'row', 
-    justifyContent: 'flex-start',
-    alignItems: 'center', 
-    marginBottom: 20 
-  },
+  header: { flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', marginBottom: 20 },
   logo: { width: 110, height: 45 },
   mainTitle: { color: '#FFF', fontSize: 24, fontWeight: 'bold', marginBottom: 25 },
   sectionTitle: { color: '#FFF', fontSize: 18, fontWeight: 'bold', marginBottom: 15 },
@@ -151,13 +169,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20 
   },
-  btnActionLarge: { 
-    backgroundColor: '#00FF7F', 
-    width: '100%', 
-    padding: 18, 
-    borderRadius: 15, 
-    alignItems: 'center' 
-  },
+  btnActionLarge: { backgroundColor: '#00FF7F', width: '100%', padding: 18, borderRadius: 15, alignItems: 'center' },
   btnTextLarge: { color: '#000', fontWeight: 'bold', fontSize: 18 },
   historyContainer: { backgroundColor: '#1E1E1E', borderRadius: 15, padding: 20 },
   historyRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#333' },
