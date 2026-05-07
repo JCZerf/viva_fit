@@ -11,6 +11,22 @@ export type RootStackParamList = {
   SignIn: undefined;
   SignUp: undefined;
   Progress: undefined;
+import { WelcomeScreen } from '../screens/Welcome/Welcome';
+import { TrainingPlanScreenAdmin } from '../screens/TrainingPlanAdmin/TrainingPlanScreenAdmin';
+import { TrainingPlanScreenUser } from '../screens/TrainingPlanUser/TrainingPlanScreenUser';
+import { WorkoutLogScreen } from '../screens/WorkoutLog/WorkoutLogScreen';
+import { TrainingHistoryScreen } from '../screens/TrainingHistory/TrainingHistoryScreen';
+import { HomeScreen } from '../screens/Home/HomeScreen';
+import { ExerciseCatalogScreen } from '../screens/ExerciseCatalog/ExerciseCatalogScreen';
+
+export type RootStackParamList = {
+  Welcome: undefined;
+  Home: undefined;
+  TrainingPlanUser: undefined;
+  TrainingPlanAdmin: undefined;
+  WorkoutLog: undefined;
+  TrainingHistory: undefined;
+  ExerciseCatalog: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -28,12 +44,28 @@ export function RootNavigator() {
           component={WelcomeScreen}
         />
         <Stack.Screen
-          name="SignIn"
-          component={SignInScreen}
+          name="Home"
+          component={HomeScreen}
         />
         <Stack.Screen
-          name="SignUp"
-          component={SignUpScreen}
+          name="TrainingPlanUser"
+          component={TrainingPlanScreenUser}
+        />
+        <Stack.Screen
+          name="TrainingPlanAdmin"
+          component={TrainingPlanScreenAdmin}
+        />
+        <Stack.Screen
+          name="WorkoutLog"
+          component={WorkoutLogScreen}
+        />
+         <Stack.Screen
+          name="TrainingHistory"
+          component={TrainingHistoryScreen}
+        />
+        <Stack.Screen
+          name="ExerciseCatalog"
+          component={ExerciseCatalogScreen}
         />
         <Stack.Screen
           name="Progress"
