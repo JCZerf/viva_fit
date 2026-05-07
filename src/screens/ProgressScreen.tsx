@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, Alert, Dimensions, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LineChart } from 'react-native-chart-kit';
-import { useFocusEffect } from '@react-navigation/native'; // Para atualizar ao entrar na tela
+import { useFocusEffect } from '@react-navigation/native';
 import { darkTheme } from '../config/colors';
 import { listWorkoutHistory, WorkoutSession } from '../database/repositories/workoutRepository';
 
@@ -11,7 +11,6 @@ export default function ProgressScreen() {
   const [weightHistory, setWeightHistory] = useState<any[]>([]);
   const [workoutHistory, setWorkoutHistory] = useState<WorkoutSession[]>([]);
 
-  // Carrega dados sempre que a tela ganha foco
   useFocusEffect(
     useCallback(() => {
       loadData();
@@ -19,11 +18,9 @@ export default function ProgressScreen() {
   );
 
   const loadData = async () => {
-    // 1. Busca peso corporal do AsyncStorage (seu código)
     const savedWeight = await AsyncStorage.getItem('@viva_fit_progress');
     if (savedWeight) setWeightHistory(JSON.parse(savedWeight));
 
-    // 2. Busca histórico de cargas do Banco de Dados (Código do Jefferson)
     const history = await listWorkoutHistory();
     setWorkoutHistory(history);
   };
@@ -45,10 +42,7 @@ export default function ProgressScreen() {
     Alert.alert("Sucesso", "Peso registrado com sucesso!");
   };
 
-  // Função que "limpa" os dados do banco para o gráfico
   const getChartData = () => {
-    // Pegamos as cargas do primeiro exercício que aparecer no histórico para exemplo
-    // Em uma versão futura, você pode colocar um seletor de exercício aqui
     const allEntries = workoutHistory
       .flatMap(session => 
         session.entries.map(e => ({
@@ -56,7 +50,7 @@ export default function ProgressScreen() {
           load: e.load
         }))
       )
-      .slice(0, 6) // Pega os últimos 6 registros
+      .slice(0, 6)
       .reverse();
 
     if (allEntries.length === 0) {

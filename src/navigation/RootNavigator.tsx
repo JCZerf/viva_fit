@@ -1,7 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import Welcome from '../screens/Welcome/Welcome'; 
+import Welcome from '../screens/Welcome/Welcome';
 import { HomeScreen } from '../screens/Home/HomeScreen';
 import SignInScreen from '../screens/Auth/SignInScreen';
 import SignUpScreen from '../screens/Auth/SignUpScreen';
@@ -36,7 +36,6 @@ export function RootNavigator() {
       }}
     >
       <Stack.Screen name="Welcome" component={Welcome} />
-      
       <Stack.Screen name="SignIn" component={SignInScreen} />
       <Stack.Screen name="SignUp" component={SignUpScreen} />
       <Stack.Screen name="Home" component={HomeScreen} />
