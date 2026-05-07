@@ -1,12 +1,15 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import ProgressScreen from './src/screens/ProgressScreen'; // Importe aqui
+import { NavigationContainer } from '@react-navigation/native';
+import { SQLiteProvider } from 'expo-sqlite';
+import { runMigrations } from './src/database/migrations';
+import RootNavigator from './src/navigation/RootNavigator';
 
 export default function App() {
   return (
-    <>
-      <ProgressScreen /> 
-      <StatusBar style="light" />
-    </>
+    <SQLiteProvider databaseName="viva_fit.db" onInit={runMigrations}>
+      <NavigationContainer>
+        <RootNavigator />
+      </NavigationContainer>
+    </SQLiteProvider>
   );
 }
