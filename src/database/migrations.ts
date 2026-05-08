@@ -54,7 +54,7 @@ export async function runMigrations(): Promise<void> {
         );
 
 
-        -- Planos de treino que pode ser visualizado pelo usuário (RF-003).
+        -- Planos de treino criados pelo usuário (RF-003).
         CREATE TABLE IF NOT EXISTS training_plans (
             id           INTEGER PRIMARY KEY AUTOINCREMENT,
             name         TEXT    NOT NULL,

@@ -35,7 +35,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     {
       id: 'plan',
       title: 'Meu Plano',
-      subtitle: 'Ver todos os planos.',
+      subtitle: 'Veja os planos criados pelo administrador.',
       onPress: goTrainingPlan,
     },
     {

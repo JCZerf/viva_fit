@@ -45,7 +45,7 @@ export function TrainingPlanScreenUser({ navigation }: TrainingPlanScreenUserPro
       >
         <Text style={styles.title}>Meu Plano</Text>
         <Text style={styles.subtitle}>
-          Planos criados pelo professor. Toque para expandir e ver os exercícios.
+          Planos criados pelo administrador. Toque para expandir e ver os exercícios.
         </Text>
 
         {loading && (
