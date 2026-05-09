@@ -31,6 +31,10 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     navigation.navigate('TrainingHistory');
   };
 
+  const goAccount = () => {
+    navigation.navigate('Account');
+  };
+
   const quickActions = [
     {
       id: 'plan',
@@ -55,6 +59,12 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       title: 'Historico de Treino',
       subtitle: 'Revise seus treinos anteriores.',
       onPress: goTrainingHistory,
+    },
+    {
+      id: 'account',
+      title: 'Minha conta',
+      subtitle: 'Gerencie seus dados',
+      onPress: goAccount,
     }
   ];
 
