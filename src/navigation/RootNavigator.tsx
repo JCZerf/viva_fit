@@ -8,6 +8,7 @@ import { WorkoutLogScreen } from '../screens/WorkoutLog/WorkoutLogScreen';
 import { TrainingHistoryScreen } from '../screens/TrainingHistory/TrainingHistoryScreen';
 import { HomeScreen } from '../screens/Home/HomeScreen';
 import { ExerciseCatalogScreen } from '../screens/ExerciseCatalog/ExerciseCatalogScreen';
+import { ExerciseTutorialScreen } from '../screens/ExerciseTutorial/ExerciseTutorialScreen';
 
 export type RootStackParamList = {
   Welcome: undefined;
@@ -17,6 +18,7 @@ export type RootStackParamList = {
   WorkoutLog: undefined;
   TrainingHistory: undefined;
   ExerciseCatalog: undefined;
+  ExerciseTutorial: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -57,6 +59,10 @@ export function RootNavigator() {
         <Stack.Screen
           name="ExerciseCatalog"
           component={ExerciseCatalogScreen}
+        />
+        <Stack.Screen
+          name="ExerciseTutorial"
+          component={ExerciseTutorialScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>
