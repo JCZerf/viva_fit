@@ -1,18 +1,39 @@
 import React from 'react';
+
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import {
+  createNativeStackNavigator,
+} from '@react-navigation/native-stack';
+
 import { WelcomeScreen } from '../screens/Welcome/Welcome';
+
 import { TrainingPlanScreenAdmin } from '../screens/TrainingPlanAdmin/TrainingPlanScreenAdmin';
+
 import { TrainingPlanScreenUser } from '../screens/TrainingPlanUser/TrainingPlanScreenUser';
+
 import { WorkoutLogScreen } from '../screens/WorkoutLog/WorkoutLogScreen';
+
 import { TrainingHistoryScreen } from '../screens/TrainingHistory/TrainingHistoryScreen';
+
 import { HomeScreen } from '../screens/Home/HomeScreen';
+
 import { ExerciseCatalogScreen } from '../screens/ExerciseCatalog/ExerciseCatalogScreen';
 import { ExerciseTutorialScreen } from '../screens/ExerciseTutorial/ExerciseTutorialScreen';
+
+import { SignUpScreen } from '../screens/Auth/SignUpScreen';
+
+import { SignInScreen } from '../screens/Auth/SignInScreen';
+
+import { AccountScreen } from '../screens/Account/AccountScreen';
+
+import { useAuth } from '../context/AuthContext';
 
 export type RootStackParamList = {
   Welcome: undefined;
   Home: undefined;
+  SignUp: undefined;
+  SignIn: undefined;
   TrainingPlanUser: undefined;
   TrainingPlanAdmin: undefined;
   WorkoutLog: undefined;
@@ -21,12 +42,16 @@ export type RootStackParamList = {
   ExerciseTutorial: undefined;
 };
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const Stack =
+  createNativeStackNavigator<RootStackParamList>();
 
 export function RootNavigator() {
 
+  const { user } = useAuth();
+
   return (
     <NavigationContainer>
+
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
@@ -65,6 +90,7 @@ export function RootNavigator() {
           component={ExerciseTutorialScreen}
         />
       </Stack.Navigator>
+
     </NavigationContainer>
   );
 }
