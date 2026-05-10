@@ -29,6 +29,8 @@ import { AccountScreen } from '../screens/Account/AccountScreen';
 
 import { useAuth } from '../context/AuthContext';
 
+import ProgressScreen from '../screens/ProgressScreen';
+
 export type RootStackParamList = {
   Welcome: undefined;
   Home: undefined;
@@ -41,6 +43,7 @@ export type RootStackParamList = {
   ExerciseCatalog: undefined;
   ExerciseTutorial: undefined;
   Account: undefined;
+  Progress: undefined;
 };
 
 const Stack =
@@ -53,11 +56,12 @@ export function RootNavigator() {
   return (
     <NavigationContainer>
 
-      <Stack.Navigator
+        <Stack.Navigator
+        initialRouteName="SignIn"
         screenOptions={{
           headerShown: false,
         }}
-      >
+>
         <Stack.Screen
           name="Welcome"
           component={WelcomeScreen}
@@ -101,6 +105,11 @@ export function RootNavigator() {
         <Stack.Screen
           name="Account"
           component={AccountScreen}
+        />
+
+        <Stack.Screen
+          name="Progress"
+          component={ProgressScreen}
         />
 
       </Stack.Navigator>
