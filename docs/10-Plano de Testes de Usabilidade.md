@@ -1,87 +1,116 @@
 # Plano de Testes de Usabilidade — VivaFit
 
-Este documento descreve a estratégia de testes de usabilidade do aplicativo móvel **VivaFit**, com foco na experiência do usuário, acessibilidade e validação das principais funcionalidades do sistema para alunos e instrutores.
+Este documento descreve a estratégia de testes de usabilidade do aplicativo móvel **VivaFit**, com foco na experiência do usuário, acessibilidade e validação das principais funcionalidades do sistema.
 
 ## 1. Objetivos dos Testes
 
-* **Objetivo Geral:** Verificar se os usuários conseguem utilizar as principais funcionalidades do aplicativo, como planos de treino, registros e acompanhamento de evolução, de forma intuitiva e sem dificuldades.
+* **Objetivo Geral:** Verificar se os usuários conseguem utilizar as principais funcionalidades do aplicativo, como planos de treino e registros de exercícios, de forma intuitiva e sem dificuldades.
 
 * **Objetivos Específicos:**
-    * Avaliar a navegação entre a tela inicial e as telas de registro.
-    * Identificar dificuldades no fluxo de registro de exercícios e tempo de descanso.
-    * Validar a compreensão dos gráficos de evolução de carga e do registro de peso corporal.
+    * Avaliar a navegação entre as telas principais do aplicativo.
+    * Identificar dificuldades no preenchimento de dados durante o treino.
+    * Verificar a facilidade de uso dos atalhos rápidos de registro e do cronômetro de descanso.
+    * Avaliar a compreensão da organização dos exercícios dentro do plano de treino.
+
+---
 
 ## 2. Seleção dos Participantes
 
-O teste será realizado com **5 participantes**, representando os perfis do público-alvo da aplicação.
+O teste será realizado com **5 participantes**, representando diferentes níveis de familiaridade com tecnologia e prática de atividades físicas.
 
 | Perfil | Características |
 | :--- | :--- |
-| **Perfil 1** | Iniciante com pouca experiência em musculação. |
-| **Perfil 2** | Frequentador de academia que acompanha métricas de carga e peso. |
-| **Perfil 3** | Adulto que busca praticidade para treinar sozinho. |
-| **Perfil 4** | Usuário com pouca familiaridade com aplicativos móveis. |
-| **Perfil 5** | Usuário responsável por montar e acompanhar planos de treino para outras pessoas. |
+| **Perfil 1** | Usuário com conhecimento básico em tecnologia e pouca experiência com aplicativos fitness. |
+| **Perfil 2** | Usuário com alta familiaridade tecnológica e experiência no uso de aplicativos móveis. |
+| **Perfil 3** | Usuário com pouca familiaridade com aplicativos móveis e dificuldade moderada em navegação digital. |
+| **Perfil 4** | Usuário que pratica musculação regularmente e utiliza métricas de desempenho durante os treinos. |
+| **Perfil 5** | Usuário com experiência intermediária em tecnologia e prática frequente de atividades físicas. |
+
+---
 
 ## 3. Cenários de Teste
 
-### Cenário 1 : Cadastro e Primeiro Acesso
+### Cenário 1 — Acessar Plano de Treino
 
-* **Objetivo:** Avaliar a facilidade de criação de conta e do primeiro login.
+* **Objetivo:** Avaliar se a navegação até a tela de plano de treino é clara e intuitiva.
 
-* **Contexto:** Você acabou de baixar o aplicativo e deseja acessar o sistema pela primeira vez.
+* **Contexto:** O usuário deseja acessar o plano de treino utilizando a navegação principal do aplicativo.
 
-* **Tarefa:** Realizar o cadastro com e-mail e senha e acessar a tela principal do aplicativo.
+* **Tarefa:** Abrir o aplicativo e acessar a tela `Plano`.
 
-* **Critério de Sucesso:** O usuário consegue concluir o cadastro e acessar o sistema sem ajuda externa.
-
----
-
-### Cenário 2 : Registro de Treino
-
-* **Objetivo:** Validar o fluxo de registro de exercícios baseado no plano criado pelo instrutor.
-
-* **Contexto:** Seu instrutor já montou seu treino. Durante a academia, você precisa registrar os exercícios realizados.
-
-* **Tarefa:** Acessar a área de “Registro de Treino”, informar carga, repetições e tempo de descanso do exercício realizado.
-
-* **Critério de Sucesso:** O treino é registrado corretamente e o usuário consegue utilizar o cronômetro de descanso sem dificuldades.
+* **Critério de Sucesso:** O usuário consegue localizar a tela sem dificuldades ou ajuda externa.
 
 ---
 
-### Cenário 3 : Consulta ao Guia de Exercícios
+### Cenário 2 — Editar Dados do Plano de Treino
 
-* **Objetivo:** Avaliar a clareza das instruções de execução dos exercícios.
+* **Objetivo:** Avaliar a clareza dos campos de edição do plano de treino.
 
-* **Contexto:** Você encontrou um exercício novo no seu treino e quer aprender a execução correta.
+* **Contexto:** O usuário deseja atualizar informações gerais do plano.
 
-* **Tarefa:** Acessar o “Guia de Exercícios” e consultar as instruções do exercício selecionado.
+* **Tarefa:** Alterar o nome do plano e o profissional responsável.
 
-* **Critério de Sucesso:** O usuário encontra as instruções facilmente e consegue compreender as orientações apresentadas.
-
----
-
-### Cenário 4 : Exploração do Catálogo de Exercícios
-
-* **Objetivo:** Verificar a facilidade de navegação pelo catálogo de exercícios.
-
-* **Contexto:** Você deseja procurar novos exercícios para determinado grupo muscular.
-
-* **Tarefa:** Acessar o “Catálogo de Exercícios” e localizar exercícios relacionados a um grupo muscular específico.
-
-* **Critério de Sucesso:** O usuário consegue navegar pelas categorias sem se perder na interface.
+* **Critério de Sucesso:** O usuário consegue editar os campos corretamente sem dificuldades no preenchimento.
 
 ---
 
-### Cenário 5 : Consulta de Progresso e Registro de Peso
+### Cenário 3 — Adicionar Exercício ao Plano
 
-* **Objetivo:** Avaliar a compreensão dos indicadores de evolução física.
+* **Objetivo:** Verificar a facilidade de adicionar exercícios com séries e repetições.
 
-* **Contexto:** Você deseja acompanhar sua evolução de carga e registrar seu peso atual.
+* **Contexto:** O usuário deseja incluir um novo exercício no plano de treino.
 
-* **Tarefa:** Acessar a tela “Ver Progresso”, visualizar o gráfico de evolução e registrar um novo peso corporal.
+* **Tarefa:** Adicionar um exercício, preencher séries e repetições e salvar o card do exercício.
 
-* **Critério de Sucesso:** O usuário consegue interpretar o gráfico e salvar o peso corretamente no histórico.
+* **Critério de Sucesso:** O usuário consegue concluir o preenchimento sem confusão na interface.
+
+---
+
+### Cenário 4 — Registrar Série Durante o Treino
+
+* **Objetivo:** Avaliar a rapidez e clareza do registro de séries durante a execução do treino.
+
+* **Contexto:** Durante o treino, o usuário deseja registrar carga e repetições realizadas.
+
+* **Tarefa:** Informar carga, repetições e registrar a série.
+
+* **Critério de Sucesso:** O usuário consegue registrar a série corretamente sem necessidade de orientação adicional.
+
+---
+
+### Cenário 5 — Utilizar Botões Rápidos de Ajuste
+
+* **Objetivo:** Verificar se os atalhos rápidos facilitam o ajuste de carga e repetições.
+
+* **Contexto:** O usuário deseja alterar rapidamente os valores do exercício durante o treino.
+
+* **Tarefa:** Utilizar os botões de ajuste rápido (`+5`, `-5`, `+1` e `-1`) antes de registrar a série.
+
+* **Critério de Sucesso:** O usuário consegue utilizar os atalhos corretamente sem erros frequentes.
+
+---
+
+### Cenário 6 — Substituir Exercício Durante o Treino
+
+* **Objetivo:** Avaliar a facilidade de troca de exercícios durante a execução do treino.
+
+* **Contexto:** O usuário deseja substituir um exercício atual por outro exercício disponível no plano.
+
+* **Tarefa:** Selecionar outro exercício do plano e registrar uma nova série.
+
+* **Critério de Sucesso:** O usuário consegue trocar o exercício sem interromper o fluxo do treino.
+
+---
+
+### Cenário 7 — Utilizar Cronômetro de Descanso
+
+* **Objetivo:** Verificar a compreensão e usabilidade do cronômetro de descanso.
+
+* **Contexto:** Após registrar uma série, o usuário deseja iniciar o descanso entre exercícios.
+
+* **Tarefa:** Iniciar o cronômetro utilizando uma das opções rápidas disponíveis e aguardar o término da contagem.
+
+* **Critério de Sucesso:** O usuário consegue iniciar e compreender o funcionamento do cronômetro sem dificuldades.
 
 ---
 
@@ -90,20 +119,28 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 ### Métricas Quantitativas
 
 * **Tempo de Registro:** Será medido o tempo entre a seleção do exercício e a confirmação do salvamento do treino. A meta é que o processo seja concluído em até 40 segundos. Tempos superiores podem indicar dificuldade de navegação ou excesso de etapas no fluxo.
+
 * **Taxa de Conclusão:** Será verificado se os participantes conseguem concluir os cenários de teste sem dificuldades ou necessidade de auxílio externo.
+
 * **Erros de Navegação:** Será registrada a quantidade de vezes em que o usuário acessa telas incorretas, seleciona botões errados ou retorna etapas do fluxo por confusão na interface. Um número elevado de erros pode indicar problemas de organização visual ou navegação.
-* **Uso das Funcionalidades:** Será avaliado se o usuário consegue utilizar corretamente as principais funcionalidades do aplicativo, como registro de treino, cronômetro de descanso, histórico, guia de exercícios e gráficos de progresso, sem necessidade de orientação adicional.
+
+* **Uso das Funcionalidades:** Será avaliado se o usuário consegue utilizar corretamente funcionalidades como edição do plano de treino, registro de séries, troca de exercícios, atalhos rápidos e cronômetro de descanso sem necessidade de orientação adicional.
 
 ### Métricas Qualitativas
 
 * **Comentários e Dificuldades:** Registro das opiniões e dificuldades relatadas pelos participantes.
+
 * **Observação de Comportamento:** Análise de dúvidas, hesitação ou facilidade durante o uso.
+
 * **Nível de Satisfação:** Nota de 1 a 5 atribuída pelos participantes para a experiência de uso do sistema.
+
+---
 
 ## 5. Acessibilidade e Interface
 
-Será avaliado se os botões possuem tamanho adequado para interação rápida durante os treinos. Também será observado se mensagens de erro e confirmação são claras para os diferentes perfis de usuários.
+Será avaliado se botões, campos numéricos e elementos de navegação possuem tamanho e contraste adequados para uso durante os treinos, especialmente para usuários com menor familiaridade tecnológica. Também será observado se mensagens e feedbacks visuais são claros durante a interação.
 
+---
 
 ## 6. Registro de Resultados
 
