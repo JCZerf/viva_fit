@@ -19,6 +19,7 @@ import { TrainingHistoryScreen } from '../screens/TrainingHistory/TrainingHistor
 import { HomeScreen } from '../screens/Home/HomeScreen';
 
 import { ExerciseCatalogScreen } from '../screens/ExerciseCatalog/ExerciseCatalogScreen';
+import { ExerciseTutorialScreen } from '../screens/ExerciseTutorial/ExerciseTutorialScreen';
 
 import { SignUpScreen } from '../screens/Auth/SignUpScreen';
 
@@ -38,6 +39,7 @@ export type RootStackParamList = {
   WorkoutLog: undefined;
   TrainingHistory: undefined;
   ExerciseCatalog: undefined;
+  ExerciseTutorial: undefined;
   Account: undefined;
 };
 
@@ -56,74 +58,50 @@ export function RootNavigator() {
           headerShown: false,
         }}
       >
-
-        {!user ? (
-          <>
-
-            <Stack.Screen
-              name="Welcome"
-              component={WelcomeScreen}
-            />
-
-            <Stack.Screen
-              name="SignIn"
-              component={SignInScreen}
-            />
-
-            <Stack.Screen
-              name="SignUp"
-              component={SignUpScreen}
-            />
-
-          </>
-        ) : (
-          <>
-
-            <Stack.Screen
-              name="Home"
-              component={HomeScreen}
-            />
-
-            <Stack.Screen
-              name="TrainingPlanUser"
-              component={
-                TrainingPlanScreenUser
-              }
-            />
-
-            <Stack.Screen
-              name="TrainingPlanAdmin"
-              component={
-                TrainingPlanScreenAdmin
-              }
-            />
-
-            <Stack.Screen
-              name="WorkoutLog"
-              component={WorkoutLogScreen}
-            />
-
-            <Stack.Screen
-              name="TrainingHistory"
-              component={
-                TrainingHistoryScreen
-              }
-            />
-
-            <Stack.Screen
-              name="ExerciseCatalog"
-              component={
-                ExerciseCatalogScreen
-              }
-            />
-
-            <Stack.Screen
-              name="Account"
-              component={AccountScreen}
-            />
-
-          </>
-        )}
+        <Stack.Screen
+          name="Welcome"
+          component={WelcomeScreen}
+        />
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
+        />
+        <Stack.Screen
+          name="TrainingPlanUser"
+          component={TrainingPlanScreenUser}
+        />
+        <Stack.Screen
+          name="TrainingPlanAdmin"
+          component={TrainingPlanScreenAdmin}
+        />
+        <Stack.Screen
+          name="WorkoutLog"
+          component={WorkoutLogScreen}
+        />
+         <Stack.Screen
+          name="TrainingHistory"
+          component={TrainingHistoryScreen}
+        />
+        <Stack.Screen
+          name="ExerciseCatalog"
+          component={ExerciseCatalogScreen}
+        />
+        <Stack.Screen
+          name="ExerciseTutorial"
+          component={ExerciseTutorialScreen}
+        />
+        <Stack.Screen
+          name="SignIn"
+          component={SignInScreen}
+        />
+        <Stack.Screen
+          name="SignUp"
+          component={SignUpScreen}
+        />
+        <Stack.Screen
+          name="Account"
+          component={AccountScreen}
+        />
 
       </Stack.Navigator>
 

@@ -86,6 +86,8 @@ export function SignInScreen({
           'Login realizado com sucesso!'
         );
 
+        navigation.replace('Home');
+        
       } else {
 
         Alert.alert(

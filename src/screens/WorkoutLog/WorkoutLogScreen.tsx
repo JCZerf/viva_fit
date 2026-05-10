@@ -227,7 +227,7 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
 
         <PrimaryButton label="Registrar série" onPress={handleRegisterSet} />
 
-<<<<<<< HEAD
+
         {/* Seção: Cronômetro de descanso */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
@@ -265,8 +265,8 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
         </View>
 
         {/* Seção: Séries registradas */}
-=======
->>>>>>> verprogresso_dev
+
+
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Séries registradas</Text>
