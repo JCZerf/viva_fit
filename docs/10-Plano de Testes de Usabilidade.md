@@ -17,11 +17,11 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 
 | Perfil | Características |
 | :--- | :--- |
-| **Perfil 1** | Usuário iniciante com pouca experiência em musculação. |
-| **Perfil 2** | Jovem adulto com alta familiaridade com tecnologia. |
+| **Perfil 1** | Iniciante com pouca experiência em musculação. |
+| **Perfil 2** | Frequentador de academia que acompanha métricas de carga e peso. |
 | **Perfil 3** | Adulto que busca praticidade para treinar sozinho. |
 | **Perfil 4** | Usuário com pouca familiaridade com aplicativos móveis. |
-| **Perfil 5** | Frequentador de academia que acompanha métricas de carga e peso. |
+| **Perfil 5** | Usuário responsável por montar e acompanhar planos de treino para outras pessoas. |
 
 ## 3. Cenários de Teste
 
