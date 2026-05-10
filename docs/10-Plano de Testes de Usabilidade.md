@@ -25,7 +25,7 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 
 ## 3. Cenários de Teste
 
-### Cenário 1 — Cadastro e Primeiro Acesso
+### Cenário 1 : Cadastro e Primeiro Acesso
 
 * **Objetivo:** Avaliar a facilidade de criação de conta e do primeiro login.
 
@@ -37,7 +37,7 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 
 ---
 
-### Cenário 2 — Registro de Treino
+### Cenário 2 : Registro de Treino
 
 * **Objetivo:** Validar o fluxo de registro de exercícios baseado no plano criado pelo instrutor.
 
@@ -49,7 +49,7 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 
 ---
 
-### Cenário 3 — Consulta ao Guia de Exercícios
+### Cenário 3 : Consulta ao Guia de Exercícios
 
 * **Objetivo:** Avaliar a clareza das instruções de execução dos exercícios.
 
@@ -61,7 +61,7 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 
 ---
 
-### Cenário 4 — Exploração do Catálogo de Exercícios
+### Cenário 4 : Exploração do Catálogo de Exercícios
 
 * **Objetivo:** Verificar a facilidade de navegação pelo catálogo de exercícios.
 
@@ -73,7 +73,7 @@ O teste será realizado com **5 participantes**, representando os perfis do púb
 
 ---
 
-### Cenário 5 — Consulta de Progresso e Registro de Peso
+### Cenário 5 : Consulta de Progresso e Registro de Peso
 
 * **Objetivo:** Avaliar a compreensão dos indicadores de evolução física.
 
