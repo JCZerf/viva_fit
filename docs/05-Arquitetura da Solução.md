@@ -1,4 +1,4 @@
-# Arquitetura da Solução
+﻿# Arquitetura da Solução
 
 O aplicativo será desenvolvido para dispositivos móveis com foco principal na criação de um front-end moderno, proporcionando uma interface interativa e altamente responsiva. A camada de front-end será construída utilizando React Native, garantindo uma experiência de usuário fluida e dinâmica. A aplicação utilizará o SQLite para persistência de dados, permitindo o armazenamento eficiente de dados diretamente no dispositivo. Serão realizadas integrações com APIs por meio de requisições HTTP utilizando a biblioteca Axios, assegurando flexibilidade e escalabilidade.
 
@@ -27,7 +27,9 @@ O projeto da base de dados corresponde à representação das entidades e relaci
 
 ## Modelo Físico
 
-Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do banco de dados. Este arquivo deverá ser incluído dentro da pasta src\bd.
+O script físico do banco foi consolidado a partir das migrations do projeto e está disponível em:
+
+- [src/bd/banco.sql](../src/bd/banco.sql)
 
 ## Tecnologias Utilizadas
 
