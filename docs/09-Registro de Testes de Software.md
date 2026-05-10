@@ -86,6 +86,24 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast alternando o exercício atual. |
 
+| **Caso de Teste** | **CT-RF007-01 - Analisar a evolução do gráfico das cargas de cada exercício programado pelo Personal Trainer.** |
+|:---:|:---|
+| Requisito Associado | RF-007 - O Sistema deve permitir visualizar gráfico e evolução de carga por exercício ao longo do tempo. |
+| Procedimento executado | Na tela **Ver Progresso**, com um tipo de exercício já selecionado, o gráfico apresenta a evolução do peso da carga e sua evolução ao longo do tempo. Por meio do opção de lista suspensa **Selecionar exercício**. |
+| Resultado obtido | O campo **Exercício selecionado** foi atualizado imediatamente, juntamente com a atualização do seu gráfico em questão. Na tela apresentada abaixo, foi selecionado o exercício Supino Inclinado (Halteres). |
+| Status | Aprovação Temporária |
+| Registro de evidência | <img width="721" height="1600" alt="image" src="https://github.com/user-attachments/assets/db20cb67-a15f-4916-9e88-35c332623859" />
+ |
+
+| **Caso de Teste** | **CT-RF008-01 - Ter fácil acesso ao seu Histórico de Peso registrado pelo usuário ao longo dos dias.** |
+|:---:|:---|
+| Requisito Associado | RF-008 - O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista. |
+| Procedimento executado | Na tela **Ver Progresso**, logo abaixo, no card de **Registro de Peso**, o usuário (aluno) poderá digitar o seu peso corporal atual e na sequência clicar no botão **Salvar**. |
+| Resultado obtido | Na lista abaixo, aparecerá todo o seu histórico do seu Peso Corporal, sendo possível conferir a sua evolução. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1808" alt="image" src="https://github.com/user-attachments/assets/2f97b4ef-3cfe-4bd3-b28e-d37a2ad23cbf" />
+ |
+
 ## Relatório de testes de software
 
 Os testes realizados nas funcionalidades RF-003 e RF-004 indicaram que as interfaces mock atendem aos fluxos principais previstos para a versão inicial do VivaFit. A funcionalidade de plano de treino permite representar a organização de um plano indicado por profissional, incluindo dados gerais, exercícios, séries e repetições. Já a funcionalidade de registro de treino permite simular o lançamento rápido de carga e repetições durante a execução dos exercícios.
