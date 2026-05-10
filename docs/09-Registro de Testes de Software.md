@@ -86,6 +86,30 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast alternando o exercício atual. |
 
+| **Caso de Teste** | **CT-RF009-01 - Selecionar exercício diferente durante a execução do treino** |
+|:---:|:---|
+| Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
+| Procedimento executado | Na tela **Treino em execução**, com um exercício já selecionado, foi expandido um plano de treino e selecionado um exercício diferente por meio do botão **Selecionar**. |
+| Resultado obtido | O campo **Exercício selecionado** foi atualizado imediatamente com o novo exercício. Os campos de carga e repetições foram limpos, e uma mensagem de confirmação com o nome do exercício escolhido foi exibida. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando a substituição do exercício durante o treino. |
+ 
+| **Caso de Teste** | **CT-RF009-02 - Registrar série após substituir exercício** |
+|:---:|:---|
+| Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
+| Procedimento executado | Após substituir o exercício selecionado, foram preenchidos os campos **Carga (kg)** e **Repetições** e acionado o botão **Registrar série**. |
+| Resultado obtido | A série foi registrada corretamente com o novo exercício, aparecendo na lista de séries do treino com os dados informados. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast registrando série com exercício substituído. |
+ 
+| **Caso de Teste** | **CT-RF009-03 - Tentar registrar série sem exercício selecionado** |
+|:---:|:---|
+| Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
+| Procedimento executado | Na tela **Treino em execução**, sem nenhum exercício selecionado, foi acionado o botão **Registrar série**. |
+| Resultado obtido | A aplicação exibiu a mensagem de alerta "Selecione um exercício do plano acima", impedindo o registro sem exercício definido. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da validação de exercício não selecionado. |
+
 | **Caso de Teste** | **CT-RF010-01 - Visualizar seção de cronômetro de descanso na tela de registro** |
 |:---:|:---|
 | Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
