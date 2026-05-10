@@ -16,6 +16,7 @@ import { InlineFeedback } from '../../components/InlineFeedback';
 import { saveWorkoutSession } from '../../database/repositories/workoutRepository';
 import { listAdminTrainingPlans, TrainingPlan } from '../../database/repositories/trainingPlanRepository';
 import { WorkoutPlanCard } from './components/WorkoutPlanCard';
+import { RestTimer, REST_OPTIONS, RestOption } from './components/RestTimer';
 
 interface WorkoutLogScreenProps {
   navigation: any;
@@ -38,6 +39,8 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
   const [reps, setReps] = useState('');
   const [loggedSets, setLoggedSets] = useState<LoggedSet[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [restDuration, setRestDuration] = useState<number | null>(null);
+  const [selectedRestOption, setSelectedRestOption] = useState<RestOption>(60);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -89,6 +92,7 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
       ...prev,
     ]);
     showFeedback('Série registrada!');
+    setRestDuration(selectedRestOption);
   };
 
   const handleFinishWorkout = async () => {
@@ -221,6 +225,42 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
 
         <PrimaryButton label="Registrar série" onPress={handleRegisterSet} />
 
+        {/* Seção: Cronômetro de descanso */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Descanso entre séries</Text>
+          </View>
+          <View style={styles.restOptions}>
+            {REST_OPTIONS.map((opt) => (
+              <TouchableOpacity
+                key={opt}
+                style={[
+                  styles.restOptionBtn,
+                  selectedRestOption === opt && styles.restOptionBtnActive,
+                ]}
+                onPress={() => setSelectedRestOption(opt)}
+                activeOpacity={0.8}
+              >
+                <Text
+                  style={[
+                    styles.restOptionText,
+                    selectedRestOption === opt && styles.restOptionTextActive,
+                  ]}
+                >
+                  {opt >= 60 ? `${opt / 60}min` : `${opt}s`}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <TouchableOpacity
+            style={styles.restStartBtn}
+            onPress={() => setRestDuration(selectedRestOption)}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.restStartBtnText}>Iniciar descanso</Text>
+          </TouchableOpacity>
+        </View>
+
         {/* Seção: Séries registradas */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
@@ -256,6 +296,11 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
         onGoHome={() => navigation.navigate('Home')}
         onGoTrainingPlan={() => navigation.navigate('TrainingPlanUser')}
         onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
+      />
+
+      <RestTimer
+        duration={restDuration}
+        onClose={() => setRestDuration(null)}
       />
     </SafeAreaView>
   );
