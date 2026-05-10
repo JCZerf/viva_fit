@@ -1,155 +1,106 @@
 # Plano de Testes de Usabilidade
 
-# Sistema de Gestão de Treinos e Evolução Física
+Este documento detalha a estratégia para avaliar a experiência do usuário, a acessibilidade e a eficiência das funcionalidades da aplicação móvel, garantindo que o sistema seja intuitivo e atenda às necessidades do público-alvo.
 
-Os testes de usabilidade têm como objetivo avaliar a facilidade de uso da aplicação, a navegação entre telas e a compreensão das funcionalidades pelos usuários.
+## 1. Objetivos dos Testes
 
+* **Objetivo Geral:** Verificar se os usuários conseguem utilizar as principais funcionalidades do aplicativo de forma intuitiva e sem dificuldades.
 
-# Objetivos dos testes
+* **Objetivos Específicos:**
+    * Avaliar a eficiência do fluxo de navegação entre as telas.
+    * Identificar obstáculos de interação que possam gerar frustração ou erros.
+    * Validar a clareza visual dos indicadores de desempenho e dos tutoriais de exercícios.
 
-- Verificar se os usuários conseguem utilizar as principais funcionalidades sem dificuldades;
-- Avaliar a navegação da aplicação;
-- Identificar possíveis problemas de usabilidade;
-- Avaliar a compreensão dos dashboards e indicadores.
+## 2. Seleção dos Participantes
 
+O teste será realizado com **5 participantes**, selecionados com base nos perfis identificados no levantamento do projeto:
 
-# Seleção dos participantes
+| Perfil | Características |
+| :--- | :--- |
+| **Perfil 1** | Usuário iniciante com pouca experiência em musculação. |
+| **Perfil 2** | Jovem adulto com alta familiaridade com tecnologia. |
+| **Perfil 3** | Adulto que busca praticidade e melhoria na qualidade de vida. |
+| **Perfil 4** | Usuário com pouca familiaridade com aplicativos móveis. |
+| **Perfil 5** | Frequentador de academia que valoriza métricas de desempenho. |
 
-Os participantes foram escolhidos com base no público-alvo da aplicação.
+## 3. Cenários de Teste
 
-## Perfis selecionados
+### Cenário 1 — Cadastro e Primeiro Acesso
 
-- Estudantes e jovens adultos que praticam exercícios;
-- Usuários iniciantes em treinos;
-- Usuários que frequentam academia.
+* **Objetivo:** Avaliar a facilidade de criação de conta e do primeiro login.
 
-## Quantidade de participantes
+* **Contexto:** Você acabou de baixar o aplicativo e deseja configurar seu acesso inicial.
 
-- 5 participantes.
+* **Tarefa:** Realizar o cadastro com e-mail e senha e acessar a tela principal da aplicação.
 
+* **Critério de Sucesso:** O usuário conclui o acesso sem ajuda externa em menos de 1 minuto.
 
-# Cenários de teste
 
-## Cenário 1 — Cadastro e Login
+### Cenário 2 — Registro Rápido de Exercício
 
-### Objetivo
-Avaliar a facilidade de cadastro e login.
+* **Objetivo:** Validar a agilidade e a facilidade no registro de uma atividade física.
 
-### Tarefa(s)
+* **Contexto:** Durante o treino, você precisa registrar que realizou 3 séries de 10 repetições de “Supino” com 20kg.
 
-- Criar conta;
-- Fazer login;
-- Acessar a tela inicial.
+* **Tarefa:** Localizar o treino do dia, inserir os dados de carga e repetições e salvar a execução.
 
-### Critério(s) de sucesso
+* **Critério de Sucesso:** O registro é concluído de forma fluida, sem demonstração de hesitação nos campos de entrada.
 
-- O usuário consegue acessar o sistema sem ajuda;
-- O login é realizado corretamente.
 
+### Cenário 3 — Consulta de Desempenho e Indicadores
 
-## Cenário 2 — Registro de treino
+* **Objetivo:** Verificar a compreensão visual dos gráficos de evolução.
 
-### Objetivo
-Avaliar o cadastro de treinos.
+* **Contexto:** Você deseja saber se sua força aumentou ao longo das últimas semanas.
 
-### Tarefa(s)
+* **Tarefa:** Acessar a tela de evolução e identificar o ponto de maior carga no gráfico de desempenho.
 
-- Criar treino;
-- Adicionar exercícios;
-- Salvar treino.
+* **Critério de Sucesso:** O usuário descreve corretamente a tendência mostrada no gráfico em até 20 segundos após visualizar a tela.
 
-### Critério(s) de sucesso
 
-- O treino é salvo corretamente;
-- O usuário encontra as funcionalidades facilmente.
+### Cenário 4 — Uso de Instruções e Tutoriais
 
+* **Objetivo:** Avaliar a clareza das instruções técnicas sobre a execução dos exercícios.
 
-## Cenário 3 — Consulta de dashboards
+* **Contexto:** Você encontrou um exercício novo no seu plano e precisa entender como executá-lo corretamente.
 
-### Objetivo
-Avaliar a compreensão dos indicadores.
+* **Tarefa:** Localizar o tutorial do exercício escolhido e ler as instruções de execução.
 
-### Tarefa(s)
+* **Critério de Sucesso:** O usuário encontra a instrução rapidamente e confirma que o texto é legível e fácil de compreender.
 
-- Acessar dashboard;
-- Visualizar gráficos;
-- Consultar frequência semanal.
 
-### Critério(s) de sucesso
+### Cenário 5 — Histórico e Peso Corporal
 
-- O usuário compreende os indicadores;
-- As informações são encontradas facilmente.
+* **Objetivo:** Avaliar a navegação por dados anteriores e o registro de medidas corporais.
 
+* **Contexto:** Você deseja conferir seu peso registrado anteriormente e comparar com a lista de treinos já realizados.
 
-## Cenário 4 — Histórico de treinos
+* **Tarefa:** Acessar a área de histórico e alternar entre a visualização de treinos passados e a lista de evolução de peso.
 
-### Objetivo
-Avaliar o acesso ao histórico.
+* **Critério de Sucesso:** O usuário consegue navegar entre as listas sem se perder e localizar as informações solicitadas.
 
-### Tarefa(s)
+## 4. Métricas de Avaliação
 
-- Acessar histórico;
-- Consultar treinos anteriores.
+### Métricas Quantitativas
 
-### Critério(s) de sucesso
+* **Tempo na Tarefa:** Tempo médio para concluir cada cenário.
+* **Taxa de Sucesso:** Percentual de tarefas concluídas sem intervenção do avaliador.
+* **Frequência de Erros:** Quantidade de cliques em locais incorretos ou falhas de navegação.
 
-- O usuário encontra os treinos rapidamente;
-- As informações são visualizadas corretamente.
+### Métricas Qualitativas
 
+* **Comentários e Dificuldades:** Registro das opiniões e dificuldades relatadas pelos participantes durante o uso.
+* **Observação de Comportamento:** Análise de expressões de dúvida, hesitação ou satisfação ao interagir com a interface.
+* **Nível de Satisfação:** Nota de 1 a 5 atribuída pelo participante para a facilidade geral de cada tarefa realizada.
 
-## Cenário 5 — Frequência de treinos
+## 5. Acessibilidade e Interface
 
-### Objetivo
-Avaliar o acompanhamento da regularidade nos treinos.
+Durante os testes, será observado se o contraste das cores permite boa leitura em diferentes condições de luz e se o tamanho dos botões é adequado para toques rápidos durante o treino. Também será avaliado se as mensagens de confirmação e erro são claras para todos os perfis de usuários.
 
-### Tarefa(s)
+## 6. Privacidade e LGPD
 
-- Consultar frequência semanal;
-- Visualizar quantidade de treinos realizados.
+Todos os dados coletados durante este processo serão tratados de forma anônima e utilizados exclusivamente para fins acadêmicos e de melhoria do sistema. O processo respeita integralmente as diretrizes da **Lei Geral de Proteção de Dados (LGPD)**.
 
-### Critério(s) de sucesso
+## 7. Registro de Resultados
 
-- O usuário consegue localizar as informações sem dificuldade.
-
-
-# Métodos de coleta de dados
-
-## Métricas quantitativas
-
-- Tempo gasto nas tarefas;
-- Número de erros;
-- Taxa de conclusão das tarefas.
-
-## Métricas qualitativas
-
-- Dificuldades encontradas;
-- Comentários dos participantes;
-- Facilidade de navegação.
-
-
-# Questionário pós-teste
-
-Perguntas realizadas aos participantes:
-
-- A interface foi fácil de usar?
-- Você encontrou dificuldades?
-- O que poderia ser melhorado?
-
-
-# Acessibilidade
-
-Serão avaliados:
-
-- Legibilidade dos textos;
-- Organização das telas;
-- Facilidade de navegação.
-
-
-# Privacidade e LGPD
-
-Nenhum dado pessoal dos participantes será divulgado.
-
-
-# Resultados esperados
-
-Espera-se identificar melhorias na navegação, organização da interface e experiência geral do usuário.
+As falhas e oportunidades de melhoria identificadas serão documentadas no repositório do projeto no **GitHub**, permitindo o acompanhamento das correções implementadas por meio de *Issues*.
