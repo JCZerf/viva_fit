@@ -98,7 +98,7 @@ export async function runMigrations(): Promise<void> {
         -- ITENS DO PLANO
         -- ==============================
         CREATE TABLE IF NOT EXISTS training_plan_items (
-            id               INTEGER PRIMARY KEY AUTOINCREMENT,
+            id                INTEGER PRIMARY KEY AUTOINCREMENT,
             training_plan_id INTEGER NOT NULL,
             exercise_name    TEXT NOT NULL,
             sets             INTEGER,
@@ -106,6 +106,16 @@ export async function runMigrations(): Promise<void> {
             order_index      INTEGER NOT NULL DEFAULT 0,
             FOREIGN KEY (training_plan_id) REFERENCES training_plans(id)
         );
+
+
+        -- Tabela de registro de peso corporal (RF-08).
+        -- Armazena o histórico de evolução de peso do usuário.
+        CREATE TABLE IF NOT EXISTS body_weight (
+            id      INTEGER PRIMARY KEY AUTOINCREMENT,
+            date    TEXT    NOT NULL,
+            value   REAL    NOT NULL
+        );
+
     `);
     
     // Migração retrocompatível:

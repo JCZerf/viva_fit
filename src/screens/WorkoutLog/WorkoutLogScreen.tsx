@@ -119,6 +119,11 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
     }
   };
 
+  // NOVA FUNÇÃO: Navegação para a sua tela de progresso
+  const goProgress = () => {
+    navigation.navigate('Progress');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -129,7 +134,6 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
       >
         {feedback && <InlineFeedback message={feedback} />}
 
-        {/* Cabeçalho */}
         <View style={styles.header}>
           <Text style={styles.kicker}>Registro rápido</Text>
           <Text style={styles.title}>Treino em execução</Text>
@@ -138,7 +142,6 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
           </Text>
         </View>
 
-        {/* Seção: Planos de treino */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Planos de treino</Text>
@@ -169,7 +172,6 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
           )}
         </View>
 
-        {/* Seção: Exercício selecionado + formulário */}
         <View style={styles.currentCard}>
           <Text style={styles.cardLabel}>Exercício selecionado</Text>
           {selectedExercise ? (
@@ -225,6 +227,7 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
 
         <PrimaryButton label="Registrar série" onPress={handleRegisterSet} />
 
+<<<<<<< HEAD
         {/* Seção: Cronômetro de descanso */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
@@ -262,6 +265,8 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
         </View>
 
         {/* Seção: Séries registradas */}
+=======
+>>>>>>> verprogresso_dev
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Séries registradas</Text>
@@ -287,7 +292,10 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
           ))}
 
           <PrimaryButton label="Finalizar Treino" onPress={handleFinishWorkout} />
+          
           <SecondaryButton label="Histórico de Treinos" onPress={() => navigation.navigate('TrainingHistory')} />
+          
+          <SecondaryButton label="Ver Progresso" onPress={goProgress} />
         </View>
       </ScrollView>
 
