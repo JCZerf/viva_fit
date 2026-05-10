@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+    Alert,
     LayoutAnimation,
     Platform,
     StyleSheet,
@@ -30,11 +31,15 @@ interface ExerciseDetail {
 interface ExerciseDetailCardProps {
     title: string; // Titulo do exercicio. Supino reto
     exercises: ExerciseDetail[]; // Lista de exercicios registrados no treino.
+    onEdit?: () => void;
+    onDelete?: () => void;
 }
 
 export function ExerciseDetailCard({
     title,
     exercises,
+    onEdit,   // Callback para abrir o modal de edição.
+    onDelete, // Callback para excluir o exercício.
 }: ExerciseDetailCardProps) {
     // Etapa 2 (estado): controla se o card esta fechado (false) ou expandido (true).
     const [isExpanded, setIsExpanded] = useState(false);
@@ -43,6 +48,18 @@ export function ExerciseDetailCard({
     const handleToggleExpand = () => {
         LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
         setIsExpanded((prev) => !prev);
+    };
+
+    // Etapa 3.1 (interacao): confirmacao antes de excluir para evitar exclusao acidental.
+    const handleDelete = () => {
+        Alert.alert(
+            'Excluir exercício',
+            `Deseja excluir "${title}" do catálogo?`,
+            [
+                { text: 'Cancelar', style: 'cancel' },
+                { text: 'Excluir', style: 'destructive', onPress: onDelete },
+            ]
+        );
     };
 
     return (
@@ -87,8 +104,26 @@ export function ExerciseDetailCard({
                             <Text style={styles.exerciseDescription}>{exercise.description}</Text>
                         </View>
                     ))}
+
+                    {/* Etapa 4.3 (UI de ação): botões só aparecem se os callbacks foram passados. */}
+                    {(onEdit || onDelete) && (
+                        <View style={styles.actionRow}>
+                            {onEdit && (
+                                <TouchableOpacity style={styles.editButton} onPress={onEdit}>
+                                    <Text style={styles.editButtonText}>Editar</Text>
+                                </TouchableOpacity>
+                            )}
+                            {onDelete && (
+                                <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+                                    <Text style={styles.deleteButtonText}>Excluir</Text>
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                    )}
                 </View>
             ) : null}
+
+            
         </TouchableOpacity>
     );
 }
@@ -204,5 +239,41 @@ const styles = StyleSheet.create({
         fontSize: typography.fontSize.sm,
         fontWeight: typography.fontWeight.regular,
         lineHeight: 20,
+    },
+    actionRow: {
+        flexDirection: 'row',
+        gap: spacing.sm,
+        marginTop: spacing.sm,
+        borderTopWidth: 1,
+        borderTopColor: darkTheme.divider,
+        paddingTop: spacing.md,
+    },
+    editButton: {
+        flex: 1,
+        backgroundColor: darkTheme.surfaceVariant,
+        borderWidth: 1,
+        borderColor: darkTheme.primary,
+        borderRadius: borderRadius.lg,
+        paddingVertical: spacing.sm,
+        alignItems: 'center',
+    },
+    editButtonText: {
+        color: darkTheme.primary,
+        fontSize: typography.fontSize.sm,
+        fontWeight: typography.fontWeight.semibold,
+    },
+    deleteButton: {
+        flex: 1,
+        backgroundColor: darkTheme.surfaceVariant,
+        borderWidth: 1,
+        borderColor: darkTheme.error,
+        borderRadius: borderRadius.lg,
+        paddingVertical: spacing.sm,
+        alignItems: 'center',
+    },
+    deleteButtonText: {
+        color: darkTheme.error,
+        fontSize: typography.fontSize.sm,
+        fontWeight: typography.fontWeight.semibold,
     },
 });

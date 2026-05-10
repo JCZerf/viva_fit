@@ -188,4 +188,42 @@ export const createWorkoutLogStyles = StyleSheet.create({
     textAlign: 'center',
     paddingVertical: spacing.md,
   },
+  restOptions: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  restOptionBtn: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: darkTheme.border,
+    borderRadius: borderRadius.md,
+    paddingVertical: spacing.sm,
+    alignItems: 'center',
+    backgroundColor: darkTheme.surfaceVariant,
+  },
+  restOptionBtnActive: {
+    borderColor: darkTheme.primary,
+    backgroundColor: darkTheme.primary,
+  },
+  restOptionText: {
+    color: darkTheme.textSecondary,
+    fontSize: typography.fontSize.sm,
+    fontWeight: '700',
+  },
+  restOptionTextActive: {
+    color: darkTheme.textInverse,
+  },
+  restStartBtn: {
+    backgroundColor: darkTheme.surfaceVariant,
+    borderWidth: 1,
+    borderColor: darkTheme.border,
+    borderRadius: borderRadius.md,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+  },
+  restStartBtnText: {
+    color: darkTheme.text,
+    fontSize: typography.fontSize.base,
+    fontWeight: '700',
+  },
 });

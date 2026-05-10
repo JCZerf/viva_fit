@@ -30,8 +30,19 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const goTrainingHistory = () => {
     navigation.navigate('TrainingHistory');
   };
+<<<<<<< HEAD
   const goExerciseTutorial = () => {
     navigation.navigate('ExerciseTutorial');
+=======
+
+<<<<<<< HEAD
+  const goAccount = () => {
+    navigation.navigate('Account');
+=======
+  const goProgress = () => {
+    navigation.navigate('Progress');
+>>>>>>> verprogresso_dev
+>>>>>>> origin/main
   };
   const quickActions = [
     {
@@ -59,10 +70,24 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       onPress: goTrainingHistory,
     },
     {
+<<<<<<< HEAD
       id: 'tutorial',
       title: 'Exercícios',
       subtitle: 'Aprenda a executar seus exercícios.',
       onPress: goExerciseTutorial,
+=======
+<<<<<<< HEAD
+      id: 'account',
+      title: 'Minha conta',
+      subtitle: 'Gerencie seus dados',
+      onPress: goAccount,
+=======
+      id: 'progress',
+      title: 'Ver Progresso',
+      subtitle: 'Acompanhe sua evolução de carga e peso.',
+      onPress: goProgress,
+>>>>>>> verprogresso_dev
+>>>>>>> origin/main
     }
   ];
 
