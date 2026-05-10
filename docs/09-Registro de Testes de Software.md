@@ -105,10 +105,6 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Registro de evidência | <img width="720" height="1808" alt="image" src="https://github.com/user-attachments/assets/2f97b4ef-3cfe-4bd3-b28e-d37a2ad23cbf" />
  |
 
-## Relatório de testes de software
-
-Os testes realizados nas funcionalidades RF-003 e RF-004 indicaram que as interfaces mock atendem aos fluxos principais previstos para a versão inicial do VivaFit. A funcionalidade de plano de treino permite representar a organização de um plano indicado por profissional, incluindo dados gerais, exercícios, séries e repetições. Já a funcionalidade de registro de treino permite simular o lançamento rápido de carga e repetições durante a execução dos exercícios.
-
 | **Caso de Teste** | **CT-RF009-01 - Selecionar exercício diferente durante a execução do treino** |
 |:---:|:---|
 | Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
