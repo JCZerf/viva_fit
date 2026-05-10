@@ -1,71 +1,155 @@
 # Plano de Testes de Usabilidade
 
-Os testes de usabilidade permitem avaliar a qualidade da interface com o usuário da aplicação interativa.
+# Sistema de Gestão de Treinos e Evolução Física
 
-Um plano de teste de usabilidade deverá conter: 
+Os testes de usabilidade têm como objetivo avaliar a facilidade de uso da aplicação, a navegação entre telas e a compreensão das funcionalidades pelos usuários.
 
-## Definição do(s) objetivo(s)
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
+# Objetivos dos testes
 
-## Seleção dos participantes
+- Verificar se os usuários conseguem utilizar as principais funcionalidades sem dificuldades;
+- Avaliar a navegação da aplicação;
+- Identificar possíveis problemas de usabilidade;
+- Avaliar a compreensão dos dashboards e indicadores.
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+# Seleção dos participantes
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
+Os participantes foram escolhidos com base no público-alvo da aplicação.
 
-## Definição de cenários de teste
+## Perfis selecionados
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
+- Estudantes e jovens adultos que praticam exercícios;
+- Usuários iniciantes em treinos;
+- Usuários que frequentam academia.
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+## Quantidade de participantes
 
-**Exemplo: Cenário 1**
+- 5 participantes.
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
 
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
+# Cenários de teste
 
-**Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
+## Cenário 1 — Cadastro e Login
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
+### Objetivo
+Avaliar a facilidade de cadastro e login.
 
-## Métodos de coleta de dados
+### Tarefa(s)
 
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
+- Criar conta;
+- Fazer login;
+- Acessar a tela inicial.
 
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
+### Critério(s) de sucesso
 
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
+- O usuário consegue acessar o sistema sem ajuda;
+- O login é realizado corretamente.
 
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+
+## Cenário 2 — Registro de treino
+
+### Objetivo
+Avaliar o cadastro de treinos.
+
+### Tarefa(s)
+
+- Criar treino;
+- Adicionar exercícios;
+- Salvar treino.
+
+### Critério(s) de sucesso
+
+- O treino é salvo corretamente;
+- O usuário encontra as funcionalidades facilmente.
+
+
+## Cenário 3 — Consulta de dashboards
+
+### Objetivo
+Avaliar a compreensão dos indicadores.
+
+### Tarefa(s)
+
+- Acessar dashboard;
+- Visualizar gráficos;
+- Consultar frequência semanal.
+
+### Critério(s) de sucesso
+
+- O usuário compreende os indicadores;
+- As informações são encontradas facilmente.
+
+
+## Cenário 4 — Histórico de treinos
+
+### Objetivo
+Avaliar o acesso ao histórico.
+
+### Tarefa(s)
+
+- Acessar histórico;
+- Consultar treinos anteriores.
+
+### Critério(s) de sucesso
+
+- O usuário encontra os treinos rapidamente;
+- As informações são visualizadas corretamente.
+
+
+## Cenário 5 — Frequência de treinos
+
+### Objetivo
+Avaliar o acompanhamento da regularidade nos treinos.
+
+### Tarefa(s)
+
+- Consultar frequência semanal;
+- Visualizar quantidade de treinos realizados.
+
+### Critério(s) de sucesso
+
+- O usuário consegue localizar as informações sem dificuldade.
+
+
+# Métodos de coleta de dados
+
+## Métricas quantitativas
+
+- Tempo gasto nas tarefas;
+- Número de erros;
+- Taxa de conclusão das tarefas.
+
+## Métricas qualitativas
+
+- Dificuldades encontradas;
+- Comentários dos participantes;
+- Facilidade de navegação.
+
+
+# Questionário pós-teste
+
+Perguntas realizadas aos participantes:
+
+- A interface foi fácil de usar?
+- Você encontrou dificuldades?
+- O que poderia ser melhorado?
+
+
+# Acessibilidade
+
+Serão avaliados:
+
+- Legibilidade dos textos;
+- Organização das telas;
+- Facilidade de navegação.
+
+
+# Privacidade e LGPD
+
+Nenhum dado pessoal dos participantes será divulgado.
+
+
+# Resultados esperados
+
+Espera-se identificar melhorias na navegação, organização da interface e experiência geral do usuário.
