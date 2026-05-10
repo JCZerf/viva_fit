@@ -1,27 +1,27 @@
-# Plano de Testes de Usabilidade
+# Plano de Testes de Usabilidade — VivaFit
 
-Este documento detalha a estratégia para avaliar a experiência do usuário, a acessibilidade e a eficiência das funcionalidades da aplicação móvel, garantindo que o sistema seja intuitivo e atenda às necessidades do público-alvo.
+Este documento descreve a estratégia de testes de usabilidade do aplicativo móvel **VivaFit**, com foco na experiência do usuário, acessibilidade e validação das principais funcionalidades do sistema para alunos e instrutores.
 
 ## 1. Objetivos dos Testes
 
-* **Objetivo Geral:** Verificar se os usuários conseguem utilizar as principais funcionalidades do aplicativo de forma intuitiva e sem dificuldades.
+* **Objetivo Geral:** Verificar se os usuários conseguem utilizar as principais funcionalidades do aplicativo, como planos de treino, registros e acompanhamento de evolução, de forma intuitiva e sem dificuldades.
 
 * **Objetivos Específicos:**
-    * Avaliar a eficiência do fluxo de navegação entre as telas.
-    * Identificar obstáculos de interação que possam gerar frustração ou erros.
-    * Validar a clareza visual dos indicadores de desempenho e dos tutoriais de exercícios.
+    * Avaliar a navegação entre a tela inicial e as telas de registro.
+    * Identificar dificuldades no fluxo de registro de exercícios e tempo de descanso.
+    * Validar a compreensão dos gráficos de evolução de carga e do registro de peso corporal.
 
 ## 2. Seleção dos Participantes
 
-O teste será realizado com **5 participantes**, selecionados com base nos perfis identificados no levantamento do projeto:
+O teste será realizado com **5 participantes**, representando os perfis do público-alvo da aplicação.
 
 | Perfil | Características |
 | :--- | :--- |
 | **Perfil 1** | Usuário iniciante com pouca experiência em musculação. |
 | **Perfil 2** | Jovem adulto com alta familiaridade com tecnologia. |
-| **Perfil 3** | Adulto que busca praticidade e melhoria na qualidade de vida. |
+| **Perfil 3** | Adulto que busca praticidade para treinar sozinho. |
 | **Perfil 4** | Usuário com pouca familiaridade com aplicativos móveis. |
-| **Perfil 5** | Frequentador de academia que valoriza métricas de desempenho. |
+| **Perfil 5** | Frequentador de academia que acompanha métricas de carga e peso. |
 
 ## 3. Cenários de Teste
 
@@ -29,78 +29,82 @@ O teste será realizado com **5 participantes**, selecionados com base nos perfi
 
 * **Objetivo:** Avaliar a facilidade de criação de conta e do primeiro login.
 
-* **Contexto:** Você acabou de baixar o aplicativo e deseja configurar seu acesso inicial.
+* **Contexto:** Você acabou de baixar o aplicativo e deseja acessar o sistema pela primeira vez.
 
-* **Tarefa:** Realizar o cadastro com e-mail e senha e acessar a tela principal da aplicação.
+* **Tarefa:** Realizar o cadastro com e-mail e senha e acessar a tela principal do aplicativo.
 
-* **Critério de Sucesso:** O usuário conclui o acesso sem ajuda externa em menos de 1 minuto.
+* **Critério de Sucesso:** O usuário consegue concluir o cadastro e acessar o sistema sem ajuda externa.
 
+---
 
-### Cenário 2 — Registro Rápido de Exercício
+### Cenário 2 — Registro de Treino
 
-* **Objetivo:** Validar a agilidade e a facilidade no registro de uma atividade física.
+* **Objetivo:** Validar o fluxo de registro de exercícios baseado no plano criado pelo instrutor.
 
-* **Contexto:** Durante o treino, você precisa registrar que realizou 3 séries de 10 repetições de “Supino” com 20kg.
+* **Contexto:** Seu instrutor já montou seu treino. Durante a academia, você precisa registrar os exercícios realizados.
 
-* **Tarefa:** Localizar o treino do dia, inserir os dados de carga e repetições e salvar a execução.
+* **Tarefa:** Acessar a área de “Registro de Treino”, informar carga, repetições e tempo de descanso do exercício realizado.
 
-* **Critério de Sucesso:** O registro é concluído de forma fluida, sem demonstração de hesitação nos campos de entrada.
+* **Critério de Sucesso:** O treino é registrado corretamente e o usuário consegue utilizar o cronômetro de descanso sem dificuldades.
 
+---
 
-### Cenário 3 — Consulta de Desempenho e Indicadores
+### Cenário 3 — Consulta ao Guia de Exercícios
 
-* **Objetivo:** Verificar a compreensão visual dos gráficos de evolução.
+* **Objetivo:** Avaliar a clareza das instruções de execução dos exercícios.
 
-* **Contexto:** Você deseja saber se sua força aumentou ao longo das últimas semanas.
+* **Contexto:** Você encontrou um exercício novo no seu treino e quer aprender a execução correta.
 
-* **Tarefa:** Acessar a tela de evolução e identificar o ponto de maior carga no gráfico de desempenho.
+* **Tarefa:** Acessar o “Guia de Exercícios” e consultar as instruções do exercício selecionado.
 
-* **Critério de Sucesso:** O usuário descreve corretamente a tendência mostrada no gráfico em até 20 segundos após visualizar a tela.
+* **Critério de Sucesso:** O usuário encontra as instruções facilmente e consegue compreender as orientações apresentadas.
 
+---
 
-### Cenário 4 — Uso de Instruções e Tutoriais
+### Cenário 4 — Exploração do Catálogo de Exercícios
 
-* **Objetivo:** Avaliar a clareza das instruções técnicas sobre a execução dos exercícios.
+* **Objetivo:** Verificar a facilidade de navegação pelo catálogo de exercícios.
 
-* **Contexto:** Você encontrou um exercício novo no seu plano e precisa entender como executá-lo corretamente.
+* **Contexto:** Você deseja procurar novos exercícios para determinado grupo muscular.
 
-* **Tarefa:** Localizar o tutorial do exercício escolhido e ler as instruções de execução.
+* **Tarefa:** Acessar o “Catálogo de Exercícios” e localizar exercícios relacionados a um grupo muscular específico.
 
-* **Critério de Sucesso:** O usuário encontra a instrução rapidamente e confirma que o texto é legível e fácil de compreender.
+* **Critério de Sucesso:** O usuário consegue navegar pelas categorias sem se perder na interface.
 
+---
 
-### Cenário 5 — Histórico e Peso Corporal
+### Cenário 5 — Consulta de Progresso e Registro de Peso
 
-* **Objetivo:** Avaliar a navegação por dados anteriores e o registro de medidas corporais.
+* **Objetivo:** Avaliar a compreensão dos indicadores de evolução física.
 
-* **Contexto:** Você deseja conferir seu peso registrado anteriormente e comparar com a lista de treinos já realizados.
+* **Contexto:** Você deseja acompanhar sua evolução de carga e registrar seu peso atual.
 
-* **Tarefa:** Acessar a área de histórico e alternar entre a visualização de treinos passados e a lista de evolução de peso.
+* **Tarefa:** Acessar a tela “Ver Progresso”, visualizar o gráfico de evolução e registrar um novo peso corporal.
 
-* **Critério de Sucesso:** O usuário consegue navegar entre as listas sem se perder e localizar as informações solicitadas.
+* **Critério de Sucesso:** O usuário consegue interpretar o gráfico e salvar o peso corretamente no histórico.
+
+---
 
 ## 4. Métricas de Avaliação
 
 ### Métricas Quantitativas
 
-* **Tempo na Tarefa:** Tempo médio para concluir cada cenário.
-* **Taxa de Sucesso:** Percentual de tarefas concluídas sem intervenção do avaliador.
-* **Frequência de Erros:** Quantidade de cliques em locais incorretos ou falhas de navegação.
+* **Tempo de Registro:** Será medido o tempo entre a seleção do exercício e a confirmação do salvamento do treino. A meta é que o processo seja concluído em até 40 segundos. Tempos superiores podem indicar dificuldade de navegação ou excesso de etapas no fluxo.
+* **Taxa de Conclusão:** Será verificado se os participantes conseguem concluir os cenários de teste sem dificuldades ou necessidade de auxílio externo.
+* **Erros de Navegação:** Será registrada a quantidade de vezes em que o usuário acessa telas incorretas, seleciona botões errados ou retorna etapas do fluxo por confusão na interface. Um número elevado de erros pode indicar problemas de organização visual ou navegação.
+* **Uso das Funcionalidades:** Será avaliado se o usuário consegue utilizar corretamente as principais funcionalidades do aplicativo, como registro de treino, cronômetro de descanso, histórico, guia de exercícios e gráficos de progresso, sem necessidade de orientação adicional.
 
 ### Métricas Qualitativas
 
-* **Comentários e Dificuldades:** Registro das opiniões e dificuldades relatadas pelos participantes durante o uso.
-* **Observação de Comportamento:** Análise de expressões de dúvida, hesitação ou satisfação ao interagir com a interface.
-* **Nível de Satisfação:** Nota de 1 a 5 atribuída pelo participante para a facilidade geral de cada tarefa realizada.
+* **Comentários e Dificuldades:** Registro das opiniões e dificuldades relatadas pelos participantes.
+* **Observação de Comportamento:** Análise de dúvidas, hesitação ou facilidade durante o uso.
+* **Nível de Satisfação:** Nota de 1 a 5 atribuída pelos participantes para a experiência de uso do sistema.
 
 ## 5. Acessibilidade e Interface
 
-Durante os testes, será observado se o contraste das cores permite boa leitura em diferentes condições de luz e se o tamanho dos botões é adequado para toques rápidos durante o treino. Também será avaliado se as mensagens de confirmação e erro são claras para todos os perfis de usuários.
+Será avaliado se os botões possuem tamanho adequado para interação rápida durante os treinos. Também será observado se mensagens de erro e confirmação são claras para os diferentes perfis de usuários.
 
-## 6. Privacidade e LGPD
 
-Todos os dados coletados durante este processo serão tratados de forma anônima e utilizados exclusivamente para fins acadêmicos e de melhoria do sistema. O processo respeita integralmente as diretrizes da **Lei Geral de Proteção de Dados (LGPD)**.
+## 6. Registro de Resultados
 
-## 7. Registro de Resultados
-
-As falhas e oportunidades de melhoria identificadas serão documentadas no repositório do projeto no **GitHub**, permitindo o acompanhamento das correções implementadas por meio de *Issues*.
+As falhas e oportunidades de melhoria identificadas durante os testes serão registradas no repositório do projeto no **GitHub** para acompanhar correções e ajustes realizados na aplicação. Capturas de tela e observações feitas pelos avaliadores também serão registradas.
