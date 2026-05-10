@@ -20,11 +20,11 @@ O teste será realizado com **5 participantes**, representando diferentes nívei
 
 | Perfil | Características |
 | :--- | :--- |
-| **Perfil 1** | Usuário com conhecimento básico em tecnologia e pouca experiência com aplicativos fitness. |
-| **Perfil 2** | Usuário com alta familiaridade tecnológica e experiência no uso de aplicativos móveis. |
-| **Perfil 3** | Usuário com pouca familiaridade com aplicativos móveis e dificuldade moderada em navegação digital. |
-| **Perfil 4** | Usuário que pratica musculação regularmente e utiliza métricas de desempenho durante os treinos. |
-| **Perfil 5** | Usuário com experiência intermediária em tecnologia e prática frequente de atividades físicas. |
+| **Perfil 1** | Usuário iniciante em musculação, com conhecimento básico em tecnologia e pouca experiência com aplicativos fitness. |
+| **Perfil 2** | Jovem adulto com alta familiaridade tecnológica e costume de utilizar aplicativos móveis no dia a dia. |
+| **Perfil 3** | Usuário com pouca familiaridade com smartphones e dificuldade moderada em navegação digital. |
+| **Perfil 4** | Frequentador regular de academia que acompanha cargas, repetições e desempenho nos treinos. |
+| **Perfil 5** | Usuário com experiência intermediária em tecnologia e prática frequente de atividades físicas, buscando praticidade para registrar treinos. |
 
 ---
 
