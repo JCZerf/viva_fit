@@ -12,6 +12,7 @@ import { darkTheme } from './src/config/colors';
 
 import { AuthProvider } from './src/context/AuthContext';
 
+
 function AppContent() {
 
   const [isDbReady, setIsDbReady] =
