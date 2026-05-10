@@ -31,6 +31,10 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     navigation.navigate('TrainingHistory');
   };
 
+  const goProgress = () => {
+    navigation.navigate('Progress');
+  };
+
   const quickActions = [
     {
       id: 'plan',
@@ -55,6 +59,12 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       title: 'Historico de Treino',
       subtitle: 'Revise seus treinos anteriores.',
       onPress: goTrainingHistory,
+    },
+    {
+      id: 'progress',
+      title: 'Ver Progresso',
+      subtitle: 'Acompanhe sua evolução de carga e peso.',
+      onPress: goProgress,
     }
   ];
 
