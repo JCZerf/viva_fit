@@ -72,6 +72,30 @@ O usuário deve alterar os valores usando os botões **-5**, **+5**, **-1** e **
 | Usuário 4 | 7 | 5 | Sim | Nenhum | Registro ficou muito rápido. |
 | Usuário 5 | 12 | 5 | Sim | Nenhum | Achou o ajuste de carga prático. |
 
+**Cenário 6: Editar ou substituir exercício durante o treino (RF-009)**
+
+O usuário deve selecionar um exercício na tela **Treino em execução**, alterar a seleção para outro exercício do plano e registrar uma série normalmente. O cenário avalia se o sistema permite substituir rapidamente o exercício atual sem interromper o fluxo do treino.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 24 | 5 | Sim | Nenhum | Entendeu que podia trocar o exercício tocando em outro card. |
+| Usuário 2 | 13 | 4 | Sim | Nenhum | Fluxo foi considerado rápido e intuitivo. |
+| Usuário 3 | 41 | 6 | Sim | Tentou editar o nome manualmente | Compreendeu após selecionar outro exercício da lista. |
+| Usuário 4 | 11 | 4 | Sim | Nenhum | Achou prática a troca sem precisar sair da tela. |
+| Usuário 5 | 18 | 4 | Sim | Nenhum | Gostou do feedback exibido ao selecionar novo exercício. |
+
+**Cenário 7: Utilizar cronômetro de descanso com alerta sonoro (RF-010)**
+
+O usuário deve registrar uma série, iniciar o descanso utilizando uma das opções disponíveis e aguardar o término do cronômetro. O cenário avalia se o temporizador é compreensível, se a contagem regressiva é visível e se a notificação sonora auxilia o retorno ao treino.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 19 | 4 | Sim | Nenhum | O aviso sonoro ajudou a perceber o fim do descanso. |
+| Usuário 2 | 9 | 3 | Sim | Nenhum | Cronômetro foi considerado simples e útil. |
+| Usuário 3 | 33 | 5 | Sim | Demorou para entender pausa do descanso | Gostou do número grande do contador. |
+| Usuário 4 | 7 | 3 | Sim | Nenhum | Fluxo rápido e adequado para uso durante treino intenso. |
+| Usuário 5 | 12 | 4 | Sim | Nenhum | Considerou úteis as opções rápidas de tempo. |
+
 ## Indicadores consolidados
 
 | **Cenário** | **Taxa de sucesso** | **Tempo médio (seg)** | **Média de cliques/toques** | **Média de erros** | **Taxa de abandono** |
@@ -81,6 +105,8 @@ O usuário deve alterar os valores usando os botões **-5**, **+5**, **-1** e **
 | Cenário 3 - Adicionar exercício | 100% | 44,2 | 6,8 | 0,2 | 0% |
 | Cenário 4 - Registrar série | 100% | 14,8 | 3,6 | 0,2 | 0% |
 | Cenário 5 - Usar botões rápidos | 100% | 16,8 | 5,6 | 0,2 | 0% |
+| Cenário 6 - Editar/substituir exercício | 100% | 21,4 | 4,6 | 0,2 | 0% |
+| Cenário 7 - Cronômetro de descanso | 100% | 16,0 | 3,8 | 0,2 | 0% |
 
 ## Relatório dos testes de usabilidade
 
