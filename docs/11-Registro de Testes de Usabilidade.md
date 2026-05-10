@@ -9,6 +9,7 @@ O registro de testes de usabilidade reúne as informações observadas durante a
 - Usuário 3: 70 anos, ensino fundamental incompleto, conhecimento básico em tecnologia, possui pouca familiaridade com apps móveis.
 - Usuário 4: 25 anos, ensino superior completo, conhecimento avançado em tecnologia, treina regularmente.
 - Usuário 5: 28 anos, ensino superior completo, conhecimento intermediário em tecnologia, pratica atividades físicas semanalmente.
+- Usuário 6: 41 anos, ensino superior completo, conhecimento avançado em tecnologia, treina 4 vezes por semana e utiliza app fitness.
 
 ## Cenários avaliados
 
@@ -96,6 +97,29 @@ O usuário deve registrar uma série, iniciar o descanso utilizando uma das opç
 | Usuário 4 | 7 | 3 | Sim | Nenhum | Fluxo rápido e adequado para uso durante treino intenso. |
 | Usuário 5 | 12 | 4 | Sim | Nenhum | Considerou úteis as opções rápidas de tempo. |
 
+**Cenário 8: Analisar o Gráfico da Progressão de Carga por Exercício**
+
+O usuário deve selecionar a  **Lista Suspensa** em seguida o **Tipo de Exercício** na tela visual do gráfico aparecerá os dados das cargas registradas pelo personal trainer ao longo do treino. O cenário avalia se os dados são consistentes e claros e a interface de fácil interpretação, conforme RF-007.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 20 | 3 | Sim | Nenhum | Dados foram compreendidos sem ajuda. |
+| Usuário 2 | 18 | 3 | Sim | Nenhum | Fácil de acompanhar a evolução da carga utilizada em cada exercício ao longo dos meses. |
+| Usuário 3 | 11 | 5 | Sim | Nenhum | O acesso para a navegação até a tela Ver Progresso foi fácil e fluída. | 
+| Usuário 4 | 19 | 6 | Sim | Nenhum | Interface considerada objetiva. |
+| Usuário 5 | 09 | 3 | Sim | Nenhum | Simples e objetivo, ótimo para acompanhar a evolução. |
+
+**Cenário 9: Acompanhar o Histórico de Registro do Peso do Usuário**
+
+O usuário deve preencher o card  **Registro de Peso** em seguida clicar no botão **Salvar** na tela aparecerá a lista com o histórico do peso corporal do usuário (aluno). Apresentando a data do registro e o seu peso. O cenário avalia se os dados foram gravados de acordo com o interesse do usuário, conforme RF-008.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 20 | 4 | Sim | Nenhum | DInterface considerada objetiva. |
+| Usuário 2 | 18 | 4 | Sim | Nenhum | Fácil de acompanhar o histórico dos registros do peso. |
+| Usuário 3 | 11 | 4 | Sim | Nenhum | Legal poder registrar o meu peso e já acompanhar o histórico dos resgistros de forma online. | 
+| Usuário 4 | 19 | 4 | Sim | Nenhum | Dados foram compreendidos sem ajuda. |
+
 ## Indicadores consolidados
 
 | **Cenário** | **Taxa de sucesso** | **Tempo médio (seg)** | **Média de cliques/toques** | **Média de erros** | **Taxa de abandono** |
@@ -107,6 +131,8 @@ O usuário deve registrar uma série, iniciar o descanso utilizando uma das opç
 | Cenário 5 - Usar botões rápidos | 100% | 16,8 | 5,6 | 0,2 | 0% |
 | Cenário 6 - Editar/substituir exercício | 100% | 21,4 | 4,6 | 0,2 | 0% |
 | Cenário 7 - Cronômetro de descanso | 100% | 16,0 | 3,8 | 0,2 | 0% |
+| Cenário 8 - Gráfico da Progressão de Carga por Exercício | 100% | 15,0 | 4,0 | 0,0 | 0% |
+| Cenário 9 - Histórico de Registro do Peso do Usuário | 100% | 16,0 | 4,0 | 0,2 | 0% |
 
 ## Relatório dos testes de usabilidade
 
@@ -115,6 +141,11 @@ Os testes indicaram que as interfaces mock das funcionalidades RF-003 e RF-004 s
 Na RF-003, os usuários compreenderam que a tela **Plano de Treino** serve para organizar um plano com exercícios, séries e repetições. A separação entre dados gerais do plano e lista de exercícios facilitou a navegação. O principal ponto de atenção foi a dificuldade de usuários menos experientes ao lidar com campos de texto e teclado virtual, especialmente em telas menores.
 
 Na RF-004, a tela **Treino em execução** foi percebida como objetiva. Os participantes entenderam a finalidade dos campos de carga e repetições, e os botões rápidos ajudaram a reduzir o esforço de digitação. O requisito de registrar a execução em até 5 segundos ainda não foi atingido por todos os perfis, mas usuários com maior familiaridade tecnológica chegaram perto ou abaixo desse tempo quando os campos já estavam preenchidos.
+
+No RF-007, a visualização da progressão de carga através do gráfico foi validada com sucesso por todos os participantes, apresentando um tempo médio de conclusão bastante ágil. A interação com a lista suspensa para selecionar o tipo de exercício mostrou-se intuitiva, com os usuários 1, 2 e 5 realizando a tarefa com apenas 3 cliques. O Usuário 2 destacou a facilidade em acompanhar a evolução cronológica das cargas, reforçando que a interface cumpre seu papel informativo de forma clara. Embora os usuários 3 e 4 tenham realizado mais cliques (5 e 6, respectivamente), a tarefa foi concluída sem erros, e o Usuário 3 ressaltou que a navegação até a tela "Ver Progresso" foi fluida. O feedback geral consolidou a interface como objetiva e de fácil interpretação para o acompanhamento da evolução nos treinos.
+
+RF-008: Histórico de Registro de Peso
+Para o RF-008, o processo de registro e acompanhamento do histórico de peso corporal foi executado de maneira uniforme e eficiente. Todos os participantes concluíram a tarefa utilizando exatamente 4 cliques (com exceção do registro de tempo, que variou conforme a agilidade de digitação), o que indica um fluxo de navegação consistente e previsível. O Usuário 3 demonstrou entusiasmo com a natureza imediata e online do histórico, enquanto o Usuário 2 enfatizou a praticidade na leitura dos dados retroativos. A interface foi classificada como objetiva por participantes como os usuários 1 e 4, confirmando que a apresentação da data e do peso atende plenamente às expectativas de monitoramento do aluno sem a necessidade de suporte externo para compreensão.
 
 Na RF-009, a substituição de exercícios durante o treino foi concluída por todos os participantes sem abandono. A interação via cards expansíveis do plano mostrou-se intuitiva para a maioria, mas o Usuário 3 tentou editar o nome do exercício diretamente no campo, indicando que a distinção entre selecionar um exercício do plano e editá-lo manualmente ainda pode não estar clara para usuários com menor familiaridade. O feedback visual exibido ao selecionar um novo exercício foi bem recebido e contribuiu para a compreensão da troca. O tempo médio de 21,4 segundos é compatível com o uso durante o treino.
  
