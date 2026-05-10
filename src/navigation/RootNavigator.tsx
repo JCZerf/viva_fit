@@ -40,7 +40,7 @@ export type RootStackParamList = {
   TrainingHistory: undefined;
   ExerciseCatalog: undefined;
   ExerciseTutorial: undefined;
-  AccountScreen: undefined;
+  Account: undefined;
 };
 
 const Stack =
@@ -99,7 +99,7 @@ export function RootNavigator() {
           component={SignUpScreen}
         />
         <Stack.Screen
-          name="AccountScreen"
+          name="Account"
           component={AccountScreen}
         />
 

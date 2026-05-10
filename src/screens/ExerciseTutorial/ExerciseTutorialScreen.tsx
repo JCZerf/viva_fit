@@ -24,11 +24,9 @@ import {
 interface ExerciseTutorialScreenProps {
   navigation: any;
 }
-
 export function ExerciseTutorialScreen({
   navigation,
 }: ExerciseTutorialScreenProps) {
-
   const [plans, setPlans] =
     useState<TrainingPlan[]>([]);
 
@@ -44,6 +42,7 @@ export function ExerciseTutorialScreen({
   useEffect(() => {
     async function loadData() {
       try {
+        
         const loadedPlans =
           await listAdminTrainingPlans();
 
@@ -110,12 +109,9 @@ export function ExerciseTutorialScreen({
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.planSelector}
         >
-
           {plans.map((plan) => {
-
             const isSelected =
               selectedPlanId === plan.id;
-
             return (
               <TouchableOpacity
                 key={plan.id}
@@ -141,7 +137,6 @@ export function ExerciseTutorialScreen({
               </TouchableOpacity>
             );
           })}
-
         </ScrollView>
         {!loading &&
           plans.length === 0 && (
@@ -157,9 +152,11 @@ export function ExerciseTutorialScreen({
             title={exercise.name}
             muscleGroups={exercise.muscleGroups}
           />
-
         ))}
-
+        <Text style={styles.footerNote}>
+        * As imagens utilizadas nesta tela foram obtidas do
+        Wikimedia Commons e disponibilizadas sob licenças livres.
+      </Text>
       </ScrollView>
       <DevNavBar
         activeRoute="TrainingPlan"

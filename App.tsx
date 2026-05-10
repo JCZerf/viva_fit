@@ -80,7 +80,6 @@ function AppContent() {
     </SafeAreaProvider>
   );
 }
-import { RootNavigator } from './src/navigation/RootNavigator';
 
 export default function App() {
   return <AppContent />;

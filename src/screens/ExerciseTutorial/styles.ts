@@ -188,4 +188,11 @@ export const styles = StyleSheet.create({
   justifyContent: 'center',
   alignItems: 'center',
 },
+footerNote: {
+  color: '#71717A',
+  fontSize: 12,
+  textAlign: 'center',
+  marginTop: 8,
+  lineHeight: 18,
+},
 });
