@@ -86,6 +86,70 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast alternando o exercício atual. |
 
+| **Caso de Teste** | **CT-RF010-01 - Visualizar seção de cronômetro de descanso na tela de registro** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Na tela **Treino em execução**, foi verificada a presença da seção **Descanso entre séries**, com as opções de duração e o botão de iniciar. |
+| Resultado obtido | A seção foi exibida corretamente logo abaixo do botão **Registrar série**, apresentando os botões de seleção de tempo (30s, 1min, 1,5min, 2min) e o botão **Iniciar descanso**. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da seção de descanso na tela de registro. |
+ 
+| **Caso de Teste** | **CT-RF010-02 - Selecionar duração do descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Na seção **Descanso entre séries**, foram tocados alternadamente os botões de duração disponíveis: **30s**, **1min**, **1,5min** e **2min**. |
+| Resultado obtido | O botão selecionado foi destacado visualmente com alteração de cor de fundo, indicando a duração ativa. Apenas uma opção permaneceu ativa por vez. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando a seleção das durações. |
+ 
+| **Caso de Teste** | **CT-RF010-03 - Iniciar cronômetro de descanso manualmente** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com uma duração selecionada, foi acionado o botão **Iniciar descanso** na seção correspondente. |
+| Resultado obtido | Um modal de descanso foi exibido com a contagem regressiva iniciando a partir da duração selecionada, barra de progresso e botões **⏸ Pausar** e **Pular descanso**. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do modal de cronômetro em execução. |
+ 
+| **Caso de Teste** | **CT-RF010-04 - Iniciar cronômetro automaticamente ao registrar série** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com exercício selecionado e campos preenchidos, foi acionado o botão **Registrar série**. |
+| Resultado obtido | Após o registro da série, o modal de descanso foi aberto automaticamente com a contagem regressiva conforme a duração previamente selecionada, sem necessidade de ação adicional do usuário. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do modal abrindo automaticamente após registro. |
+ 
+| **Caso de Teste** | **CT-RF010-05 - Pausar e retomar o cronômetro de descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com o cronômetro em execução, foi acionado o botão **⏸ Pausar**. Após alguns segundos, foi acionado o botão **▶ Retomar**. |
+| Resultado obtido | A contagem parou ao pausar e continuou do ponto onde estava ao retomar, sem reiniciar o tempo. O rótulo do botão alternou corretamente entre **⏸ Pausar** e **▶ Retomar**. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando pausa e retomada do cronômetro. |
+ 
+| **Caso de Teste** | **CT-RF010-06 - Pular o cronômetro de descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com o cronômetro em execução, foi acionado o botão **Pular descanso**. |
+| Resultado obtido | O modal foi fechado imediatamente e o usuário retornou à tela de registro de treino, podendo registrar a próxima série sem aguardar o fim do descanso. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do botão de pular descanso. |
+ 
+| **Caso de Teste** | **CT-RF010-07 - Notificação ao fim do descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | O cronômetro foi iniciado com a duração de **30s** e aguardado até o término da contagem. |
+| Resultado obtido | Ao atingir zero, o cronômetro exibiu o texto **"VAI!"** em destaque e a mensagem "Descanso concluído! Pronto para a próxima série?". O dispositivo emitiu vibração de notificação. Em dispositivos com o arquivo de som configurado (`assets/alarme.mp3`), o alarme sonoro também foi disparado. O botão passou a exibir **Continuar** para fechar o modal. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da notificação ao fim do descanso. |
+ 
+| **Caso de Teste** | **CT-RF010-08 - Feedback visual de alerta nos últimos segundos** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | O cronômetro foi iniciado e observado nos últimos 10 segundos da contagem regressiva. |
+| Resultado obtido | A cor do temporizador alterou para vermelho ao atingir 10 segundos restantes, e a animação de pulso foi ativada nos últimos 3 segundos, reforçando o alerta visual de proximidade do fim do descanso. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do alerta visual nos últimos segundos. |
+
 ## Relatório de testes de software
 
 Os testes realizados nas funcionalidades RF-003 e RF-004 indicaram que as interfaces mock atendem aos fluxos principais previstos para a versão inicial do VivaFit. A funcionalidade de plano de treino permite representar a organização de um plano indicado por profissional, incluindo dados gerais, exercícios, séries e repetições. Já a funcionalidade de registro de treino permite simular o lançamento rápido de carga e repetições durante a execução dos exercícios.
