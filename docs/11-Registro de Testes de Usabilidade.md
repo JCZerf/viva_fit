@@ -72,6 +72,30 @@ O usuário deve alterar os valores usando os botões **-5**, **+5**, **-1** e **
 | Usuário 4 | 7 | 5 | Sim | Nenhum | Registro ficou muito rápido. |
 | Usuário 5 | 12 | 5 | Sim | Nenhum | Achou o ajuste de carga prático. |
 
+**Cenário 6: Editar ou substituir exercício durante o treino (RF-009)**
+
+O usuário deve selecionar um exercício na tela **Treino em execução**, alterar a seleção para outro exercício do plano e registrar uma série normalmente. O cenário avalia se o sistema permite substituir rapidamente o exercício atual sem interromper o fluxo do treino.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 24 | 5 | Sim | Nenhum | Entendeu que podia trocar o exercício tocando em outro card. |
+| Usuário 2 | 13 | 4 | Sim | Nenhum | Fluxo foi considerado rápido e intuitivo. |
+| Usuário 3 | 41 | 6 | Sim | Tentou editar o nome manualmente | Compreendeu após selecionar outro exercício da lista. |
+| Usuário 4 | 11 | 4 | Sim | Nenhum | Achou prática a troca sem precisar sair da tela. |
+| Usuário 5 | 18 | 4 | Sim | Nenhum | Gostou do feedback exibido ao selecionar novo exercício. |
+
+**Cenário 7: Utilizar cronômetro de descanso com alerta sonoro (RF-010)**
+
+O usuário deve registrar uma série, iniciar o descanso utilizando uma das opções disponíveis e aguardar o término do cronômetro. O cenário avalia se o temporizador é compreensível, se a contagem regressiva é visível e se a notificação sonora auxilia o retorno ao treino.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 19 | 4 | Sim | Nenhum | O aviso sonoro ajudou a perceber o fim do descanso. |
+| Usuário 2 | 9 | 3 | Sim | Nenhum | Cronômetro foi considerado simples e útil. |
+| Usuário 3 | 33 | 5 | Sim | Demorou para entender pausa do descanso | Gostou do número grande do contador. |
+| Usuário 4 | 7 | 3 | Sim | Nenhum | Fluxo rápido e adequado para uso durante treino intenso. |
+| Usuário 5 | 12 | 4 | Sim | Nenhum | Considerou úteis as opções rápidas de tempo. |
+
 ## Indicadores consolidados
 
 | **Cenário** | **Taxa de sucesso** | **Tempo médio (seg)** | **Média de cliques/toques** | **Média de erros** | **Taxa de abandono** |
@@ -81,6 +105,8 @@ O usuário deve alterar os valores usando os botões **-5**, **+5**, **-1** e **
 | Cenário 3 - Adicionar exercício | 100% | 44,2 | 6,8 | 0,2 | 0% |
 | Cenário 4 - Registrar série | 100% | 14,8 | 3,6 | 0,2 | 0% |
 | Cenário 5 - Usar botões rápidos | 100% | 16,8 | 5,6 | 0,2 | 0% |
+| Cenário 6 - Editar/substituir exercício | 100% | 21,4 | 4,6 | 0,2 | 0% |
+| Cenário 7 - Cronômetro de descanso | 100% | 16,0 | 3,8 | 0,2 | 0% |
 
 ## Relatório dos testes de usabilidade
 
@@ -90,20 +116,28 @@ Na RF-003, os usuários compreenderam que a tela **Plano de Treino** serve para 
 
 Na RF-004, a tela **Treino em execução** foi percebida como objetiva. Os participantes entenderam a finalidade dos campos de carga e repetições, e os botões rápidos ajudaram a reduzir o esforço de digitação. O requisito de registrar a execução em até 5 segundos ainda não foi atingido por todos os perfis, mas usuários com maior familiaridade tecnológica chegaram perto ou abaixo desse tempo quando os campos já estavam preenchidos.
 
+Na RF-009, a substituição de exercícios durante o treino foi concluída por todos os participantes sem abandono. A interação via cards expansíveis do plano mostrou-se intuitiva para a maioria, mas o Usuário 3 tentou editar o nome do exercício diretamente no campo, indicando que a distinção entre selecionar um exercício do plano e editá-lo manualmente ainda pode não estar clara para usuários com menor familiaridade. O feedback visual exibido ao selecionar um novo exercício foi bem recebido e contribuiu para a compreensão da troca. O tempo médio de 21,4 segundos é compatível com o uso durante o treino.
+ 
+Na RF-010, o cronômetro de descanso foi compreendido por todos os participantes. A exibição do tempo em formato grande e centralizado foi especialmente valorizada pelo Usuário 3, que tem menor acuidade visual. As opções de duração (30s, 1min, 1,5min e 2min) foram consideradas práticas pelos participantes que treinam regularmente. O único ponto de atenção foi a dificuldade do Usuário 3 em identificar o botão de pausa, sugerindo que o controle pode estar visualmente menos destacado em relação ao restante do modal. A notificação ao fim do descanso foi percebida positivamente: a vibração do dispositivo funcionou como reforço suficiente para os testes realizados no emulador, e o Usuário 1 relatou que o aviso sonoro ajudou a perceber o fim do tempo mesmo sem olhar para a tela.
+ 
+De forma geral, a média de erros de 0,2 por cenário e a ausência de abandonos indicam que as interfaces atendem ao critério básico de usabilidade para os perfis testados. Os cenários com maior tempo médio foram os de adição de exercício (44,2s) e edição de dados do plano (34,0s), ambos relacionados à entrada de dados via teclado — área que concentra as principais melhorias propostas.
+
 ## Problemas identificados e prioridades
 
 | **Prioridade** | **Problema identificado** | **Impacto** | **Ação proposta** |
 |----------------|---------------------------|-------------|-------------------|
 | Moderado | Usuários menos experientes demoram mais para identificar alguns campos numéricos. | Pode aumentar o tempo de registro durante o treino. | Reforçar rótulos e aumentar contraste/tamanho de campos críticos. |
 | Moderado | Botões rápidos podem ser tocados incorretamente em uso apressado. | Pode registrar valores incorretos se o usuário não revisar. | Aumentar área de toque e melhorar espaçamento entre botões. |
+| Moderado | Usuário com menor familiaridade tentou editar o nome do exercício manualmente em vez de selecionar pelo plano. | Pode causar confusão entre editar o plano e selecionar exercício para o treino. | Tornar mais explícita a instrução de seleção no card, com texto de apoio ou ícone de indicação. |
+| Leve | Botão de pausa do cronômetro pode não estar suficientemente destacado para todos os perfis. | Usuário pode não conseguir pausar o descanso rapidamente. | Aumentar contraste ou tamanho do botão de pausa no modal do cronômetro. |
 | Leve | Campos obrigatórios ainda não estão visualmente destacados antes do erro. | Usuário pode tentar salvar/registrar com dados incompletos. | Indicar obrigatoriedade com destaque visual ou mensagem preventiva. |
-| Leve | A tela mock ainda não integra automaticamente Plano e Registro. | Usuário pode perceber diferença entre exercícios do plano e execução. | Integrar RF-003 e RF-004 quando houver persistência de dados. |
 
 ## Melhorias propostas
 
 - Ampliar a área de toque dos botões rápidos na tela de registro.
 - Destacar campos obrigatórios de carga, repetições, séries e nome do exercício.
-- Integrar a tela **Registro** aos exercícios cadastrados no **Plano de Treino**.
+- Adicionar instrução ou ícone de orientação nos cards do plano para deixar mais claro que o exercício deve ser selecionado da lista, não editado manualmente.
+- Revisar o destaque visual do botão de pausa no modal do cronômetro de descanso para facilitar o uso por usuários com menor acuidade visual ou menos familiaridade com a interface.
 - Testar novamente o fluxo em celular físico, além do emulador Android.
 - Registrar evidências formais com prints ou screencasts para cada cenário avaliado.
 

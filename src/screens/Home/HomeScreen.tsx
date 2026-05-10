@@ -31,6 +31,14 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     navigation.navigate('TrainingHistory');
   };
 
+  const goExerciseTutorial = () => {
+    navigation.navigate('ExerciseTutorial');
+  };
+  
+  const goAccount = () => {
+    navigation.navigate('Account');
+  };
+
   const goProgress = () => {
     navigation.navigate('Progress');
   };
@@ -39,7 +47,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     {
       id: 'plan',
       title: 'Meu Plano',
-      subtitle: 'Ver todos os planos.',
+      subtitle: 'Veja os planos criados pelo administrador.',
       onPress: goTrainingPlan,
     },
     {
@@ -61,12 +69,28 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       onPress: goTrainingHistory,
     },
     {
+
+      id: 'tutorial',
+      title: 'Guia de Exercícios',
+      subtitle: 'Aprenda a executar seus exercícios.',
+      onPress: goExerciseTutorial,
+    },
+    {
+
+      id: 'account',
+      title: 'Minha conta',
+      subtitle: 'Gerencie seus dados',
+      onPress: goAccount,
+    },
+    {
+
       id: 'progress',
       title: 'Ver Progresso',
       subtitle: 'Acompanhe sua evolução de carga e peso.',
       onPress: goProgress,
-    }
-  ];
+
+     }
+     ];
 
   return (
     <SafeAreaView style={styles.container}>
@@ -102,3 +126,4 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
 
 {/*Navegação com SafeAreaView para garantir que as 
   telas respeitem a area do topo do dispositivo.*/}
+

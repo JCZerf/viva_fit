@@ -86,6 +86,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast alternando o exercício atual. |
 
+
 | **Caso de Teste** | **CT-RF007-01 - Analisar a evolução do gráfico das cargas de cada exercício programado pelo Personal Trainer.** |
 |:---:|:---|
 | Requisito Associado | RF-007 - O Sistema deve permitir visualizar gráfico e evolução de carga por exercício ao longo do tempo. |
@@ -108,11 +109,117 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 Os testes realizados nas funcionalidades RF-003 e RF-004 indicaram que as interfaces mock atendem aos fluxos principais previstos para a versão inicial do VivaFit. A funcionalidade de plano de treino permite representar a organização de um plano indicado por profissional, incluindo dados gerais, exercícios, séries e repetições. Já a funcionalidade de registro de treino permite simular o lançamento rápido de carga e repetições durante a execução dos exercícios.
 
-Como pontos fortes, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A tela de **Plano de Treino** deixa claro quais informações compõem a ficha de treino. A tela de **Treino em execução** prioriza interação rápida, com botões de ajuste para carga e repetições, o que contribui para o objetivo de reduzir o tempo de registro durante o treino.
+| **Caso de Teste** | **CT-RF009-01 - Selecionar exercício diferente durante a execução do treino** |
+|:---:|:---|
+| Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
+| Procedimento executado | Na tela **Treino em execução**, com um exercício já selecionado, foi expandido um plano de treino e selecionado um exercício diferente por meio do botão **Selecionar**. |
+| Resultado obtido | O campo **Exercício selecionado** foi atualizado imediatamente com o novo exercício. Os campos de carga e repetições foram limpos, e uma mensagem de confirmação com o nome do exercício escolhido foi exibida. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando a substituição do exercício durante o treino. |
+ 
+| **Caso de Teste** | **CT-RF009-02 - Registrar série após substituir exercício** |
+|:---:|:---|
+| Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
+| Procedimento executado | Após substituir o exercício selecionado, foram preenchidos os campos **Carga (kg)** e **Repetições** e acionado o botão **Registrar série**. |
+| Resultado obtido | A série foi registrada corretamente com o novo exercício, aparecendo na lista de séries do treino com os dados informados. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast registrando série com exercício substituído. |
+ 
+| **Caso de Teste** | **CT-RF009-03 - Tentar registrar série sem exercício selecionado** |
+|:---:|:---|
+| Requisito Associado | RF-009 - O sistema deve permitir editar ou substituir exercícios durante a execução do treino. |
+| Procedimento executado | Na tela **Treino em execução**, sem nenhum exercício selecionado, foi acionado o botão **Registrar série**. |
+| Resultado obtido | A aplicação exibiu a mensagem de alerta "Selecione um exercício do plano acima", impedindo o registro sem exercício definido. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da validação de exercício não selecionado. |
 
-As principais limitações identificadas estão relacionadas ao fato de as funcionalidades ainda estarem em modo mock. Os dados são mantidos apenas em estado local da tela e não há persistência real em banco de dados, armazenamento local ou backend. Também não há integração completa entre o plano criado na RF-003 e os exercícios disponíveis na tela de execução da RF-004; atualmente, a tela de registro utiliza uma lista fixa de exercícios para simulação.
+| **Caso de Teste** | **CT-RF010-01 - Visualizar seção de cronômetro de descanso na tela de registro** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Na tela **Treino em execução**, foi verificada a presença da seção **Descanso entre séries**, com as opções de duração e o botão de iniciar. |
+| Resultado obtido | A seção foi exibida corretamente logo abaixo do botão **Registrar série**, apresentando os botões de seleção de tempo (30s, 1min, 1,5min, 2min) e o botão **Iniciar descanso**. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da seção de descanso na tela de registro. |
+ 
+| **Caso de Teste** | **CT-RF010-02 - Selecionar duração do descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Na seção **Descanso entre séries**, foram tocados alternadamente os botões de duração disponíveis: **30s**, **1min**, **1,5min** e **2min**. |
+| Resultado obtido | O botão selecionado foi destacado visualmente com alteração de cor de fundo, indicando a duração ativa. Apenas uma opção permaneceu ativa por vez. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando a seleção das durações. |
+ 
+| **Caso de Teste** | **CT-RF010-03 - Iniciar cronômetro de descanso manualmente** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com uma duração selecionada, foi acionado o botão **Iniciar descanso** na seção correspondente. |
+| Resultado obtido | Um modal de descanso foi exibido com a contagem regressiva iniciando a partir da duração selecionada, barra de progresso e botões **⏸ Pausar** e **Pular descanso**. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do modal de cronômetro em execução. |
+ 
+| **Caso de Teste** | **CT-RF010-04 - Iniciar cronômetro automaticamente ao registrar série** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com exercício selecionado e campos preenchidos, foi acionado o botão **Registrar série**. |
+| Resultado obtido | Após o registro da série, o modal de descanso foi aberto automaticamente com a contagem regressiva conforme a duração previamente selecionada, sem necessidade de ação adicional do usuário. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do modal abrindo automaticamente após registro. |
+ 
+| **Caso de Teste** | **CT-RF010-05 - Pausar e retomar o cronômetro de descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com o cronômetro em execução, foi acionado o botão **⏸ Pausar**. Após alguns segundos, foi acionado o botão **▶ Retomar**. |
+| Resultado obtido | A contagem parou ao pausar e continuou do ponto onde estava ao retomar, sem reiniciar o tempo. O rótulo do botão alternou corretamente entre **⏸ Pausar** e **▶ Retomar**. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando pausa e retomada do cronômetro. |
+ 
+| **Caso de Teste** | **CT-RF010-06 - Pular o cronômetro de descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | Com o cronômetro em execução, foi acionado o botão **Pular descanso**. |
+| Resultado obtido | O modal foi fechado imediatamente e o usuário retornou à tela de registro de treino, podendo registrar a próxima série sem aguardar o fim do descanso. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do botão de pular descanso. |
+ 
+| **Caso de Teste** | **CT-RF010-07 - Notificação ao fim do descanso** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | O cronômetro foi iniciado com a duração de **30s** e aguardado até o término da contagem. |
+| Resultado obtido | Ao atingir zero, o cronômetro exibiu o texto **"VAI!"** em destaque e a mensagem "Descanso concluído! Pronto para a próxima série?". O dispositivo emitiu vibração de notificação. Em dispositivos com o arquivo de som configurado (`assets/alarme.mp3`), o alarme sonoro também foi disparado. O botão passou a exibir **Continuar** para fechar o modal. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da notificação ao fim do descanso. |
+ 
+| **Caso de Teste** | **CT-RF010-08 - Feedback visual de alerta nos últimos segundos** |
+|:---:|:---|
+| Requisito Associado | RF-010 - O sistema deve incluir cronômetro de descanso entre séries com notificação sonora. |
+| Procedimento executado | O cronômetro foi iniciado e observado nos últimos 10 segundos da contagem regressiva. |
+| Resultado obtido | A cor do temporizador alterou para vermelho ao atingir 10 segundos restantes, e a animação de pulso foi ativada nos últimos 3 segundos, reforçando o alerta visual de proximidade do fim do descanso. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do alerta visual nos últimos segundos. |
 
-Para as próximas iterações, o grupo pretende implementar persistência dos planos de treino, integrar a tela de registro com o plano ativo do usuário e aprimorar as validações de entrada. Também será necessário anexar as evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android, conforme solicitado no template de registro de testes.
+## Relatório de testes de software
+
+Os testes realizados nas funcionalidades RF-003, RF-004, RF-009 e RF-010 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local.
+ 
+**RF-003 — Plano de treino**
+ 
+A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e ficam disponíveis na tela de registro ao recarregar a tela, eliminando a limitação de estado local da versão anterior. Todos os cinco casos de teste foram aprovados.
+ 
+**RF-004 — Registro de treino**
+ 
+A tela de **Treino em execução** carrega automaticamente os planos cadastrados no banco ao entrar em foco, integrando diretamente o plano criado na RF-003 com os exercícios disponíveis para registro — integração que estava ausente na versão anterior. A tela prioriza interação rápida, com botões de ajuste de carga e repetições e validação dos campos obrigatórios antes do registro. Ao finalizar, a sessão é persistida no histórico via SQLite. Todos os cinco casos de teste foram aprovados.
+ 
+**RF-009 — Substituição de exercícios durante o treino**
+ 
+A funcionalidade foi implementada diretamente no fluxo existente da tela de registro. O usuário pode expandir qualquer plano carregado do banco e tocar em **Selecionar** em um exercício diferente a qualquer momento durante o treino, sem necessidade de reiniciar a sessão. A troca atualiza o campo de exercício ativo, limpa os campos de carga e repetições e exibe confirmação visual. A validação de exercício não selecionado permanece ativa, impedindo registros inválidos independentemente do estado de substituição. Os três casos de teste foram aprovados sem ressalvas.
+ 
+**RF-010 — Cronômetro de descanso com notificação**
+ 
+O cronômetro foi implementado como componente isolado. A integração com o fluxo de registro de série é direta: ao acionar **Registrar série**, o timer é disparado automaticamente com a duração previamente configurada, controle de pausa e retomada sem perda de estado, opção de pular o descanso e feedback visual progressivo com mudança de cor e animação de pulso nos últimos segundos. Sete dos oito casos de teste foram aprovados sem ressalvas; o caso CT-RF010-07 foi aprovado com observação referente à limitação do som no ambiente de emulação.
+ 
+Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia.
+ 
+As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android, conforme solicitado no template de registro de testes.
 
 > **Links úteis**:
 > - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)

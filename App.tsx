@@ -1,15 +1,87 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { SQLiteProvider } from 'expo-sqlite';
-import { runMigrations } from './src/database/migrations';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 import { RootNavigator } from './src/navigation/RootNavigator';
 
-export default function App() {
+import { runMigrations } from './src/database/migrations';
+import { runSeed } from './src/database/seed';
+
+import { darkTheme } from './src/config/colors';
+
+import { AuthProvider } from './src/context/AuthContext';
+
+
+function AppContent() {
+
+  const [isDbReady, setIsDbReady] =
+    useState(false);
+
+  useEffect(() => {
+
+    async function initializeDb() {
+
+      try {
+
+        await runMigrations();
+
+        await runSeed();
+
+        setIsDbReady(true);
+
+      } catch (error) {
+
+        console.error(
+          'Erro ao inicializar banco:',
+          error
+        );
+      }
+    }
+
+    initializeDb();
+
+  }, []);
+
+  if (!isDbReady) {
+
+    return (
+      <SafeAreaProvider>
+
+        <View
+          style={{
+            flex: 1,
+            backgroundColor:
+              darkTheme.background,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+
+          <ActivityIndicator
+            size="large"
+            color={darkTheme.primary}
+          />
+
+        </View>
+
+      </SafeAreaProvider>
+    );
+  }
+
   return (
-    <SQLiteProvider databaseName="viva_fit.db" onInit={runMigrations}>
-      <NavigationContainer>
+    <SafeAreaProvider>
+
+      <AuthProvider>
+
         <RootNavigator />
-      </NavigationContainer>
-    </SQLiteProvider>
+
+      </AuthProvider>
+
+    </SafeAreaProvider>
   );
+}
+
+export default function App() {
+  return <AppContent />;
 }

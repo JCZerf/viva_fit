@@ -73,3 +73,51 @@ export async function createExercise(
         }
     });
 }
+
+// Atualiza nome, descrição e grupos musculares de um exercício existente.
+export async function updateExercise(
+    id: number,
+    name: string,
+    description: string,
+    muscleGroups: string[]
+): Promise<void> {
+    const db = await getDb();
+
+    await db.withTransactionAsync(async () => {
+        // 1) Atualiza os campos principais do exercício.
+        await db.runAsync(
+            'UPDATE exercises SET name = ?, description = ? WHERE id = ?',
+            [name, description, id]
+        );
+
+        // 2) Remove todos os grupos musculares antigos e reinsere os novos.
+        // Mais simples do que fazer diff — o volume é sempre pequeno.
+        await db.runAsync(
+            'DELETE FROM exercise_muscle_groups WHERE exercise_id = ?',
+            [id]
+        );
+
+        for (const muscle of muscleGroups) {
+            await db.runAsync(
+                'INSERT INTO exercise_muscle_groups (exercise_id, muscle_group) VALUES (?, ?)',
+                [id, muscle]
+            );
+        }
+    });
+}
+
+// Remove um exercício e seus grupos musculares do catálogo.
+export async function deleteExercise(id: number): Promise<void> {
+    const db = await getDb();
+
+    await db.withTransactionAsync(async () => {
+        await db.runAsync(
+            'DELETE FROM exercise_muscle_groups WHERE exercise_id = ?',
+            [id]
+        );
+        await db.runAsync(
+            'DELETE FROM exercises WHERE id = ?',
+            [id]
+        );
+    });
+}
