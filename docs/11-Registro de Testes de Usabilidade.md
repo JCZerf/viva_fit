@@ -186,6 +186,3 @@ De forma geral, a média de erros de 0,2 por cenário e a ausência de abandonos
 - Revisar o destaque visual do botão de pausa no modal do cronômetro de descanso para facilitar o uso por usuários com menor acuidade visual ou menos familiaridade com a interface.
 - Testar novamente o fluxo em celular físico, além do emulador Android.
 - Registrar evidências formais com prints ou screencasts para cada cenário avaliado.
-
-> **Links úteis**:
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
