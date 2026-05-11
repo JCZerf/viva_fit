@@ -94,7 +94,6 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Resultado obtido | O campo **Exercício selecionado** foi atualizado imediatamente, juntamente com a atualização do seu gráfico em questão. Na tela apresentada abaixo, foi selecionado o exercício Supino Inclinado (Halteres). |
 | Status | Aprovação Temporária |
 | Registro de evidência | <img width="721" height="1600" alt="image" src="https://github.com/user-attachments/assets/db20cb67-a15f-4916-9e88-35c332623859" />
- |
 
 | **Caso de Teste** | **CT-RF008-01 - Ter fácil acesso ao seu Histórico de Peso registrado pelo usuário ao longo dos dias.** |
 |:---:|:---|
@@ -103,7 +102,6 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Resultado obtido | Na lista abaixo, aparecerá todo o seu histórico do seu Peso Corporal, sendo possível conferir a sua evolução. |
 | Status | Aprovado |
 | Registro de evidência | <img width="720" height="1808" alt="image" src="https://github.com/user-attachments/assets/2f97b4ef-3cfe-4bd3-b28e-d37a2ad23cbf" />
- |
 
 | **Caso de Teste** | **CT-RF009-01 - Selecionar exercício diferente durante a execução do treino** |
 |:---:|:---|
@@ -193,6 +191,27 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast do alerta visual nos últimos segundos. |
 
+| **Caso de Teste** | **CT-RF011-01 - Visualizar tutorial de exercício** |
+|:---:|:---|
+| **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
+| **Objetivo do Teste** | Verificar se o usuário consegue acessar e visualizar corretamente o tutorial de um exercício. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela `Guia de Exercícios`.<br>4. Selecionar um exercício disponível na lista.<br>5. Visualizar o tutorial e as instruções em texto do exercício selecionado. |
+| **Critério de Êxito** | O tutorial do exercício é exibido corretamente com instruções legíveis e compreensíveis para o usuário. |
+
+| **Caso de Teste** | **CT-RF011-02 - Navegar entre diferentes tutoriais** |
+|:---:|:---|
+| **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
+| **Objetivo do Teste** | Verificar se o usuário consegue navegar entre diferentes exercícios e visualizar seus respectivos tutoriais. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício da lista.<br>4. Retornar para a lista de exercícios.<br>5. Selecionar outro exercício diferente. |
+| **Critério de Êxito** | O sistema exibe corretamente o tutorial correspondente ao exercício selecionado sem apresentar erros de navegação. |
+
+| **Caso de Teste** | **CT-RF011-03 - Verificar legibilidade das instruções** |
+|:---:|:---|
+| **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
+| **Objetivo do Teste** | Verificar se as instruções dos exercícios possuem boa legibilidade e organização visual. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício.<br>4. Ler as instruções exibidas na tela. |
+| **Critério de Êxito** | Os textos são exibidos de forma clara, organizada e com tamanho adequado para leitura durante o uso do aplicativo. |
+
 ## Relatório de testes de software
 
 Os testes realizados nas funcionalidades RF-003, RF-004, RF-009 e RF-010 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local.
@@ -218,40 +237,6 @@ Como pontos fortes do conjunto, as telas apresentam navegação simples pela bar
 As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android, conforme solicitado no template de registro de testes.
 
 ---
-
-# Registro de Testes de Software — RF-011
-
-## Caso de Teste
-
-| Campo | Descrição |
-|---|---|
-| **Caso de Teste** | CT01 – Visualizar tutorial de exercício |
-| **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se o usuário consegue acessar e visualizar corretamente o tutorial de um exercício. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela `Guia de Exercícios`.<br>4. Selecionar um exercício disponível na lista.<br>5. Visualizar o tutorial e as instruções em texto do exercício selecionado. |
-| **Critério de Êxito** | O tutorial do exercício é exibido corretamente com instruções legíveis e compreensíveis para o usuário. |
-
-
-## Caso de Teste
-
-| Campo | Descrição |
-|---|---|
-| **Caso de Teste** | CT02 – Navegar entre diferentes tutoriais |
-| **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se o usuário consegue navegar entre diferentes exercícios e visualizar seus respectivos tutoriais. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício da lista.<br>4. Retornar para a lista de exercícios.<br>5. Selecionar outro exercício diferente. |
-| **Critério de Êxito** | O sistema exibe corretamente o tutorial correspondente ao exercício selecionado sem apresentar erros de navegação. |
-
-
-## Caso de Teste
-
-| Campo | Descrição |
-|---|---|
-| **Caso de Teste** | CT03 – Verificar legibilidade das instruções |
-| **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se as instruções dos exercícios possuem boa legibilidade e organização visual. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício.<br>4. Ler as instruções exibidas na tela. |
-| **Critério de Êxito** | Os textos são exibidos de forma clara, organizada e com tamanho adequado para leitura durante o uso do aplicativo. |
 
 > **Links úteis**:
 > - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
