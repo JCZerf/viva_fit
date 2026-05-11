@@ -1,8 +1,6 @@
 # Registro de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="03-Metodologia.md"> Metodologia</a></span>, <a href="08-Plano de Testes de Software.md"> Plano de Testes de Software</a>
-
-Este documento registra os testes realizados nas funcionalidades implementadas em formato de interface mock no aplicativo VivaFit. Os testes foram executados no ambiente de desenvolvimento com Expo/React Native, utilizando emulador Android, com o objetivo de validar se as telas atendem aos fluxos previstos para os requisitos funcionais RF-003 e RF-004.
+Este documento registra os testes realizados nas funcionalidades implementadas em formato de interface mock no aplicativo VivaFit. Os testes foram executados no ambiente de desenvolvimento com Expo/React Native, utilizando emulador Android, com o objetivo de validar se as telas atendem aos fluxos previstos para os requisitos funcionais.
 
 ## Registros dos casos de teste
 
@@ -235,8 +233,3 @@ O cronômetro foi implementado como componente isolado. A integração com o flu
 Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia.
  
 As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android, conforme solicitado no template de registro de testes.
-
----
-
-> **Links úteis**:
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
