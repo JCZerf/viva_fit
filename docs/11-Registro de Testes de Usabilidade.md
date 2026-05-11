@@ -120,6 +120,19 @@ O usuário deve preencher o card  **Registro de Peso** em seguida clicar no bot�
 | Usuário 3 | 11 | 4 | Sim | Nenhum | Legal poder registrar o meu peso e já acompanhar o histórico dos resgistros de forma online. | 
 | Usuário 4 | 19 | 4 | Sim | Nenhum | Dados foram compreendidos sem ajuda. |
 
+**Cenário 10: Visualizar tutorial de exercício (RF-011)**
+
+O usuário deve acessar a tela **Guia de Exercícios**, selecionar um exercício disponível e visualizar as instruções em texto relacionadas à execução correta do movimento. O cenário avalia se as orientações são compreensíveis, legíveis e fáceis de localizar durante o uso do aplicativo.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 17 | 3 | Sim | Nenhum | As instruções foram claras e fáceis de entender. |
+| Usuário 2 | 8 | 2 | Sim | Nenhum | Gostou da organização das informações do exercício. |
+| Usuário 3 | 29 | 4 | Sim | Precisou reler parte do texto | Sugeriu aumentar o tamanho da fonte das instruções. |
+| Usuário 4 | 10 | 2 | Sim | Nenhum | Navegação rápida e objetiva até o tutorial. |
+| Usuário 5 | 13 | 3 | Sim | Nenhum | Achou útil consultar a execução correta antes do treino. |
+| Usuário 6 | 9 | 2 | Sim | Nenhum | Considerou o guia prático para consultar durante os exercícios. |
+
 ## Indicadores consolidados
 
 | **Cenário** | **Taxa de sucesso** | **Tempo médio (seg)** | **Média de cliques/toques** | **Média de erros** | **Taxa de abandono** |
@@ -133,6 +146,7 @@ O usuário deve preencher o card  **Registro de Peso** em seguida clicar no bot�
 | Cenário 7 - Cronômetro de descanso | 100% | 16,0 | 3,8 | 0,2 | 0% |
 | Cenário 8 - Gráfico da Progressão de Carga por Exercício | 100% | 15,0 | 4,0 | 0,0 | 0% |
 | Cenário 9 - Histórico de Registro do Peso do Usuário | 100% | 16,0 | 4,0 | 0,2 | 0% |
+| Cenário 10 - Visualizar tutorial de exercício | 100% | 14,3 | 2,7 | 0,2 | 0% |
 
 ## Relatório dos testes de usabilidade
 
@@ -162,6 +176,7 @@ De forma geral, a média de erros de 0,2 por cenário e a ausência de abandonos
 | Moderado | Usuário com menor familiaridade tentou editar o nome do exercício manualmente em vez de selecionar pelo plano. | Pode causar confusão entre editar o plano e selecionar exercício para o treino. | Tornar mais explícita a instrução de seleção no card, com texto de apoio ou ícone de indicação. |
 | Leve | Botão de pausa do cronômetro pode não estar suficientemente destacado para todos os perfis. | Usuário pode não conseguir pausar o descanso rapidamente. | Aumentar contraste ou tamanho do botão de pausa no modal do cronômetro. |
 | Leve | Campos obrigatórios ainda não estão visualmente destacados antes do erro. | Usuário pode tentar salvar/registrar com dados incompletos. | Indicar obrigatoriedade com destaque visual ou mensagem preventiva. |
+| Leve | Texto do tutorial pode ficar pequeno para alguns usuários. | Pode dificultar a leitura contínua das instruções durante o treino. | Aumentar tamanho da fonte e melhorar espaçamento entre linhas no guia de exercícios. |
 
 ## Melhorias propostas
 
