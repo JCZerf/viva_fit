@@ -2,8 +2,8 @@
 
 | ID     | Descrição do Requisito | Artefatos Produzidos | Aluno(a) Responsável |
 |--------|-------------------------|-----------------------|------------------------|
-| **RF-01** | O sistema deve permitir que o usuário realize cadastro com e-mail e senha. |  | Maria Luísa Greco |
-| **RF-02** | O sistema deve permitir que o usuário faça login e logout da aplicação. | | Maria Luísa Greco |
+| **RF-01** | O sistema deve permitir que o usuário realize cadastro com e-mail e senha. |SignUpSecreen.tsx, SignInScreen.tsx, AuthContext.tsx | Maria Luísa Greco |
+| **RF-02** | O sistema deve permitir que o usuário faça login e logout da aplicação. |SignUpSecreen.tsx, SignInScreen.tsx, AuthContext.tsx, AccountScreen.tsx | Maria Luísa Greco |
 | **RF-03** | O sistema deve permitir que o usuário registre e organize o plano de treino indicado pelo seu profissional de Educação Física, definindo exercícios, séries e repetições. | | José Carlos Leite |
 | **RF-04** | O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos. | | José Carlos Leite |
 | **RF-05** | O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas. | | Jefferson Torres |
