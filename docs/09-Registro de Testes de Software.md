@@ -4,6 +4,8 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ## Registros dos casos de teste
 
+### RF-003
+
 | **Caso de Teste** | **CT-RF003-01 - Acessar tela de Plano de Treino** |
 |:---:|:---|
 | Requisito Associado | RF-003 - O sistema deve permitir que o usuário registre e organize o plano de treino indicado pelo seu profissional de Educação Física, definindo exercícios, séries e repetições. |
@@ -43,6 +45,10 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Resultado obtido | O sistema exibiu uma mensagem de confirmação informando que o plano foi salvo no mock visual. |
 | Status | Aprovado com observação |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast da mensagem de confirmação. |
+
+---
+
+### RF-004
 
 | **Caso de Teste** | **CT-RF004-01 - Acessar tela de Registro de Treino** |
 |:---:|:---|
@@ -84,6 +90,9 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast alternando o exercício atual. |
 
+---
+
+### RF-007
 
 | **Caso de Teste** | **CT-RF007-01 - Analisar a evolução do gráfico das cargas de cada exercício programado pelo Personal Trainer.** |
 |:---:|:---|
@@ -93,6 +102,10 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Status | Aprovação Temporária |
 | Registro de evidência | <img width="721" height="1600" alt="image" src="https://github.com/user-attachments/assets/db20cb67-a15f-4916-9e88-35c332623859" />
 
+---
+
+### RF-008
+
 | **Caso de Teste** | **CT-RF008-01 - Ter fácil acesso ao seu Histórico de Peso registrado pelo usuário ao longo dos dias.** |
 |:---:|:---|
 | Requisito Associado | RF-008 - O sistema deve permitir registrar peso corporal e visualizar histórico em formato de lista. |
@@ -100,6 +113,10 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Resultado obtido | Na lista abaixo, aparecerá todo o seu histórico do seu Peso Corporal, sendo possível conferir a sua evolução. |
 | Status | Aprovado |
 | Registro de evidência | <img width="720" height="1808" alt="image" src="https://github.com/user-attachments/assets/2f97b4ef-3cfe-4bd3-b28e-d37a2ad23cbf" />
+
+---
+
+### RF-009
 
 | **Caso de Teste** | **CT-RF009-01 - Selecionar exercício diferente durante a execução do treino** |
 |:---:|:---|
@@ -124,6 +141,10 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Resultado obtido | A aplicação exibiu a mensagem de alerta "Selecione um exercício do plano acima", impedindo o registro sem exercício definido. |
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast da validação de exercício não selecionado. |
+
+---
+
+### RF-010
 
 | **Caso de Teste** | **CT-RF010-01 - Visualizar seção de cronômetro de descanso na tela de registro** |
 |:---:|:---|
@@ -188,6 +209,10 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Resultado obtido | A cor do temporizador alterou para vermelho ao atingir 10 segundos restantes, e a animação de pulso foi ativada nos últimos 3 segundos, reforçando o alerta visual de proximidade do fim do descanso. |
 | Status | Aprovado |
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast do alerta visual nos últimos segundos. |
+
+---
+
+### RF-011
 
 | **Caso de Teste** | **CT-RF011-01 - Visualizar tutorial de exercício** |
 |:---:|:---|
