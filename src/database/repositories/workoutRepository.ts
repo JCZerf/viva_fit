@@ -11,7 +11,7 @@ export type WorkoutEntry = {
 // Tipo de uma sessão completa com suas séries.
 export type WorkoutSession = {
     id: number;
-    performed_at: string; // ISO string: "2026-05-04T14:30:00.000Z"
+    performed_at: string; 
     entries: {
         id: number;
         exercise_name: string;
@@ -25,8 +25,6 @@ export type WorkoutSession = {
 // ESCRITA
 // ─────────────────────────────────────────────
 
-// Salva uma sessão de treino completa com todas as séries em uma transação.
-// Se qualquer insert falhar, nada é salvo (tudo ou nada).
 export async function saveWorkoutSession(
     performedAt: string,
     entries: WorkoutEntry[]
@@ -34,7 +32,6 @@ export async function saveWorkoutSession(
     const db = await getDb();
 
     await db.withTransactionAsync(async () => {
-        // 1) Cria a sessão e pega o id gerado.
         const sessionResult = await db.runAsync(
             'INSERT INTO workout_sessions (performed_at) VALUES (?)',
             [performedAt]
@@ -42,7 +39,6 @@ export async function saveWorkoutSession(
 
         const sessionId = sessionResult.lastInsertRowId;
 
-        // 2) Insere cada série apontando para essa sessão.
         for (const entry of entries) {
             await db.runAsync(
                 `INSERT INTO workout_entries 
@@ -58,16 +54,13 @@ export async function saveWorkoutSession(
 // LEITURA
 // ─────────────────────────────────────────────
 
-// Retorna todas as sessões de treino com suas séries, ordenadas da mais recente.
 export async function listWorkoutHistory(): Promise<WorkoutSession[]> {
     const db = await getDb();
 
-    // Busca todas as sessões ordenadas da mais recente para a mais antiga.
     const sessions = await db.getAllAsync<{ id: number; performed_at: string }>(
         'SELECT id, performed_at FROM workout_sessions ORDER BY performed_at DESC'
     );
 
-    // Para cada sessão, busca suas séries.
     const result = await Promise.all(
         sessions.map(async (session) => {
             const entries = await db.getAllAsync<{
@@ -95,12 +88,12 @@ export async function listWorkoutHistory(): Promise<WorkoutSession[]> {
     return result;
 }
 
-// Retorna a evolução de carga de um exercício específico para o gráfico de progresso.
+// CORREÇÃO PARA O GRÁFICO: Pega a maior carga de cada sessão de treino
 export async function getExerciseProgress(exerciseName: string) {
     const db = await getDb();
 
-    // Busca a maior carga (MAX) registrada por dia para aquele exercício.
-    // Isso evita que o gráfico fique "poluído" se você fizer várias séries no mesmo dia.
+    // Mudamos para pegar o MAX(load) de cada sessão (s.id)
+    // Isso evita que séries de aquecimento ou dados repetidos do seed estraguem o gráfico
     const query = `
         SELECT 
             strftime('%d/%m', s.performed_at) as date,
@@ -108,25 +101,35 @@ export async function getExerciseProgress(exerciseName: string) {
         FROM workout_sessions s
         JOIN workout_entries e ON s.id = e.session_id
         WHERE e.exercise_name = ?
-        GROUP BY date
+        GROUP BY s.id
         ORDER BY s.performed_at ASC
-        LIMIT 10
+        LIMIT 15
     `;
 
     return await db.getAllAsync<{ date: string; max_load: number }>(query, [exerciseName]);
 }
-// FUNÇÃO TEMPORÁRIA PARA TESTE (Pode apagar depois)
+
+export async function getAllExerciseNames(): Promise<string[]> {
+    const db = await getDb();
+    const query = `SELECT DISTINCT exercise_name FROM workout_entries ORDER BY exercise_name ASC`;
+    const result = await db.getAllAsync<{ exercise_name: string }>(query);
+    return result.map(row => row.exercise_name);
+}
+
+// FUNÇÃO DE TESTE AJUSTADA (Evita duplicidade infinita)
 export async function seedTestData() {
     const db = await getDb();
-    const today = new Date();
     
-    // Criamos 3 datas diferentes (hoje, ontem e antes de ontem)
+    // Se já tiver qualquer dado, não insere mais nada para não sujar o gráfico
+    const count = await db.getFirstAsync<{ total: number }>('SELECT COUNT(*) as total FROM workout_entries');
+    if (count && count.total > 0) return;
+
+    const today = new Date();
     const dates = [
-        new Date(today.getTime() - (2 * 24 * 60 * 60 * 1000)).toISOString(), // 2 dias atrás
-        new Date(today.getTime() - (1 * 24 * 60 * 60 * 1000)).toISOString(), // ontem
-        today.toISOString() // hoje
+        new Date(today.getTime() - (4 * 24 * 60 * 60 * 1000)).toISOString(),
+        new Date(today.getTime() - (2 * 24 * 60 * 60 * 1000)).toISOString(),
+        today.toISOString()
     ];
-    const loads = [30, 35, 42]; // Cargas evoluindo
 
     await db.withTransactionAsync(async () => {
         for (let i = 0; i < dates.length; i++) {
@@ -136,9 +139,14 @@ export async function seedTestData() {
             await db.runAsync(
                 `INSERT INTO workout_entries (session_id, exercise_name, load, reps, set_number)
                  VALUES (?, ?, ?, ?, ?)`,
-                [sessionId, 'Supino Inclinado (Halteres)', loads[i], 10, 1]
+                [sessionId, 'Supino Inclinado (Halteres)', 30 + (i * 5), 10, 1]
+            );
+
+            await db.runAsync(
+                `INSERT INTO workout_entries (session_id, exercise_name, load, reps, set_number)
+                 VALUES (?, ?, ?, ?, ?)`,
+                [sessionId, 'Agachamento Livre', 50 + (i * 10), 8, 1]
             );
         }
     });
-    console.log("Dados de teste inseridos com sucesso!");
 }
