@@ -233,9 +233,7 @@ export function SignInScreen({
 
         </View>
 
-        <Text style={styles.title}>
-          Entrar
-        </Text>
+        
 
         <Text
           style={styles.subtitle}
