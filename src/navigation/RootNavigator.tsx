@@ -31,6 +31,9 @@ import { useAuth } from '../context/AuthContext';
 
 import ProgressScreen from '../screens/ProgressScreen';
 
+// 1. IMPORTAÇÃO DA NOVA TELA DE LEMBRETES
+import ReminderScreen from '../screens/ReminderScreen';
+
 export type RootStackParamList = {
   Welcome: undefined;
   Home: undefined;
@@ -44,6 +47,8 @@ export type RootStackParamList = {
   ExerciseTutorial: undefined;
   Account: undefined;
   Progress: undefined;
+  // 2. REGISTRO DO TIPO DA NOVA ROTA (EXATAMENTE COMO NAVIGATION.NAVIGATE CHAMA)
+  ReminderScreen: undefined;
 };
 
 const Stack =
@@ -110,6 +115,12 @@ export function RootNavigator() {
         <Stack.Screen
           name="Progress"
           component={ProgressScreen}
+        />
+
+        {/* 3. REGISTRO DA TELA DO COMPONENTE NATIVO DE ALARMES */}
+        <Stack.Screen
+          name="ReminderScreen"
+          component={ReminderScreen}
         />
 
       </Stack.Navigator>

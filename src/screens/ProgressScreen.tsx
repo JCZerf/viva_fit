@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, ScrollView, TextInput, Alert, Dimensions, Image
 import { LineChart } from 'react-native-chart-kit';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { darkTheme } from '../config/colors'; 
+import { darkTheme } from '../config/colors';
+import DateTimePicker from '@react-native-community/datetimepicker'; 
 
 // IMPORTAÇÃO DO COMPONENTE PADRÃO
 import { DevNavBar } from '../components';
@@ -242,7 +243,27 @@ export default function ProgressScreen() {
           />
         </View>
 
+        {/* CONTAINER DOS CARDS DE PESO E LEMBRETE */}
         <View style={styles.centeredContainer}>
+          
+          {/* CARD NOVO: LEMBRETE DE PESO */}
+          <View style={[styles.largeInputCard, { marginBottom: 20 }]}>
+            <Image 
+              source={require('../../assets/balanca_icon.png')} 
+              style={styles.buttonIcon} 
+              resizeMode="contain" 
+            />
+            <Text style={styles.inputCardTitle}>Lembrete de Peso</Text>
+            <Text style={styles.inputLabel}>Configure seus alarmes e avisos</Text>
+            <TouchableOpacity 
+              style={styles.saveButton} 
+              onPress={() => navigation.navigate('ReminderScreen')}
+            >
+              <Text style={styles.saveButtonText}>CONFIGURAR</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* CARD ATUAL: REGISTRO DE PESO */}
           <View style={styles.largeInputCard}>
             <Text style={styles.inputCardTitle}>Registro de Peso</Text>
             <Text style={styles.inputLabel}>Peso Corporal (kg)</Text>
@@ -261,6 +282,7 @@ export default function ProgressScreen() {
               <Text style={styles.saveButtonText}>SALVAR</Text>
             </TouchableOpacity>
           </View>
+          
         </View>
 
         <Text style={styles.sectionTitle}>Histórico do Peso Corporal:</Text>
@@ -351,6 +373,11 @@ const styles = StyleSheet.create({
   largeInputCard: { 
     backgroundColor: '#1A1A1A', width: '90%', borderRadius: 25, padding: 25, 
     alignItems: 'center', borderWidth: 1, borderColor: darkTheme.border
+  },
+  buttonIcon: {
+    width: 65,
+    height: 65,
+    marginBottom: 10,
   },
   inputCardTitle: { color: '#FFF', fontSize: 18, fontWeight: 'bold', marginBottom: 5 },
   inputLabel: { color: '#AAA', fontSize: 13, marginBottom: 15 },
