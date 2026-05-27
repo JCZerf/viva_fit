@@ -291,7 +291,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ## Relatório de testes de software
 
-Os testes realizados nas funcionalidades RF-003, RF-004, RF-009 e RF-010 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local.
+Os testes realizados nas funcionalidades RF-003, RF-004, RF-009, RF-010 e RF-015 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local e integração com os serviços nativos do sistema operacional.
  
 **RF-003 — Plano de treino**
  
@@ -309,6 +309,10 @@ A funcionalidade foi implementada diretamente no fluxo existente da tela de regi
  
 O cronômetro foi implementado como componente isolado. A integração com o fluxo de registro de série é direta: ao acionar **Registrar série**, o timer é disparado automaticamente com a duração previamente configurada, controle de pausa e retomada sem perda de estado, opção de pular o descanso e feedback visual progressivo com mudança de cor e animação de pulso nos últimos segundos. Sete dos oito casos de teste foram aprovados sem ressalvas; o caso CT-RF010-07 foi aprovado com observação referente à limitação do som no ambiente de emulação.
  
-Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia.
+**RF-015 — Lembrete de Registro de Peso**
  
-As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android, conforme solicitado no template de registro de testes.
+A funcionalidade foi integrada de forma nativa utilizando a API de agendamento em segundo plano do dispositivo. O usuário consegue configurar o horário exato e selecionar a frequência de repetição por meio de um menu deslizante inferior customizado, oferecendo as opções "Apenas uma vez", "Dias da semana (Seg à Sex)" e "Diariamente". A interface gerencia inteligentemente a sobrescritura e o cancelamento de alarmes antigos no sistema operacional durante os fluxos de edição e exclusão de cards. Os testes em segundo plano validaram o recebimento correto das notificações na central do aparelho, acompanhadas de prioridade alta no banner flutuante, disparo de alerta sonoro e resposta física do motor de vibração da bateria. Todos os seis casos de teste foram aprovados com sucesso.
+ 
+Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia, enquanto o sistema de lembretes personalizados garante o engajamento do aluno no controle antropométrico contínuo.
+ 
+As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android ou em dispositivo físico de testes, conforme solicitado no template de registro de testes.
