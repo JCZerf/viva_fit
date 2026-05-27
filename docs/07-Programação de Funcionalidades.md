@@ -16,3 +16,4 @@
 | **RF-12** | O sistema deve permitir duplicar um plano de treino existente para criar variações. | | Erick Costa |
 | **RF-13** | O sistema deve permitir ao administrador adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição. | | Jefferson Torres |
 | **RF-14** | O sistema deve permitir ao administrador visualizar relatório básico com número total de usuários cadastrados e treinos registrados. | | Maria Luísa Greco |
+| **RF-15** | O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. | | Darly Paim |
