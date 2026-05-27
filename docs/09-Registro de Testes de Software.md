@@ -291,19 +291,27 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ## Relatório de testes de software
 
-Os testes realizados nas funcionalidades RF-003, RF-004, RF-009, RF-010 e RF-015 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local e integração com os serviços nativos do sistema operacional.
+Os testes realizados nas funcionalidades RF-003, RF-004, RF-007, RF-008, RF-009, RF-010 e RF-015 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local e integração com os serviços nativos do sistema operacional.
  
 **RF-003 — Plano de treino**
  
-A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e ficam disponíveis na tela de registro ao recarregar a tela, eliminando a limitação de estado local da versão anterior. Todos os cinco casos de teste foram aprovados.
+A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e ficam disponíveis na tela de registro ao recarregar a tela, eliminando a limitação de estado local della versão anterior. Todos os cinco casos de teste foram aprovados.
  
 **RF-004 — Registro de treino**
  
 A tela de **Treino em execução** carrega automaticamente os planos cadastrados no banco ao entrar em foco, integrando diretamente o plano criado na RF-003 com os exercícios disponíveis para registro — integração que estava ausente na versão anterior. A tela prioriza interação rápida, com botões de ajuste de carga e repetições e validação dos campos obrigatórios antes do registro. Ao finalizar, a sessão é persistida no histórico via SQLite. Todos os cinco casos de teste foram aprovados.
+
+**RF-007 — Evolução de carga por exercício**
+
+A tela **Ver Progresso** oferece ao usuário a capacidade de monitorar o ganho de força por meio de gráficos de linha intuitivos. O componente de lista suspensa (Dropdown) respondeu de forma imediata nos testes práticos, alterando o contexto do exercício ativo e atualizando as coordenadas do gráfico em tempo real. O comportamento dinâmico foi validado e aprovado com sucesso ao selecionar o exercício "Supino Inclinado (Halteres)", apresentando curvas de evolução precisas e sem atrasos de renderização. Todos os casos de teste foram aprovados.
+
+**RF-008 — Histórico de peso corporal**
+
+Implementada diretamente na interface de monitoramento de metas do aluno, a funcionalidade centraliza o controle antropométrico. Os testes indicaram que os campos de entrada de dados numéricos coletam o peso atual sem mascaramento de caracteres e, ao acionar o botão de salvamento, realizam a gravação na base persistente. A listagem inferior carrega automaticamente os registros anteriores organizados por data de inserção, garantindo uma leitura limpa do histórico de evolução física do usuário. Todos os casos de teste foram aprovados.
  
 **RF-009 — Substituição de exercícios durante o treino**
  
-A funcionalidade foi implementada diretamente no fluxo existente da tela de registro. O usuário pode expandir qualquer plano carregado do banco e tocar em **Selecionar** em um exercício diferente a qualquer momento durante o treino, sem necessidade de reiniciar a sessão. A troca atualiza o campo de exercício ativo, limpa os campos de carga e repetições e exibe confirmação visual. A validação de exercício não selecionado permanece ativa, impedindo registros inválidos independentemente do estado de substituição. Os três casos de teste foram aprovados sem ressalvas.
+A funcionalidade foi implementada diretamente no fluxo existente da tela de registro. O usuário pode expandir qualquer plano carregado do banco e tocar em **Selecionar** em um exercício diferente a qualquer momento durante o treino, sem necessidade de reiniciar a sessão. A troca atualiza o campo de exercício ativo, limpa os campos de carga e repetições e exibe confirmação visual. A validação de exercício não selecionado permanece activa, impedindo registros inválidos independentemente do estado de substituição. Os três casos de teste foram aprovados sem ressalvas.
  
 **RF-010 — Cronômetro de descanso com notificação**
  
@@ -313,6 +321,6 @@ O cronômetro foi implementado como componente isolado. A integração com o flu
  
 A funcionalidade foi integrada de forma nativa utilizando a API de agendamento em segundo plano do dispositivo. O usuário consegue configurar o horário exato e selecionar a frequência de repetição por meio de um menu deslizante inferior customizado, oferecendo as opções "Apenas uma vez", "Dias da semana (Seg à Sex)" e "Diariamente". A interface gerencia inteligentemente a sobrescritura e o cancelamento de alarmes antigos no sistema operacional durante os fluxos de edição e exclusão de cards. Os testes em segundo plano validaram o recebimento correto das notificações na central do aparelho, acompanhadas de prioridade alta no banner flutuante, disparo de alerta sonoro e resposta física do motor de vibração da bateria. Todos os seis casos de teste foram aprovados com sucesso.
  
-Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia, enquanto o sistema de lembretes personalizados garante o engajamento do aluno no controle antropométrico contínuo.
+Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia, enquanto as ferramentas de análise gráfica de carga, histórico de peso e lembretes personalizados com alertas ativos garantem uma experiência robusta e engajadora para o controle antropométrico e de desempenho contínuo do aluno.
  
 As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android ou em dispositivo físico de testes, conforme solicitado no template de registro de testes.
