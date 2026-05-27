@@ -235,6 +235,60 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício.<br>4. Ler as instruções exibidas na tela. |
 | **Critério de Êxito** | Os textos são exibidos de forma clara, organizada e com tamanho adequado para leitura durante o uso do aplicativo. |
 
+---
+
+### RF-015
+
+| **Caso de Teste** | **CT-RF015-01 - Acessar tela de Lembretes de Peso** |
+|:---:|:---|
+| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
+| Procedimento executado | O aplicativo foi iniciado via Expo Go no smartphone Android. A partir da tela de progresso, foi acionado o fluxo de configuração de alarmes de peso. |
+| Resultado obtido | A tela **Lembretes de Peso** foi exibida corretamente, apresentando o título, texto de instrução, listagem de cards de lembretes existentes e o botão flutuante para adicionar novos registros. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/006373f8-5b99-49fb-b4d5-84c8fc0c8953" />
+
+| **Caso de Teste** | **CT-RF015-02 - Criar lembrete com frequência e horário específicos** |
+|:---:|:---|
+| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
+| Procedimento executado | Na tela **Lembretes de Peso**, foi acionado o botão **ADICIONAR LEMBRETE**, selecionado um horário no seletor nativo e, no modal inferior, escolhida a frequência (ex: "Dias da semana"). |
+| Resultado obtido | O lembrete foi salvo com sucesso, gerando um novo card visual na lista com o horário e a frequência configurados, exibindo mensagem de confirmação em tela. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/ac37ed46-428b-49f8-9df8-f9d7d8ae746e" />
+
+| **Caso de Teste** | **CT-RF015-03 - Disparo de notificação nativa com alerta sonoro e vibração** |
+|:---:|:---|
+| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
+| Procedimento executado | Foi agendado um lembrete para 1 minuto à frente do horário atual do dispositivo. O aplicativo foi colocado em segundo plano e a tela do smartphone foi bloqueada. |
+| Resultado obtido | Ao atingir o horário configurado, o smartphone Android emitiu com sucesso a notificação flutuante com o texto do VivaFit, acompanhada do alerta sonoro padrão e da vibração intermitente do motor da bateria. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/45e49f74-d1c6-4750-8204-046b598a2379" />
+
+| **Caso de Teste** | **CT-RF015-04 - Alternar ativação do lembrete via componente Switch** |
+|:---:|:---|
+| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
+| Procedimento executado | Na listagem de alarmes, o componente Switch de um lembrete configurado foi acionado para alternar entre os estados ativo (ligado) e inativo (desligado). |
+| Resultado obtido | O componente alterou sua cor e posição na interface imediatamente, desativando ou reativando o respectivo agendamento de segundo plano no sistema operacional. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/a5c5e21c-c720-4956-98a8-b2b83bd1bc4b" />
+
+| **Caso de Teste** | **CT-RF015-05 - Modificar horário e tipo de repetição do alarme** |
+|:---:|:---|
+| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
+| Procedimento executado | No card de um alarme existente, foi acionado o botão de edição (ícone de lápis verde). Um novo horário foi definido no relógio e uma nova frequência foi selecionada no menu deslizante. |
+| Resultado obtido | O card existente foi atualizado com sucesso na interface substituindo as informações anteriores, cancelando a regra nativa antiga no Android e agendando o novo horário corrigido. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/085598eb-e51e-4952-ac6a-db386b207d1e" />
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/30ee8506-7a2b-44a9-9dd2-5cb8e27142db" />
+
+
+| **Caso de Teste** | **CT-RF015-06 - Remover lembrete de peso cadastrado** |
+|:---:|:---|
+| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
+| Procedimento executado | Em um card de alarme ativo na lista, foi acionado diretamente o botão de exclusão representado pelo ícone de lixeira vermelha. |
+| Resultado obtido | O card correspondente foi removido instantaneamente da listagem visual e a rotina do sistema cancelou em segundo plano todas as notificações agendadas vinculadas àquele registro. |
+| Status | Aprovado |
+| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/8721048a-2c22-4099-9374-cae641ea1b45" />
+
 ## Relatório de testes de software
 
 Os testes realizados nas funcionalidades RF-003, RF-004, RF-009 e RF-010 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local.
