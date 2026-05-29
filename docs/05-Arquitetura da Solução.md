@@ -1,6 +1,6 @@
 ﻿# Arquitetura da Solução
 
-O aplicativo será desenvolvido para dispositivos móveis com foco principal na criação de um front-end moderno, proporcionando uma interface interativa e altamente responsiva. A camada de front-end será construída utilizando React Native, garantindo uma experiência de usuário fluida e dinâmica. A aplicação utilizará o SQLite para persistência de dados, permitindo o armazenamento eficiente de dados diretamente no dispositivo. Serão realizadas integrações com APIs por meio de requisições HTTP utilizando a biblioteca Axios, assegurando flexibilidade e escalabilidade.
+O aplicativo será desenvolvido para dispositivos móveis com foco principal na criação de um front-end moderno, proporcionando uma interface interativa e altamente responsiva. A camada de front-end será construída utilizando React Native, garantindo uma experiência de usuário fluida e dinâmica. A aplicação utiliza Firebase (Auth e Cloud Firestore) para persistência e autenticação, permitindo armazenamento em nuvem e sincronização entre sessões. Serão realizadas integrações com APIs por meio de requisições HTTP utilizando a biblioteca Axios, assegurando flexibilidade e escalabilidade.
 
 ![Arquitetura da Solução](img/arquitetura_mobile.png)
 
@@ -25,11 +25,13 @@ O projeto da base de dados corresponde à representação das entidades e relaci
 
 ![Esquema Relacional](img/modelo_relacional_vivafit_v8.drawio.png)
 
-## Modelo Físico
+## Modelo de Dados em Nuvem
 
-O script físico do banco foi consolidado a partir das migrations do projeto e está disponível em:
+O modelo de persistência do projeto está centralizado no Firebase, com autenticação no Firebase Auth e dados no Cloud Firestore.
 
-- [src/bd/banco.sql](../src/bd/banco.sql)
+As regras de segurança e controle de acesso estão definidas em:
+
+- [firebase/firestore.rules](../firebase/firestore.rules)
 
 ## Tecnologias Utilizadas
 
@@ -40,7 +42,7 @@ O script físico do banco foi consolidado a partir das migrations do projeto e e
   - Visual Studio Code
   - Expo
 
-- **SQLite**: Banco de dados não relacional para armazenamento das informações da aplicação.
+- **Firebase Cloud Firestore**: Banco de dados NoSQL para armazenamento das informações da aplicação.
 - **React Native**: Framework para desenvolvimento da interface do aplicativo.
 
 ## Hospedagem
