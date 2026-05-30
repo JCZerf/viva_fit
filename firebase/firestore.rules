@@ -141,9 +141,10 @@ service cloud.firestore {
       // Aluno cria sua própria sessão
       allow create: if isSignedIn() && request.resource.data.user.uid == request.auth.uid;
 
-      // Leitura: o próprio aluno ou admin
+      // Leitura: o próprio aluno, professor ativo (para ver histórico dos alunos) ou admin
       allow read: if isSignedIn() && (
         resource.data.user.uid == request.auth.uid ||
+        isActiveProfessor() ||
         isAdmin()
       );
 
