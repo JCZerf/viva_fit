@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -6,26 +6,65 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFocusEffect } from '@react-navigation/native';
 import { DevNavBar } from '../../components';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { createHomeStyles } from './styles';
+import { listPendingRequests } from '../../integrations/firebase/firebaseProfessorRequests';
 
 
 interface HomeScreenProps {
   navigation: any;
 }
 
+interface HomeAction {
+  id: string;
+  title: string;
+  subtitle: string;
+  onPress: () => void;
+  hasAlert?: boolean;
+  alertCount?: number;
+  alertLabel?: string;
+}
+
 export function HomeScreen({ navigation }: HomeScreenProps) {
   const { user } = useAuth();
   const { theme } = useTheme();
   const styles = createHomeStyles(theme);
+  const [pendingRequestsCount, setPendingRequestsCount] = useState(0);
 
   const isProfessor = user?.role === 'PROFESSOR';
   const isAluno = user?.role === 'ALUNO';
 
+  useFocusEffect(
+    useCallback(() => {
+      if (!user || !isProfessor) {
+        setPendingRequestsCount(0);
+        return;
+      }
+
+      let isActive = true;
+      listPendingRequests(user.uid)
+        .then((requests) => {
+          if (isActive) {
+            setPendingRequestsCount(requests.length);
+          }
+        })
+        .catch(() => {
+          if (isActive) {
+            setPendingRequestsCount(0);
+          }
+        });
+
+      return () => {
+        isActive = false;
+      };
+    }, [user, isProfessor])
+  );
+
   // Cards exclusivos do PROFESSOR
-  const professorActions = [
+  const professorActions: HomeAction[] = [
     {
       id: 'students',
       title: 'Alunos',
@@ -36,6 +75,8 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       id: 'requests',
       title: 'Novas Solicitações',
       subtitle: 'Alunos aguardando sua resposta.',
+      hasAlert: pendingRequestsCount > 0,
+      alertCount: pendingRequestsCount > 0 ? pendingRequestsCount : undefined,
       onPress: () => navigation.navigate('StudentRequests'),
     },
     {
@@ -47,7 +88,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   ];
 
   // Cards exclusivos do ALUNO
-  const alunoActions = [
+  const alunoActions: HomeAction[] = [
     {
       id: 'professor',
       title: 'Professores',
@@ -98,7 +139,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     },
   ];
 
-  const quickActions = isProfessor ? professorActions : alunoActions;
+  const quickActions: HomeAction[] = isProfessor ? professorActions : alunoActions;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -121,6 +162,11 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
                 onPress={action.onPress}
                 activeOpacity={0.85}
               >
+                {action.hasAlert && (
+                  <View style={styles.alertBadge}>
+                    <Text style={styles.alertBadgeText}>{action.alertCount}</Text>
+                  </View>
+                )}
                 <Text style={styles.summaryValue}>{action.title}</Text>
                 <Text style={styles.summaryLabel}>{action.subtitle}</Text>
               </TouchableOpacity>

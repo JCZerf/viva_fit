@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import {
-  View,
+  ActivityIndicator,
+  Image,
+  ScrollView,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  ScrollView,
-  ActivityIndicator,
-  Image,
-  StyleSheet,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
@@ -53,34 +53,83 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
     }
   }
 
+  function formatDecimalInput(value: string) {
+    const cleaned = value
+      .replace(/[^0-9,.]/g, '')
+      .replace(',', '.');
+    const [integerPart, decimalPart] = cleaned.split('.');
+
+    if (decimalPart === undefined) {
+      return integerPart.slice(0, 3);
+    }
+
+    return `${integerPart.slice(0, 3)}.${decimalPart.slice(0, 2)}`;
+  }
+
+  function parseDecimalInput(value: string) {
+    const parsed = Number(value.replace(',', '.'));
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+
+  function parseHeightToCentimeters(value: string) {
+    const parsed = parseDecimalInput(value);
+    if (parsed === null) return null;
+
+    return parsed < 3 ? parsed * 100 : parsed;
+  }
+
   async function pickImage() {
     if (fotos.length >= 2) {
       showModal('Limite', 'Selecione no máximo 2 fotos.');
       return;
     }
+
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       base64: true,
       quality: 0.5,
     });
+
     if (!result.canceled && result.assets[0].base64) {
-      setFotos((prev) => [...prev, `data:image/jpeg;base64,${result.assets[0].base64}`]);
+      setFotos((prev) => [
+        ...prev,
+        `data:image/jpeg;base64,${result.assets[0].base64}`,
+      ]);
     }
   }
 
   async function handleSolicitar() {
-    if (!objetivo.trim()) {
-      showModal('Obrigatório', 'Informe seu objetivo.');
-      return;
-    }
     if (!peso || !altura) {
       showModal('Obrigatório', 'Informe peso e altura.');
       return;
     }
+
+    const parsedPeso = parseDecimalInput(peso);
+    const parsedAltura = parseHeightToCentimeters(altura);
+
+    if (parsedPeso === null || parsedPeso < 30 || parsedPeso > 300) {
+      showModal('Peso inválido', 'Informe um peso entre 30 kg e 300 kg.');
+      return;
+    }
+
+    if (parsedAltura === null || parsedAltura < 120 || parsedAltura > 230) {
+      showModal(
+        'Altura inválida',
+        'Informe uma altura entre 1,20 m e 2,30 m ou entre 120 cm e 230 cm.'
+      );
+      return;
+    }
+
+    if (!objetivo.trim()) {
+      showModal('Obrigatório', 'Informe seu objetivo.');
+      return;
+    }
+
     if (fotos.length < 2) {
       showModal('Fotos', 'Adicione pelo menos 2 fotos.');
       return;
     }
+
     if (!user) return;
 
     setLoading(true);
@@ -90,9 +139,9 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
         alunoNome: user.nome,
         alunoEmail: user.email,
         professorUid: professor.uid,
-        objetivo,
-        peso: parseFloat(peso),
-        altura: parseFloat(altura),
+        objetivo: objetivo.trim(),
+        peso: parsedPeso,
+        altura: parsedAltura,
         fotos,
       });
       showModal(
@@ -155,6 +204,36 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
       backgroundColor: theme.surface,
       marginBottom: 12,
     },
+    unitInputWrap: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: 10,
+      backgroundColor: theme.surface,
+      marginBottom: 12,
+      overflow: 'hidden',
+    },
+    unitInput: {
+      flex: 1,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      fontSize: 15,
+      color: theme.text,
+    },
+    unitLabel: {
+      color: theme.textSecondary ?? '#888',
+      fontSize: 13,
+      fontWeight: '700',
+      paddingHorizontal: 12,
+    },
+    fieldDescription: {
+      color: theme.textSecondary ?? '#888',
+      fontSize: 13,
+      fontWeight: '600',
+      marginBottom: 8,
+    },
     row: { flexDirection: 'row', gap: 10 },
     flex1: { flex: 1 },
     fotosRow: { flexDirection: 'row', gap: 10, marginBottom: 12 },
@@ -198,7 +277,6 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
           <Text style={styles.title}>Perfil do Professor</Text>
         </View>
 
-        {/* Card do professor */}
         <View style={styles.card}>
           <Text style={styles.name}>{professor.nome}</Text>
           <Text style={styles.specialty}>
@@ -209,7 +287,6 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
           <Text style={styles.value}>{professor.email}</Text>
         </View>
 
-        {/* Botão de solicitar ou formulário */}
         {!showForm ? (
           <TouchableOpacity
             style={styles.solicitarBtn}
@@ -221,6 +298,32 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
           <View style={styles.formSection}>
             <Text style={styles.formTitle}>Preencha sua avaliação inicial</Text>
 
+            <View style={styles.row}>
+              <View style={styles.unitInputWrap}>
+                <TextInput
+                  style={styles.unitInput}
+                  placeholder="Peso"
+                  placeholderTextColor={theme.textSecondary ?? '#aaa'}
+                  value={peso}
+                  onChangeText={(value) => setPeso(formatDecimalInput(value))}
+                  keyboardType="decimal-pad"
+                />
+                <Text style={styles.unitLabel}>kg</Text>
+              </View>
+              <View style={styles.unitInputWrap}>
+                <TextInput
+                  style={styles.unitInput}
+                  placeholder="Altura"
+                  placeholderTextColor={theme.textSecondary ?? '#aaa'}
+                  value={altura}
+                  onChangeText={(value) => setAltura(formatDecimalInput(value))}
+                  keyboardType="decimal-pad"
+                />
+                <Text style={styles.unitLabel}>cm/m</Text>
+              </View>
+            </View>
+
+            <Text style={styles.fieldDescription}>Objetivo</Text>
             <TextInput
               style={[styles.input, { minHeight: 80 }]}
               placeholder="Qual é o seu objetivo? (ex: emagrecer, ganhar massa)"
@@ -230,27 +333,8 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
               multiline
             />
 
-            <View style={styles.row}>
-              <TextInput
-                style={[styles.input, styles.flex1]}
-                placeholder="Peso (kg)"
-                placeholderTextColor={theme.textSecondary ?? '#aaa'}
-                value={peso}
-                onChangeText={setPeso}
-                keyboardType="decimal-pad"
-              />
-              <TextInput
-                style={[styles.input, styles.flex1]}
-                placeholder="Altura (cm)"
-                placeholderTextColor={theme.textSecondary ?? '#aaa'}
-                value={altura}
-                onChangeText={setAltura}
-                keyboardType="decimal-pad"
-              />
-            </View>
-
             <Text style={[styles.label, { marginBottom: 8 }]}>
-              Fotos atuais ({fotos.length}/2 — mínimo 2)
+              Fotos atuais ({fotos.length}/2 - mínimo 2)
             </Text>
             <View style={styles.fotosRow}>
               {fotos.map((uri, i) => (

@@ -51,6 +51,7 @@ export function createHomeStyles(
     summaryItem: {
       width: '48.5%',
       minHeight: 116,
+      position: 'relative',
       backgroundColor:
         theme.surface,
       borderRadius: borderRadius.lg,
@@ -59,6 +60,23 @@ export function createHomeStyles(
       padding: spacing.md,
       justifyContent:
         'space-between',
+    },
+    alertBadge: {
+      position: 'absolute',
+      top: spacing.sm,
+      right: spacing.sm,
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      backgroundColor: theme.primary,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    alertBadgeText: {
+      color: '#fff',
+      fontSize: 11,
+      fontWeight: '700',
+      lineHeight: 14,
     },
     summaryValue: {
       color: theme.text,

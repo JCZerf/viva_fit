@@ -99,11 +99,6 @@ export function StudentRequestsScreen({ navigation }: Props) {
           <Text style={styles.backBtn}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Novas Solicitações</Text>
-        {requests.length > 0 && (
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{requests.length}</Text>
-          </View>
-        )}
       </View>
 
       <FlatList

@@ -11,6 +11,7 @@ import {
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as ImagePicker from "expo-image-picker";
 
@@ -257,8 +258,16 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.heroCard}>
-          <View style={styles.heroGlow} />
+        <LinearGradient
+          colors={
+            isDarkMode
+              ? [theme.surface, theme.surfaceVariant]
+              : [theme.surface, theme.surfaceVariant, theme.primaryLight]
+          }
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.heroCard}
+        >
 
           {/* Avatar tocável — abre câmera/galeria ao clicar */}
           <TouchableOpacity
@@ -275,24 +284,28 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
               />
             ) : (
               <View style={styles.avatarPlaceholder}>
-                <Ionicons name="person" size={44} color={theme.textSecondary} />
+                <Ionicons
+                  name="person"
+                  size={44}
+                  color={theme.textSecondary}
+                />
               </View>
             )}
 
             {/* Badge inferior direito: spinner durante upload, câmera quando ocioso */}
             <View style={styles.avatarCameraBadge}>
               {isUploadingPhoto ? (
-                <ActivityIndicator size="small" color={theme.background} />
+                <ActivityIndicator size="small" color={theme.textInverse} />
               ) : (
-                <Ionicons name="camera" size={16} color={theme.background} />
+                <Ionicons name="camera" size={16} color={theme.textInverse} />
               )}
             </View>
           </TouchableOpacity>
 
-          <Text style={styles.title}>{user?.nome || "Perfil"}</Text>
+          <Text style={styles.heroTitle}>{user?.nome || "Perfil"}</Text>
 
-          <Text style={styles.subtitle}>{user?.email || ""}</Text>
-        </View>
+          <Text style={styles.heroSubtitle}>{user?.email || ""}</Text>
+        </LinearGradient>
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Seus dados</Text>
@@ -424,7 +437,6 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
     heroCard: {
       position: "relative",
       overflow: "hidden",
-      backgroundColor: theme.surface,
       borderRadius: borderRadius["2xl"],
       borderWidth: 1,
       borderColor: theme.border,
@@ -432,17 +444,6 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
       paddingHorizontal: spacing.lg,
       paddingVertical: spacing["2xl"],
       marginBottom: spacing.xl,
-    },
-    heroGlow: {
-      position: "absolute",
-      top: -50,
-      right: -10,
-      width: 140,
-      height: 140,
-      borderRadius: 70,
-      backgroundColor: isDarkMode
-        ? "rgba(18, 247, 122, 0.10)"
-        : "rgba(18, 247, 122, 0.18)",
     },
     avatarContainer: {
       width: 90,
@@ -463,7 +464,7 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
       borderRadius: 45,
       backgroundColor: isDarkMode
         ? "rgba(18, 247, 122, 0.10)"
-        : "rgba(18, 247, 122, 0.16)",
+        : "rgba(27, 214, 120, 0.08)",
       borderWidth: 2,
       borderColor: theme.border,
       alignItems: "center",
@@ -481,6 +482,19 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
       justifyContent: "center",
       borderWidth: 2,
       borderColor: theme.surface,
+    },
+    heroTitle: {
+      color: theme.text,
+      fontSize: typography.fontSize["2xl"],
+      fontWeight: "700",
+      marginTop: spacing.md,
+      textAlign: "center",
+    },
+    heroSubtitle: {
+      color: theme.textSecondary,
+      fontSize: typography.fontSize.base,
+      marginTop: spacing.xs,
+      textAlign: "center",
     },
     title: {
       color: theme.text,

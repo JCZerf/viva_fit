@@ -26,7 +26,7 @@ export function createExerciseCatalogStyles(
     content: {
       flexGrow: 1,
       gap: spacing.md,
-      paddingBottom: spacing['4xl'],
+      paddingBottom: spacing['4xl'] * 2,
     },
     title: {
       fontSize:
@@ -113,6 +113,9 @@ export function createExerciseCatalogStyles(
         typography.fontSize.base,
       fontWeight:
         typography.fontWeight.semibold,
+    },
+    footerAction: {
+      marginBottom: spacing.md,
     },
   });
 }
