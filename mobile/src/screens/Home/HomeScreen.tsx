@@ -50,19 +50,19 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const alunoActions = [
     {
       id: 'professor',
-      title: 'Professor',
+      title: 'Professores',
       subtitle: 'Encontre e solicite um personal trainer.',
       onPress: () => navigation.navigate('ProfessorList'),
     },
     {
       id: 'plan',
-      title: 'Meu Plano',
+      title: 'Meus Planos',
       subtitle: 'Veja os planos criados pelo seu professor.',
       onPress: () => navigation.navigate('TrainingPlanUser'),
     },
     {
       id: 'log',
-      title: 'Registro de Treino',
+      title: 'Registros de Treino',
       subtitle: 'Registre cargas e repetições rapidamente.',
       onPress: () => navigation.navigate('WorkoutLog'),
     },
@@ -74,7 +74,7 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
     },
     {
       id: 'logTraining',
-      title: 'Histórico de Treino',
+      title: 'Históricos de Treino',
       subtitle: 'Revise seus treinos anteriores.',
       onPress: () => navigation.navigate('TrainingHistory'),
     },
