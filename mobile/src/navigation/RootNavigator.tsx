@@ -10,6 +10,7 @@ import {
 } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 
+import { AppModal } from '../components';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { AccountScreen } from '../screens/Account/AccountScreen';
@@ -72,6 +73,8 @@ export function RootNavigator() {
     isAdmin,
     isProfessor,
     isInitializing,
+    shouldShowWelcomeModal,
+    dismissWelcomeModal,
   } = useAuth();
 
   if (isInitializing) {
@@ -207,6 +210,14 @@ export function RootNavigator() {
         )}
       </Stack.Navigator>
       </NavigationContainer>
+
+      <AppModal
+        visible={Boolean(user) && shouldShowWelcomeModal}
+        title="Bem-vindo ao VivaFit!"
+        message="Sua conta foi criada com sucesso. Agora voce ja pode organizar seus treinos e acompanhar sua evolucao."
+        buttonLabel="Comecar"
+        onClose={dismissWelcomeModal}
+      />
     </>
   );
 }

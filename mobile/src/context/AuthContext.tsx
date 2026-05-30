@@ -86,6 +86,8 @@ interface AuthContextData {
   isProfessor: boolean;
   isAluno: boolean;
   isInitializing: boolean;
+  shouldShowWelcomeModal: boolean;
+  dismissWelcomeModal: () => void;
   signIn: (
     email: string,
     senha: string
@@ -201,6 +203,10 @@ export function AuthProvider({
     isInitializing,
     setIsInitializing,
   ] = useState(true);
+  const [
+    shouldShowWelcomeModal,
+    setShouldShowWelcomeModal,
+  ] = useState(false);
 
   async function syncUserSession(
     uid: string
@@ -360,6 +366,7 @@ export function AuthProvider({
       );
     }
 
+    setShouldShowWelcomeModal(true);
     setUser(toSessionUser(remoteProfile));
   }
 
@@ -523,6 +530,10 @@ export function AuthProvider({
       isProfessor: user?.role === 'PROFESSOR',
       isAluno: user?.role === 'ALUNO',
       isInitializing,
+      shouldShowWelcomeModal,
+      dismissWelcomeModal: () => {
+        setShouldShowWelcomeModal(false);
+      },
       signIn: async (email: string, senha: string) => {
         try {
           await signIn(email, senha);
@@ -578,7 +589,7 @@ export function AuthProvider({
       },
       refreshUserProfile,
     }),
-    [user, isInitializing]
+    [user, isInitializing, shouldShowWelcomeModal]
   );
 
   return (
