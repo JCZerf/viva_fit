@@ -1,18 +1,12 @@
-import React, { useCallback, useState } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from '@react-navigation/native';
-import { DevNavBar } from '../../components';
-import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
-import { createHomeStyles } from './styles';
-import { listPendingRequests } from '../../integrations/firebase/firebaseProfessorRequests';
-
+import { useFocusEffect } from "@react-navigation/native";
+import React, { useCallback, useState } from "react";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { DevNavBar } from "../../components";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
+import { listPendingRequests } from "../../integrations/firebase/firebaseProfessorRequests";
+import { createHomeStyles } from "./styles";
 
 interface HomeScreenProps {
   navigation: any;
@@ -34,8 +28,8 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
   const styles = createHomeStyles(theme);
   const [pendingRequestsCount, setPendingRequestsCount] = useState(0);
 
-  const isProfessor = user?.role === 'PROFESSOR';
-  const isAluno = user?.role === 'ALUNO';
+  const isProfessor = user?.role === "PROFESSOR";
+  const isAluno = user?.role === "ALUNO";
 
   useFocusEffect(
     useCallback(() => {
@@ -60,98 +54,98 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       return () => {
         isActive = false;
       };
-    }, [user, isProfessor])
+    }, [user, isProfessor]),
   );
 
   // Cards exclusivos do PROFESSOR
   const professorActions: HomeAction[] = [
     {
-      id: 'students',
-      title: 'Alunos',
-      subtitle: 'Veja e gerencie seus alunos.',
-      onPress: () => navigation.navigate('Students'),
+      id: "students",
+      title: "Alunos",
+      subtitle: "Veja e gerencie seus alunos.",
+      onPress: () => navigation.navigate("Students"),
     },
     {
-      id: 'requests',
-      title: 'Novas Solicitações',
-      subtitle: 'Alunos aguardando sua resposta.',
+      id: "requests",
+      title: "Novas Solicitações",
+      subtitle: "Alunos aguardando sua resposta.",
       hasAlert: pendingRequestsCount > 0,
       alertCount: pendingRequestsCount > 0 ? pendingRequestsCount : undefined,
-      onPress: () => navigation.navigate('StudentRequests'),
+      onPress: () => navigation.navigate("StudentRequests"),
     },
     {
-      id: 'catalog',
-      title: 'Catálogo de Exercícios',
-      subtitle: 'Consulte opções para montar variações.',
-      onPress: () => navigation.navigate('ExerciseCatalog'),
+      id: "catalog",
+      title: "Catálogo de Exercícios",
+      subtitle: "Consulte opções para montar variações.",
+      onPress: () => navigation.navigate("ExerciseCatalog"),
     },
   ];
 
   // Cards exclusivos do ALUNO
   const alunoActions: HomeAction[] = [
     {
-      id: 'professor',
-      title: 'Professores',
-      subtitle: 'Encontre e solicite um personal trainer.',
-      onPress: () => navigation.navigate('ProfessorList'),
+      id: "professor",
+      title: "Professores",
+      subtitle: "Encontre e solicite um personal trainer.",
+      onPress: () => navigation.navigate("ProfessorList"),
     },
     {
-      id: 'plan',
-      title: 'Meus Planos',
-      subtitle: 'Veja os planos criados pelo seu professor.',
-      onPress: () => navigation.navigate('TrainingPlanUser'),
+      id: "plan",
+      title: "Meus Planos",
+      subtitle: "Veja os planos criados pelo seu professor.",
+      onPress: () => navigation.navigate("TrainingPlanUser"),
     },
     {
-      id: 'log',
-      title: 'Registros de Treino',
-      subtitle: 'Registre cargas e repetições rapidamente.',
-      onPress: () => navigation.navigate('WorkoutLog'),
+      id: "log",
+      title: "Registros de Treino",
+      subtitle: "Registre cargas e repetições rapidamente.",
+      onPress: () => navigation.navigate("WorkoutLog"),
     },
     {
-      id: 'catalog',
-      title: 'Catálogo de Exercícios',
-      subtitle: 'Consulte opções para montar variações.',
-      onPress: () => navigation.navigate('ExerciseCatalog'),
+      id: "catalog",
+      title: "Catálogo de Exercícios",
+      subtitle: "Consulte opções para montar variações.",
+      onPress: () => navigation.navigate("ExerciseCatalog"),
     },
     {
-      id: 'logTraining',
-      title: 'Históricos de Treino',
-      subtitle: 'Revise seus treinos anteriores.',
-      onPress: () => navigation.navigate('TrainingHistory'),
+      id: "logTraining",
+      title: "Históricos de Treino",
+      subtitle: "Revise seus treinos anteriores.",
+      onPress: () => navigation.navigate("TrainingHistory"),
     },
     {
-      id: 'progress',
-      title: 'Ver Progresso',
-      subtitle: 'Acompanhe sua evolução de carga e peso.',
-      onPress: () => navigation.navigate('Progress'),
+      id: "progress",
+      title: "Ver Progresso",
+      subtitle: "Acompanhe sua evolução de carga e peso.",
+      onPress: () => navigation.navigate("Progress"),
     },
     {
-      id: 'tutorial',
-      title: 'Guia de Exercícios',
-      subtitle: 'Aprenda a executar seus exercícios.',
-      onPress: () => navigation.navigate('ExerciseTutorial'),
+      id: "tutorial",
+      title: "Guia de Exercícios",
+      subtitle: "Aprenda a executar seus exercícios.",
+      onPress: () => navigation.navigate("ExerciseTutorial"),
     },
     {
-      id: 'account',
-      title: 'Minha Conta',
-      subtitle: 'Gerencie seus dados.',
-      onPress: () => navigation.navigate('Account'),
+      id: "account",
+      title: "Minha Conta",
+      subtitle: "Gerencie seus dados.",
+      onPress: () => navigation.navigate("Account"),
     },
   ];
 
-  const quickActions: HomeAction[] = isProfessor ? professorActions : alunoActions;
+  const quickActions: HomeAction[] = isProfessor
+    ? professorActions
+    : alunoActions;
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
         <View style={styles.content}>
-          <Text style={styles.title}>
-            Bem-vindo, {user?.nome || 'Usuário'}
-          </Text>
+          <Text style={styles.title}>Bem-vindo, {user?.nome || "Usuário"}</Text>
           <Text style={styles.subtitle}>
             {isProfessor
-              ? 'Gerencie seus alunos e treinamentos:'
-              : 'Explore de forma rápida seus cards:'}
+              ? "Gerencie seus alunos e treinamentos:"
+              : "Explore de forma rápida seus cards:"}
           </Text>
 
           <View style={styles.summaryRow}>
@@ -164,7 +158,9 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
               >
                 {action.hasAlert && (
                   <View style={styles.alertBadge}>
-                    <Text style={styles.alertBadgeText}>{action.alertCount}</Text>
+                    <Text style={styles.alertBadgeText}>
+                      {action.alertCount}
+                    </Text>
                   </View>
                 )}
                 <Text style={styles.summaryValue}>{action.title}</Text>
@@ -177,15 +173,20 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
 
       <DevNavBar
         activeRoute="Home"
-        onGoHome={() => navigation.navigate('Home')}
+        onGoHome={() => navigation.navigate("Home")}
         onGoTrainingPlan={() =>
-          navigation.navigate(isProfessor ? 'TrainingPlanAdmin' : 'TrainingPlanUser')
+          navigation.navigate(
+            isProfessor ? "TrainingPlanAdmin" : "TrainingPlanUser",
+          )
         }
-        onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
-        onGoAccount={() => navigation.navigate('Account')}
-        visibleItems={isProfessor ? ['Home', 'Account'] : ['Home', 'TrainingPlan', 'WorkoutLog', 'Account']}
+        onGoWorkoutLog={() => navigation.navigate("WorkoutLog")}
+        onGoAccount={() => navigation.navigate("Account")}
+        visibleItems={
+          isProfessor
+            ? ["Home", "Account"]
+            : ["Home", "TrainingPlan", "WorkoutLog", "Account"]
+        }
       />
     </SafeAreaView>
   );
 }
-

@@ -1,20 +1,20 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from "@react-navigation/native";
+import React, { useCallback, useState } from "react";
 import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
   ActivityIndicator,
+  FlatList,
   StyleSheet,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from '@react-navigation/native';
-import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import {
   listPendingRequests,
   ProfessorRequest,
-} from '../../integrations/firebase/firebaseProfessorRequests';
+} from "../../integrations/firebase/firebaseProfessorRequests";
 
 interface Props {
   navigation: any;
@@ -40,20 +40,20 @@ export function StudentRequestsScreen({ navigation }: Props) {
   useFocusEffect(
     useCallback(() => {
       load();
-    }, [load])
+    }, [load]),
   );
 
   const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: theme.background },
     header: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       paddingHorizontal: 20,
       paddingVertical: 16,
       gap: 12,
     },
     backBtn: { fontSize: 22, color: theme.primary },
-    title: { fontSize: 20, fontWeight: '700', color: theme.text },
+    title: { fontSize: 20, fontWeight: "700", color: theme.text },
     badge: {
       backgroundColor: theme.primary,
       borderRadius: 12,
@@ -61,7 +61,7 @@ export function StudentRequestsScreen({ navigation }: Props) {
       paddingVertical: 2,
       marginLeft: 8,
     },
-    badgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
+    badgeText: { color: "#fff", fontSize: 12, fontWeight: "700" },
     card: {
       marginHorizontal: 20,
       marginBottom: 12,
@@ -69,17 +69,17 @@ export function StudentRequestsScreen({ navigation }: Props) {
       borderRadius: 12,
       padding: 16,
       borderLeftWidth: 4,
-      borderLeftColor: '#f59e0b',
+      borderLeftColor: "#f59e0b",
     },
-    name: { fontSize: 16, fontWeight: '700', color: theme.text },
-    meta: { fontSize: 13, color: theme.textSecondary ?? '#888', marginTop: 4 },
+    name: { fontSize: 16, fontWeight: "700", color: theme.text },
+    meta: { fontSize: 13, color: theme.textSecondary ?? "#888", marginTop: 4 },
     empty: {
-      textAlign: 'center',
-      color: theme.textSecondary ?? '#888',
+      textAlign: "center",
+      color: theme.textSecondary ?? "#888",
       marginTop: 40,
       fontSize: 15,
     },
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    center: { flex: 1, justifyContent: "center", alignItems: "center" },
   });
 
   if (loading) {
@@ -114,14 +114,15 @@ export function StudentRequestsScreen({ navigation }: Props) {
           <TouchableOpacity
             style={styles.card}
             onPress={() =>
-              navigation.navigate('RequestDetail', { requestId: item.id })
+              navigation.navigate("RequestDetail", { requestId: item.id })
             }
           >
             <Text style={styles.name}>{item.alunoNome}</Text>
             <Text style={styles.meta}>{item.alunoEmail}</Text>
             <Text style={styles.meta}>
-              Objetivo: {item.objetivo.length > 60
-                ? item.objetivo.substring(0, 60) + '...'
+              Objetivo:{" "}
+              {item.objetivo.length > 60
+                ? item.objetivo.substring(0, 60) + "..."
                 : item.objetivo}
             </Text>
           </TouchableOpacity>
