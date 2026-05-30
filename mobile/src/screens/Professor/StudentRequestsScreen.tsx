@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { DevNavBar } from "../../components";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import {
@@ -95,9 +96,6 @@ export function StudentRequestsScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backBtn}>←</Text>
-        </TouchableOpacity>
         <Text style={styles.title}>Novas Solicitações</Text>
       </View>
 
@@ -127,6 +125,13 @@ export function StudentRequestsScreen({ navigation }: Props) {
             </Text>
           </TouchableOpacity>
         )}
+      />
+
+      <DevNavBar
+        activeRoute="Home"
+        onGoHome={() => navigation.navigate("Home")}
+        onGoAccount={() => navigation.navigate("Account")}
+        visibleItems={["Home", "Account"]}
       />
     </SafeAreaView>
   );

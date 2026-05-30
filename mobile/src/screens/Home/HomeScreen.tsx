@@ -79,6 +79,12 @@ export function HomeScreen({ navigation }: HomeScreenProps) {
       subtitle: "Consulte opções para montar variações.",
       onPress: () => navigation.navigate("ExerciseCatalog"),
     },
+    {
+      id: "studentHistory",
+      title: "Histórico de Treinos",
+      subtitle: "Veja o histórico de treinos dos seus alunos.",
+      onPress: () => navigation.navigate("ProfessorHistorySelect"),
+    },
   ];
 
   // Cards exclusivos do ALUNO
