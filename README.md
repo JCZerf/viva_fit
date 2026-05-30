@@ -1,8 +1,55 @@
 # VivaFit
 
-`Análise e Desenvolvimento de Sistemas`
+`Análise e Desenvolvimento de Sistemas` · `Projeto: Desenvolvimento de uma Aplicação Interativa`
 
-`Projeto: Desenvolvimento de uma Aplicação Interativa`
+## Estrutura do Monorepo
+
+```
+/
+├── mobile/          # App React Native / Expo (iOS + Android)
+├── admin-web/       # Painel Next.js para aprovação de professores
+├── shared/          # Tipos TypeScript compartilhados
+└── firebase/        # Regras do Firestore (firestore.rules)
+```
+
+## Como executar
+
+### App Mobile
+```bash
+cd mobile && npm install && npx expo start
+```
+
+### Painel Admin Web
+```bash
+cd admin-web && npm install && npm run dev
+# Acesse http://localhost:3000
+```
+
+## Sistema de Roles
+
+| Role      | Status inicial | Acesso                                           |
+|-----------|---------------|--------------------------------------------------|
+| ALUNO     | ATIVO         | App mobile — treinos, histórico, progresso       |
+| PROFESSOR | PENDENTE      | App mobile após aprovação — planos, alunos       |
+| ADMIN     | ATIVO         | Painel web — aprovação/bloqueio de professores   |
+
+### Fluxo de aprovação de professor
+1. Professor se cadastra no app → `status: PENDENTE`, login bloqueado
+2. Admin acessa `admin-web` → aba "Aguardando Aprovação"
+3. Admin aprova → Firestore: `status: ATIVO`
+4. Professor consegue logar normalmente
+
+## Variáveis de ambiente
+
+Copie `admin-web/.env.local.example` → `admin-web/.env.local` e preencha com as credenciais Firebase.
+
+## Firestore Rules
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+---
 
 `Turma 06 - 2026/1 (3º Eixo)`
 

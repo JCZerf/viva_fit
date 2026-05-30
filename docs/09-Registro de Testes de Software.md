@@ -235,92 +235,26 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício.<br>4. Ler as instruções exibidas na tela. |
 | **Critério de Êxito** | Os textos são exibidos de forma clara, organizada e com tamanho adequado para leitura durante o uso do aplicativo. |
 
----
-
-### RF-015
-
-| **Caso de Teste** | **CT-RF015-01 - Acessar tela de Lembretes de Peso** |
-|:---:|:---|
-| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
-| Procedimento executado | O aplicativo foi iniciado via Expo Go no smartphone Android. A partir da tela de progresso, foi acionado o fluxo de configuração de alarmes de peso. |
-| Resultado obtido | A tela **Lembretes de Peso** foi exibida corretamente, apresentando o título, texto de instrução, listagem de cards de lembretes existentes e o botão flutuante para adicionar novos registros. |
-| Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/006373f8-5b99-49fb-b4d5-84c8fc0c8953" />
-
-| **Caso de Teste** | **CT-RF015-02 - Criar lembrete com frequência e horário específicos** |
-|:---:|:---|
-| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
-| Procedimento executado | Na tela **Lembretes de Peso**, foi acionado o botão **ADICIONAR LEMBRETE**, selecionado um horário no seletor nativo e, no modal inferior, escolhida a frequência (ex: "Dias da semana"). |
-| Resultado obtido | O lembrete foi salvo com sucesso, gerando um novo card visual na lista com o horário e a frequência configurados, exibindo mensagem de confirmação em tela. |
-| Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/ac37ed46-428b-49f8-9df8-f9d7d8ae746e" />
-
-| **Caso de Teste** | **CT-RF015-03 - Disparo de notificação nativa com alerta sonoro e vibração** |
-|:---:|:---|
-| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
-| Procedimento executado | Foi agendado um lembrete para 1 minuto à frente do horário atual do dispositivo. O aplicativo foi colocado em segundo plano e a tela do smartphone foi bloqueada. |
-| Resultado obtido | Ao atingir o horário configurado, o smartphone Android emitiu com sucesso a notificação flutuante com o texto do VivaFit, acompanhada do alerta sonoro padrão e da vibração intermitente do motor da bateria. |
-| Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/45e49f74-d1c6-4750-8204-046b598a2379" />
-
-| **Caso de Teste** | **CT-RF015-04 - Alternar ativação do lembrete via componente Switch** |
-|:---:|:---|
-| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
-| Procedimento executado | Na listagem de alarmes, o componente Switch de um lembrete configurado foi acionado para alternar entre os estados ativo (ligado) e inativo (desligado). |
-| Resultado obtido | O componente alterou sua cor e posição na interface imediatamente, desativando ou reativando o respectivo agendamento de segundo plano no sistema operacional. |
-| Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/a5c5e21c-c720-4956-98a8-b2b83bd1bc4b" />
-
-| **Caso de Teste** | **CT-RF015-05 - Modificar horário e tipo de repetição do alarme** |
-|:---:|:---|
-| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
-| Procedimento executado | No card de um alarme existente, foi acionado o botão de edição (ícone de lápis verde). Um novo horário foi definido no relógio e uma nova frequência foi selecionada no menu deslizante. |
-| Resultado obtido | O card existente foi atualizado com sucesso na interface substituindo as informações anteriores, cancelando a regra nativa antiga no Android e agendando o novo horário corrigido. |
-| Status | Aprovado |
-| Registro de evidência 1 | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/085598eb-e51e-4952-ac6a-db386b207d1e" />
-| Registro de evidência 2 | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/30ee8506-7a2b-44a9-9dd2-5cb8e27142db" />
-
-
-| **Caso de Teste** | **CT-RF015-06 - Remover lembrete de peso cadastrado** |
-|:---:|:---|
-| Requisito Associado | RF-015 - O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele. |
-| Procedimento executado | Em um card de alarme ativo na lista, foi acionado diretamente o botão de exclusão representado pelo ícone de lixeira vermelha. |
-| Resultado obtido | O card correspondente foi removido instantaneamente da listagem visual e a rotina do sistema cancelou em segundo plano todas as notificações agendadas vinculadas àquele registro. |
-| Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/8721048a-2c22-4099-9374-cae641ea1b45" />
-
 ## Relatório de testes de software
 
-Os testes realizados nas funcionalidades RF-003, RF-004, RF-007, RF-008, RF-009, RF-010 e RF-015 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do banco de dados SQLite local e integração com os serviços nativos do sistema operacional.
+Os testes realizados nas funcionalidades RF-003, RF-004, RF-009 e RF-010 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do Firebase Cloud Firestore.
  
 **RF-003 — Plano de treino**
  
-A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e ficam disponíveis na tela de registro ao recarregar a tela, eliminando a limitação de estado local della versão anterior. Todos os cinco casos de teste foram aprovados.
+A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e ficam disponíveis na tela de registro ao recarregar a tela, eliminando a limitação de estado local da versão anterior. Todos os cinco casos de teste foram aprovados.
  
 **RF-004 — Registro de treino**
  
-A tela de **Treino em execução** carrega automaticamente os planos cadastrados no banco ao entrar em foco, integrando diretamente o plano criado na RF-003 com os exercícios disponíveis para registro — integração que estava ausente na versão anterior. A tela prioriza interação rápida, com botões de ajuste de carga e repetições e validação dos campos obrigatórios antes do registro. Ao finalizar, a sessão é persistida no histórico via SQLite. Todos os cinco casos de teste foram aprovados.
-
-**RF-007 — Evolução de carga por exercício**
-
-A tela **Ver Progresso** oferece ao usuário a capacidade de monitorar o ganho de força por meio de gráficos de linha intuitivos. O componente de lista suspensa (Dropdown) respondeu de forma imediata nos testes práticos, alterando o contexto do exercício ativo e atualizando as coordenadas do gráfico em tempo real. O comportamento dinâmico foi validado e aprovado com sucesso ao selecionar o exercício "Supino Inclinado (Halteres)", apresentando curvas de evolução precisas e sem atrasos de renderização. Todos os casos de teste foram aprovados.
-
-**RF-008 — Histórico de peso corporal**
-
-Implementada diretamente na interface de monitoramento de metas do aluno, a funcionalidade centraliza o controle antropométrico. Os testes indicaram que os campos de entrada de dados numéricos coletam o peso atual sem mascaramento de caracteres e, ao acionar o botão de salvamento, realizam a gravação na base persistente. A listagem inferior carrega automaticamente os registros anteriores organizados por data de inserção, garantindo uma leitura limpa do histórico de evolução física do usuário. Todos os casos de teste foram aprovados.
+A tela de **Treino em execução** carrega automaticamente os planos cadastrados no banco ao entrar em foco, integrando diretamente o plano criado na RF-003 com os exercícios disponíveis para registro — integração que estava ausente na versão anterior. A tela prioriza interação rápida, com botões de ajuste de carga e repetições e validação dos campos obrigatórios antes do registro. Ao finalizar, a sessão é persistida no histórico via Firestore. Todos os cinco casos de teste foram aprovados.
  
 **RF-009 — Substituição de exercícios durante o treino**
  
-A funcionalidade foi implementada diretamente no fluxo existente da tela de registro. O usuário pode expandir qualquer plano carregado do banco e tocar em **Selecionar** em um exercício diferente a qualquer momento durante o treino, sem necessidade de reiniciar a sessão. A troca atualiza o campo de exercício ativo, limpa os campos de carga e repetições e exibe confirmação visual. A validação de exercício não selecionado permanece activa, impedindo registros inválidos independentemente do estado de substituição. Os três casos de teste foram aprovados sem ressalvas.
+A funcionalidade foi implementada diretamente no fluxo existente da tela de registro. O usuário pode expandir qualquer plano carregado do banco e tocar em **Selecionar** em um exercício diferente a qualquer momento durante o treino, sem necessidade de reiniciar a sessão. A troca atualiza o campo de exercício ativo, limpa os campos de carga e repetições e exibe confirmação visual. A validação de exercício não selecionado permanece ativa, impedindo registros inválidos independentemente do estado de substituição. Os três casos de teste foram aprovados sem ressalvas.
  
 **RF-010 — Cronômetro de descanso com notificação**
  
 O cronômetro foi implementado como componente isolado. A integração com o fluxo de registro de série é direta: ao acionar **Registrar série**, o timer é disparado automaticamente com a duração previamente configurada, controle de pausa e retomada sem perda de estado, opção de pular o descanso e feedback visual progressivo com mudança de cor e animação de pulso nos últimos segundos. Sete dos oito casos de teste foram aprovados sem ressalvas; o caso CT-RF010-07 foi aprovado com observação referente à limitação do som no ambiente de emulação.
  
-**RF-015 — Lembrete de Registro de Peso**
+Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia.
  
-A funcionalidade foi integrada de forma nativa utilizando a API de agendamento em segundo plano do dispositivo. O usuário consegue configurar o horário exato e selecionar a frequência de repetição por meio de um menu deslizante inferior customizado, oferecendo as opções "Apenas uma vez", "Dias da semana (Seg à Sex)" e "Diariamente". A interface gerencia inteligentemente a sobrescritura e o cancelamento de alarmes antigos no sistema operacional durante os fluxos de edição e exclusão de cards. Os testes em segundo plano validaram o recebimento correto das notificações na central do aparelho, acompanhadas de prioridade alta no banner flutuante, disparo de alerta sonoro e resposta física do motor de vibração da bateria. Todos os seis casos de teste foram aprovados com sucesso.
- 
-Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia, enquanto as ferramentas de análise gráfica de carga, histórico de peso e lembretes personalizados com alertas ativos garantem uma experiência robusta e engajadora para o controle antropométrico e de desempenho contínuo do aluno.
- 
-As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android ou em dispositivo físico de testes, conforme solicitado no template de registro de testes.
+As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android, conforme solicitado no template de registro de testes.

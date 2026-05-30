@@ -1,0 +1,48 @@
+export const lightTheme = {
+  primary: '#1BD678',
+  primaryDark: '#11B361',
+  primaryLight: '#E4FFF0',
+  secondary: '#20EB83',
+  secondaryLight: '#DDFEEB',
+  background: '#EDF2F8',
+  surface: '#FFFFFF',
+  surfaceVariant: '#F4F8FF',
+  text: '#0F1F35',
+  textSecondary: '#5C6F8C',
+  textTertiary: '#8090A8',
+  textInverse: '#08140D',
+  border: '#D3DEEB',
+  divider: '#E2EAF4',
+  success: '#1BD678',
+  warning: '#B88300',
+  error: '#E03743',
+  info: '#245BFF',
+  placeholder: '#8FA0B7',
+  disabled: '#B9C6D6',
+};
+
+export const darkTheme = {
+  primary: '#12F77A',
+  primaryDark: '#08C15D',
+  primaryLight: '#59FF9E',
+  secondary: '#EFFF00',
+  secondaryLight: '#F5FF5A',
+  background: '#111216',
+  surface: '#1A1C22',
+  surfaceVariant: '#252933',
+  text: '#FFFFFF',
+  textSecondary: '#CCCCCC',
+  textTertiary: '#999999',
+  textInverse: '#000000',
+  border: '#2E3340',
+  divider: '#242833',
+  success: '#00C896',
+  warning: '#EFFF00',
+  error: '#FF4444',
+  info: '#2196F3',
+  placeholder: '#6D7587',
+  disabled: '#4A5162',
+};
+
+export type AppTheme = typeof darkTheme;
+export type ThemeMode = 'light' | 'dark';

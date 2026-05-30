@@ -1,4 +1,4 @@
-﻿# Especificações do Projeto
+﻿P# Especificações do Projeto
 
 Esta seção apresenta a proposta de solução do projeto VivaFit a partir da perspectiva dos usuários, considerando as necessidades relacionadas à organização de treinos, ao registro estruturado de cargas e repetições e ao acompanhamento da evolução física ao longo do tempo. Para isso, são utilizadas técnicas de análise e especificação de requisitos que permitem compreender os diferentes perfis de usuários e traduzir essas necessidades em funcionalidades para o sistema, com foco em tornar o processo de treino mais organizado, acessível e motivador.
 
@@ -208,7 +208,6 @@ A priorização considerou o prazo de desenvolvimento (3 meses), a equipe dispon
 |RF-012| O sistema deve permitir duplicar um plano de treino existente para criar variações | Could have | Juliana |
 |RF-013| O sistema deve permitir ao administrador/educador físico adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | Could have | Administrador |
 |RF-014| O sistema deve permitir ao administrador/educador físico visualizar relatório básico com número total de usuários cadastrados e treinos registrados | Could have | Administrador |
-|RF-015| O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele | Should have | Administrador |
 
 ### Requisitos não Funcionais
 
