@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, TextInput, Alert, Dimensions, TouchableOpacity, Modal, FlatList, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TextInput, Dimensions, TouchableOpacity, Modal, FlatList, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LineChart } from 'react-native-chart-kit';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -7,7 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { AppTheme } from '../../config/colors'; 
 
 // IMPORTAÇÃO DO COMPONENTE PADRÃO
-import { DevNavBar } from '../../components';
+import { AppModal, DevNavBar } from '../../components';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -29,12 +29,17 @@ export default function ProgressScreen() {
   const [exerciseModalVisible, setExerciseModalVisible] = useState(false);
   const [detailModalVisible, setDetailModalVisible] = useState(false);
   
-  const [successModalVisible, setSuccessModalVisible] = useState(false);
-  const [lastSavedWeight, setLastSavedWeight] = useState(0);
+  const [appModalTitle, setAppModalTitle] = useState('');
+  const [appModalMessage, setAppModalMessage] = useState('');
   const [dropdownTop, setDropdownTop] = useState(0);
   const pickerButtonRef = useRef<View>(null);
 
   const [selectedPoint, setSelectedPoint] = useState({ date: '', value: 0 });
+  
+  const showAppModal = (title: string, message: string) => {
+    setAppModalTitle(title);
+    setAppModalMessage(message);
+  };
   
   const [chartData, setChartData] = useState<{
     labels: string[],
@@ -118,24 +123,43 @@ export default function ProgressScreen() {
   };
 
   const saveBodyWeight = async () => {
-    if (!user) return Alert.alert("Erro", "Faça login novamente para registrar seu peso.");
-    if (!weight) return Alert.alert("Erro", "Por favor, insira o valor do seu peso.");
+    if (!user) {
+      showAppModal("Erro", "Faça login novamente para registrar seu peso.");
+      return;
+    }
+    if (!weight) {
+      showAppModal("Erro", "Por favor, insira o valor do seu peso.");
+      return;
+    }
     try {
       const weightValue = parseFloat(weight);
       await saveWeight(user.uid, weightValue);
       setWeight('');
       await loadWeightData();
       
-      setLastSavedWeight(weightValue);
-      setSuccessModalVisible(true); 
+      showAppModal(
+        "Sucesso!",
+        `Seu peso corporal de ${weightValue} kg foi registrado com sucesso.`
+      ); 
 
     } catch (error) {
-      Alert.alert("Erro", "Falha ao salvar no banco de dados.");
+      showAppModal("Erro", "Falha ao salvar no banco de dados.");
     }
   };
 
   return (
     <SafeAreaView style={styles.mainWrapper}>
+      <AppModal
+        visible={Boolean(appModalTitle)}
+        title={appModalTitle}
+        message={appModalMessage}
+        buttonLabel="CONFIRMAR"
+        onClose={() => {
+          setAppModalTitle('');
+          setAppModalMessage('');
+        }}
+      />
+
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -217,27 +241,6 @@ export default function ProgressScreen() {
                 onPress={() => setDetailModalVisible(false)}
               >
                 <Text style={styles.detailCloseButtonText}>OK</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </Modal>
-        
-        {/* Modal de Sucesso Padronizado */}
-        <Modal visible={successModalVisible} transparent animationType="fade">
-          <View style={styles.modalOverlayCenter}>
-            <View style={[styles.detailModalCard, styles.successModalCard]}>
-              <View style={styles.successIconContainer}>
-                <Ionicons name="checkmark-circle" size={50} color={theme.primary} />
-              </View>
-              <Text style={styles.detailModalTitle}>Sucesso!</Text>
-              <Text style={styles.successMessage}>
-                Seu peso corporal de <Text style={styles.successWeightHighlight}>{lastSavedWeight} kg</Text> foi registrado com sucesso.
-              </Text>
-              <TouchableOpacity 
-                style={[styles.saveButton, styles.successConfirmButton]}
-                onPress={() => setSuccessModalVisible(false)}
-              >
-                <Text style={styles.saveButtonText}>CONFIRMAR</Text>
               </TouchableOpacity>
             </View>
           </View>

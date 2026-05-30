@@ -4,12 +4,12 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Alert,
   ActivityIndicator,
   Image,
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppModal, AppModalAction } from '../../components/AppModal';
 import { useTheme } from '../../context/ThemeContext';
 import {
   getRequest,
@@ -28,6 +28,10 @@ export function RequestDetailScreen({ navigation, route }: Props) {
   const [request, setRequest] = useState<ProfessorRequest | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+  const [modalTitle, setModalTitle] = useState('');
+  const [modalMessage, setModalMessage] = useState('');
+  const [modalActions, setModalActions] = useState<AppModalAction[]>();
+  const [shouldGoBackAfterModal, setShouldGoBackAfterModal] = useState(false);
 
   useEffect(() => {
     getRequest(requestId)
@@ -35,38 +39,67 @@ export function RequestDetailScreen({ navigation, route }: Props) {
       .finally(() => setLoading(false));
   }, [requestId]);
 
-  async function handleDecision(accepted: boolean) {
+  function closeModal() {
+    const shouldGoBack = shouldGoBackAfterModal;
+    setModalTitle('');
+    setModalMessage('');
+    setModalActions(undefined);
+    setShouldGoBackAfterModal(false);
+    if (shouldGoBack) {
+      navigation.goBack();
+    }
+  }
+
+  function showModal(title: string, message: string, goBackOnClose = false) {
+    setModalTitle(title);
+    setModalMessage(message);
+    setModalActions(undefined);
+    setShouldGoBackAfterModal(goBackOnClose);
+  }
+
+  async function processDecision(accepted: boolean) {
     if (!request) return;
-    Alert.alert(
-      accepted ? 'Aceitar aluno?' : 'Recusar solicitação?',
+
+    closeModal();
+    setActionLoading(true);
+    try {
+      await updateRequestStatus(request.id, accepted ? 'ACEITO' : 'RECUSADO');
+      showModal(
+        accepted ? 'Aluno aceito!' : 'Solicitação recusada',
+        accepted
+          ? `${request.alunoNome} agora é seu aluno.`
+          : `A solicitação de ${request.alunoNome} foi recusada.`,
+        true
+      );
+    } catch {
+      showModal('Erro', 'Não foi possível processar. Tente novamente.');
+    } finally {
+      setActionLoading(false);
+    }
+  }
+
+  function handleDecision(accepted: boolean) {
+    if (!request) return;
+
+    setModalTitle(accepted ? 'Aceitar aluno?' : 'Recusar solicitação?');
+    setModalMessage(
       accepted
         ? `Confirma aceitar ${request.alunoNome} como seu aluno?`
-        : `Confirma recusar a solicitação de ${request.alunoNome}?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Confirmar',
-          style: accepted ? 'default' : 'destructive',
-          onPress: async () => {
-            setActionLoading(true);
-            try {
-              await updateRequestStatus(request.id, accepted ? 'ACEITO' : 'RECUSADO');
-              Alert.alert(
-                accepted ? 'Aluno aceito!' : 'Solicitação recusada',
-                accepted
-                  ? `${request.alunoNome} agora é seu aluno.`
-                  : `A solicitação de ${request.alunoNome} foi recusada.`,
-                [{ text: 'OK', onPress: () => navigation.goBack() }]
-              );
-            } catch {
-              Alert.alert('Erro', 'Não foi possível processar. Tente novamente.');
-            } finally {
-              setActionLoading(false);
-            }
-          },
-        },
-      ]
+        : `Confirma recusar a solicitação de ${request.alunoNome}?`
     );
+    setShouldGoBackAfterModal(false);
+    setModalActions([
+      {
+        label: 'Cancelar',
+        variant: 'secondary',
+        onPress: closeModal,
+      },
+      {
+        label: 'Confirmar',
+        variant: accepted ? 'primary' : 'danger',
+        onPress: () => processDecision(accepted),
+      },
+    ]);
   }
 
   const styles = StyleSheet.create({
@@ -131,6 +164,14 @@ export function RequestDetailScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AppModal
+        visible={Boolean(modalTitle)}
+        title={modalTitle}
+        message={modalMessage}
+        onClose={closeModal}
+        actions={modalActions}
+      />
+
       <ScrollView>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -139,7 +180,6 @@ export function RequestDetailScreen({ navigation, route }: Props) {
           <Text style={styles.title}>Solicitação</Text>
         </View>
 
-        {/* Dados do aluno */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Dados do Aluno</Text>
           <Text style={styles.label}>Nome</Text>
@@ -158,13 +198,11 @@ export function RequestDetailScreen({ navigation, route }: Props) {
           </View>
         </View>
 
-        {/* Objetivo */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Objetivo</Text>
           <Text style={styles.value}>{request.objetivo}</Text>
         </View>
 
-        {/* Fotos */}
         {request.fotos.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Fotos Enviadas</Text>
@@ -177,7 +215,6 @@ export function RequestDetailScreen({ navigation, route }: Props) {
         )}
       </ScrollView>
 
-      {/* Botões de ação */}
       {!actionLoading ? (
         <View style={styles.btnRow}>
           <TouchableOpacity

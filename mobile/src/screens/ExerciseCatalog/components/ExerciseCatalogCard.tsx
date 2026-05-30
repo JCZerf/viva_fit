@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-    Alert,
     LayoutAnimation,
     Platform,
     StyleSheet,
@@ -12,6 +11,7 @@ import {
 import { borderRadius, spacing, typography } from '../../../config/styles';
 import { AppTheme } from '../../../config/colors';
 import { useTheme } from '../../../context/ThemeContext';
+import { AppModal } from '../../../components';
 
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -47,6 +47,7 @@ export function ExerciseDetailCard({
 
     // Etapa 2 (estado): controla se o card esta fechado (false) ou expandido (true).
     const [isExpanded, setIsExpanded] = useState(false);
+    const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
 
     // Etapa 3 (interacao): ao clicar, anima e alterna o estado do card.
     const handleToggleExpand = () => {
@@ -56,18 +57,34 @@ export function ExerciseDetailCard({
 
     // Etapa 3.1 (interacao): confirmacao antes de excluir para evitar exclusao acidental.
     const handleDelete = () => {
-        Alert.alert(
-            'Excluir exercício',
-            `Deseja excluir "${title}" do catálogo?`,
-            [
-                { text: 'Cancelar', style: 'cancel' },
-                { text: 'Excluir', style: 'destructive', onPress: onDelete },
-            ]
-        );
+        setIsDeleteModalVisible(true);
     };
 
     return (
-        // Etapa 4 (UI base): area clicavel que dispara a interacao de expandir/recolher.
+        <>
+        <AppModal
+            visible={isDeleteModalVisible}
+            title="Excluir exercício"
+            message={`Deseja excluir "${title}" do catálogo?`}
+            onClose={() => setIsDeleteModalVisible(false)}
+            actions={[
+                {
+                    label: 'Cancelar',
+                    variant: 'secondary',
+                    onPress: () => setIsDeleteModalVisible(false),
+                },
+                {
+                    label: 'Excluir',
+                    variant: 'danger',
+                    onPress: () => {
+                        setIsDeleteModalVisible(false);
+                        onDelete?.();
+                    },
+                },
+            ]}
+        />
+
+        {/* Etapa 4 (UI base): area clicavel que dispara a interacao de expandir/recolher. */}
         <TouchableOpacity
             activeOpacity={0.9}
             onPress={handleToggleExpand}
@@ -129,6 +146,7 @@ export function ExerciseDetailCard({
 
             
         </TouchableOpacity>
+        </>
     );
 }
 

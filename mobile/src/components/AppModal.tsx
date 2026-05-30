@@ -3,6 +3,7 @@ import {
   Modal,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 
@@ -13,6 +14,13 @@ import {
 } from '../config/styles';
 import { useTheme } from '../context/ThemeContext';
 import { PrimaryButton } from './PrimaryButton';
+import { SecondaryButton } from './SecondaryButton';
+
+export interface AppModalAction {
+  label: string;
+  onPress: () => void;
+  variant?: 'primary' | 'secondary' | 'danger';
+}
 
 interface AppModalProps {
   visible: boolean;
@@ -20,6 +28,7 @@ interface AppModalProps {
   message: string;
   buttonLabel?: string;
   onClose: () => void;
+  actions?: AppModalAction[];
 }
 
 export function AppModal({
@@ -28,6 +37,7 @@ export function AppModal({
   message,
   buttonLabel = 'Entendi',
   onClose,
+  actions,
 }: AppModalProps) {
   const { theme, isDarkMode } =
     useTheme();
@@ -60,11 +70,55 @@ export function AppModal({
             {message}
           </Text>
 
-          <PrimaryButton
-            label={buttonLabel}
-            onPress={onClose}
-            style={styles.button}
-          />
+          <View style={styles.actions}>
+            {actions?.length ? (
+              actions.map((action) => {
+                if (action.variant === 'secondary') {
+                  return (
+                    <SecondaryButton
+                      key={action.label}
+                      label={action.label}
+                      onPress={action.onPress}
+                      style={styles.button}
+                    />
+                  );
+                }
+
+                if (action.variant === 'danger') {
+                  return (
+                    <TouchableOpacity
+                      key={action.label}
+                      style={[
+                        styles.dangerButton,
+                        styles.button,
+                      ]}
+                      onPress={action.onPress}
+                      activeOpacity={0.75}
+                    >
+                      <Text style={styles.dangerButtonText}>
+                        {action.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                }
+
+                return (
+                  <PrimaryButton
+                    key={action.label}
+                    label={action.label}
+                    onPress={action.onPress}
+                    style={styles.button}
+                  />
+                );
+              })
+            ) : (
+              <PrimaryButton
+                label={buttonLabel}
+                onPress={onClose}
+                style={styles.button}
+              />
+            )}
+          </View>
         </View>
       </View>
     </Modal>
@@ -142,7 +196,24 @@ const createStyles = (
     textAlign: 'center',
     marginBottom: spacing.xl,
   },
+  actions: {
+    width: '100%',
+    gap: spacing.sm,
+  },
   button: {
     width: '100%',
+  },
+  dangerButton: {
+    backgroundColor: theme.error,
+    borderRadius: borderRadius.lg,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dangerButtonText: {
+    color: theme.textInverse,
+    fontSize: typography.fontSize.base,
+    fontWeight: '600',
   },
 });

@@ -5,13 +5,13 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
-  Alert,
   ActivityIndicator,
   Image,
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
+import { AppModal } from '../../components';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { sendProfessorRequest } from '../../integrations/firebase/firebaseProfessorRequests';
@@ -33,10 +33,29 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
   const [altura, setAltura] = useState('');
   const [fotos, setFotos] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  const [modalTitle, setModalTitle] = useState('');
+  const [modalMessage, setModalMessage] = useState('');
+  const [navigateHomeAfterModal, setNavigateHomeAfterModal] = useState(false);
+
+  function showModal(title: string, message: string, goHomeOnClose = false) {
+    setModalTitle(title);
+    setModalMessage(message);
+    setNavigateHomeAfterModal(goHomeOnClose);
+  }
+
+  function closeModal() {
+    const shouldGoHome = navigateHomeAfterModal;
+    setModalTitle('');
+    setModalMessage('');
+    setNavigateHomeAfterModal(false);
+    if (shouldGoHome) {
+      navigation.navigate('Home');
+    }
+  }
 
   async function pickImage() {
     if (fotos.length >= 2) {
-      Alert.alert('Limite', 'Selecione no máximo 2 fotos.');
+      showModal('Limite', 'Selecione no máximo 2 fotos.');
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -51,15 +70,15 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
 
   async function handleSolicitar() {
     if (!objetivo.trim()) {
-      Alert.alert('Obrigatório', 'Informe seu objetivo.');
+      showModal('Obrigatório', 'Informe seu objetivo.');
       return;
     }
     if (!peso || !altura) {
-      Alert.alert('Obrigatório', 'Informe peso e altura.');
+      showModal('Obrigatório', 'Informe peso e altura.');
       return;
     }
     if (fotos.length < 2) {
-      Alert.alert('Fotos', 'Adicione pelo menos 2 fotos.');
+      showModal('Fotos', 'Adicione pelo menos 2 fotos.');
       return;
     }
     if (!user) return;
@@ -76,13 +95,13 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
         altura: parseFloat(altura),
         fotos,
       });
-      Alert.alert(
+      showModal(
         'Solicitação enviada!',
         `Sua solicitação foi enviada para ${professor.nome}. Aguarde a confirmação.`,
-        [{ text: 'OK', onPress: () => navigation.navigate('Home') }]
+        true
       );
     } catch {
-      Alert.alert('Erro', 'Não foi possível enviar a solicitação. Tente novamente.');
+      showModal('Erro', 'Não foi possível enviar a solicitação. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -164,6 +183,13 @@ export function ProfessorProfileScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AppModal
+        visible={Boolean(modalTitle)}
+        title={modalTitle}
+        message={modalMessage}
+        onClose={closeModal}
+      />
+
       <ScrollView>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}>

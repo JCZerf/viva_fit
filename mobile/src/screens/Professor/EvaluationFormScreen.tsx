@@ -5,13 +5,13 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
-  Alert,
   ActivityIndicator,
   Image,
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
+import { AppModal } from '../../components';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { addEvaluation } from '../../integrations/firebase/firebaseProfessorRequests';
@@ -31,10 +31,29 @@ export function EvaluationFormScreen({ navigation, route }: Props) {
   const [observacoes, setObservacoes] = useState('');
   const [fotos, setFotos] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  const [modalTitle, setModalTitle] = useState('');
+  const [modalMessage, setModalMessage] = useState('');
+  const [shouldGoBackAfterModal, setShouldGoBackAfterModal] = useState(false);
+
+  function showModal(title: string, message: string, goBackOnClose = false) {
+    setModalTitle(title);
+    setModalMessage(message);
+    setShouldGoBackAfterModal(goBackOnClose);
+  }
+
+  function closeModal() {
+    const shouldGoBack = shouldGoBackAfterModal;
+    setModalTitle('');
+    setModalMessage('');
+    setShouldGoBackAfterModal(false);
+    if (shouldGoBack) {
+      navigation.goBack();
+    }
+  }
 
   async function pickImage() {
     if (fotos.length >= 4) {
-      Alert.alert('Limite', 'Máximo de 4 fotos por avaliação.');
+      showModal('Limite', 'Máximo de 4 fotos por avaliação.');
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -53,7 +72,7 @@ export function EvaluationFormScreen({ navigation, route }: Props) {
 
   async function handleSalvar() {
     if (!peso || !altura) {
-      Alert.alert('Obrigatório', 'Preencha peso e altura.');
+      showModal('Obrigatório', 'Preencha peso e altura.');
       return;
     }
     if (!user) return;
@@ -68,11 +87,9 @@ export function EvaluationFormScreen({ navigation, route }: Props) {
         fotos,
         observacoes,
       });
-      Alert.alert('Salvo!', 'Reavaliação registrada com sucesso.', [
-        { text: 'OK', onPress: () => navigation.goBack() },
-      ]);
+      showModal('Salvo!', 'Reavaliação registrada com sucesso.', true);
     } catch {
-      Alert.alert('Erro', 'Não foi possível salvar. Tente novamente.');
+      showModal('Erro', 'Não foi possível salvar. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -171,6 +188,13 @@ export function EvaluationFormScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <AppModal
+        visible={Boolean(modalTitle)}
+        title={modalTitle}
+        message={modalMessage}
+        onClose={closeModal}
+      />
+
       <ScrollView>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}>

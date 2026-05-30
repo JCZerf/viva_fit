@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Alert,
   ScrollView,
   Text,
   TextInput,
@@ -9,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
+  AppModal,
   DevNavBar,
   PrimaryButton,
   SecondaryButton,
@@ -46,6 +46,29 @@ export function TrainingPlanScreenAdmin({
   const [planName, setPlanName] = useState('Treino A - Superiores');
   const [trainerName, setTrainerName] = useState('');
   const [exercises, setExercises] = useState<ExerciseItem[]>([]);
+  const [modalTitle, setModalTitle] = useState('');
+  const [modalMessage, setModalMessage] = useState('');
+  const [shouldGoBackAfterModal, setShouldGoBackAfterModal] = useState(false);
+
+  const showModal = (
+    title: string,
+    message: string,
+    goBackOnClose = false
+  ) => {
+    setModalTitle(title);
+    setModalMessage(message);
+    setShouldGoBackAfterModal(goBackOnClose);
+  };
+
+  const closeModal = () => {
+    const shouldGoBack = shouldGoBackAfterModal;
+    setModalTitle('');
+    setModalMessage('');
+    setShouldGoBackAfterModal(false);
+    if (shouldGoBack) {
+      navigation.goBack();
+    }
+  };
 
   useEffect(() => {
     // Auto-preenche nome do professor como responsável
@@ -96,7 +119,7 @@ export function TrainingPlanScreenAdmin({
   const handleSave =
     async () => {
       if (!planName.trim()) {
-        Alert.alert(
+        showModal(
           'Campo obrigatorio',
           'Informe o nome do plano antes de salvar.'
         );
@@ -104,7 +127,7 @@ export function TrainingPlanScreenAdmin({
       }
 
       if (!user) {
-        Alert.alert(
+        showModal(
           'Erro',
           'Faca login novamente para salvar o plano.'
         );
@@ -112,7 +135,7 @@ export function TrainingPlanScreenAdmin({
       }
 
       if (!alunoUid) {
-        Alert.alert(
+        showModal(
           'Aluno não selecionado',
           'Acesse a tela de um aluno e use o botão "Criar Plano de Treino".'
         );
@@ -137,14 +160,14 @@ export function TrainingPlanScreenAdmin({
           items,
         });
 
-        Alert.alert(
+        showModal(
           'Plano salvo',
           `Plano enviado para ${alunoNome ?? 'o aluno'} com sucesso!`,
-          [{ text: 'OK', onPress: () => navigation.goBack() }]
+          true
         );
       } catch (error) {
         console.error('Erro ao salvar plano:', error);
-        Alert.alert(
+        showModal(
           'Erro',
           'Não foi possível salvar o plano. Tente novamente.'
         );
@@ -155,6 +178,13 @@ export function TrainingPlanScreenAdmin({
     <SafeAreaView
       style={styles.container}
     >
+      <AppModal
+        visible={Boolean(modalTitle)}
+        title={modalTitle}
+        message={modalMessage}
+        onClose={closeModal}
+      />
+
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={

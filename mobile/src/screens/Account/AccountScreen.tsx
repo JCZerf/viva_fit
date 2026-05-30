@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 
 import {
   ActivityIndicator,
-  Alert,
   Image,
   ScrollView,
   StyleSheet,
@@ -60,6 +59,7 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
   const [modalMessage, setModalMessage] = useState("");
 
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isPhotoModalVisible, setIsPhotoModalVisible] = useState(false);
 
   // Controla o spinner enquanto a foto está sendo salva no Firestore
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
@@ -101,31 +101,8 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
     setCargo(user.cargo || "");
   }, [user]);
 
-  // Exibe o Alert com as opções de origem da foto
   const handlePickPhoto = async () => {
-    const options: Parameters<typeof Alert.alert>[2] = [
-      {
-        text: "Galeria",
-        onPress: () => pickImage("library"),
-      },
-      {
-        text: "Camera",
-        onPress: () => pickImage("camera"),
-      },
-      // Opção de remover só aparece quando já existe uma foto salva
-      ...(user?.photoUrl
-        ? [
-            {
-              text: "Remover foto",
-              style: "destructive" as const,
-              onPress: removePhoto,
-            },
-          ]
-        : []),
-      { text: "Cancelar", style: "cancel" as const },
-    ];
-
-    Alert.alert("Foto de perfil", "Escolha uma opcao", options);
+    setIsPhotoModalVisible(true);
   };
 
   // Remove a foto atual, voltando ao placeholder sem foto
@@ -234,6 +211,45 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
         title="Atencao"
         message={modalMessage}
         onClose={() => setIsModalVisible(false)}
+      />
+      <AppModal
+        visible={isPhotoModalVisible}
+        title="Foto de perfil"
+        message="Escolha uma opcao"
+        onClose={() => setIsPhotoModalVisible(false)}
+        actions={[
+          {
+            label: "Galeria",
+            onPress: () => {
+              setIsPhotoModalVisible(false);
+              pickImage("library");
+            },
+          },
+          {
+            label: "Camera",
+            onPress: () => {
+              setIsPhotoModalVisible(false);
+              pickImage("camera");
+            },
+          },
+          ...(user?.photoUrl
+            ? [
+                {
+                  label: "Remover foto",
+                  variant: "danger" as const,
+                  onPress: () => {
+                    setIsPhotoModalVisible(false);
+                    removePhoto();
+                  },
+                },
+              ]
+            : []),
+          {
+            label: "Cancelar",
+            variant: "secondary" as const,
+            onPress: () => setIsPhotoModalVisible(false),
+          },
+        ]}
       />
 
       <ScrollView
