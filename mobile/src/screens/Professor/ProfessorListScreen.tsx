@@ -123,7 +123,7 @@ export function ProfessorListScreen({ navigation }: Props) {
               navigation.navigate('ProfessorProfile', { professor: item })
             }
           >
-            <Text style={styles.name}>{item.nome}</Text>
+            <Text style={styles.name}>Personal: {item.nome}</Text>
             <Text style={styles.specialty}>
               {item.especialidade ?? 'Especialidade não informada'}
             </Text>
