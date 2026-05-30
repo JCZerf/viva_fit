@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
+  FlatList,
+  Modal,
+  Pressable,
   ScrollView,
   Text,
   TextInput,
@@ -18,6 +22,10 @@ import { useTheme } from '../../context/ThemeContext';
 import {
   savePlanForStudent,
 } from '../../integrations/firebase/firebaseTrainingPlans';
+import {
+  Exercise,
+  listExercisesWithMuscles,
+} from '../../database/repositories/exerciseRepository';
 import { createTrainingPlanStyles } from './styles';
 
 interface TrainingPlanScreenProps {
@@ -50,6 +58,10 @@ export function TrainingPlanScreenAdmin({
   const [modalMessage, setModalMessage] = useState('');
   const [shouldGoBackAfterModal, setShouldGoBackAfterModal] = useState(false);
 
+  const [catalogExercises, setCatalogExercises] = useState<Exercise[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [openPickerId, setOpenPickerId] = useState<string | null>(null);
+
   const showModal = (
     title: string,
     message: string,
@@ -71,11 +83,15 @@ export function TrainingPlanScreenAdmin({
   };
 
   useEffect(() => {
-    // Auto-preenche nome do professor como responsável
-    if (user?.nome) {
-      setTrainerName(user.nome);
-    }
+    if (user?.nome) setTrainerName(user.nome);
   }, [user]);
+
+  useEffect(() => {
+    setCatalogLoading(true);
+    listExercisesWithMuscles()
+      .then(setCatalogExercises)
+      .finally(() => setCatalogLoading(false));
+  }, []);
 
   const handleExerciseChange = (
     id: string,
@@ -301,14 +317,8 @@ export function TrainingPlanScreenAdmin({
             </Text>
             <TextInput
               value={trainerName}
-              onChangeText={
-                setTrainerName
-              }
-              placeholder="Nome do profissional de Educacao Fisica"
-              placeholderTextColor={
-                theme.placeholder
-              }
-              style={styles.input}
+              editable={false}
+              style={[styles.input, styles.inputReadOnly]}
             />
           </View>
         </View>
@@ -408,28 +418,24 @@ export function TrainingPlanScreenAdmin({
                 <View
                   style={styles.fieldGroup}
                 >
-                  <Text
-                    style={styles.label}
+                  <Text style={styles.label}>Exercicio</Text>
+                  <TouchableOpacity
+                    style={[styles.input, styles.selectTrigger]}
+                    onPress={() => setOpenPickerId(exercise.id)}
+                    activeOpacity={0.7}
                   >
-                    Exercicio
-                  </Text>
-                  <TextInput
-                    value={exercise.name}
-                    onChangeText={(
-                      value
-                    ) =>
-                      handleExerciseChange(
-                        exercise.id,
-                        'name',
-                        value
-                      )
-                    }
-                    placeholder="Ex: Leg press 45"
-                    placeholderTextColor={
-                      theme.placeholder
-                    }
-                    style={styles.input}
-                  />
+                    <Text
+                      style={
+                        exercise.name
+                          ? styles.selectValue
+                          : styles.selectPlaceholder
+                      }
+                      numberOfLines={1}
+                    >
+                      {exercise.name || 'Selecionar exercício...'}
+                    </Text>
+                    <Text style={styles.selectChevron}>▾</Text>
+                  </TouchableOpacity>
                 </View>
 
                 <View style={styles.row}>
@@ -506,6 +512,58 @@ export function TrainingPlanScreenAdmin({
           onPress={handleSave}
         />
       </ScrollView>
+
+      {/* Bottom sheet de seleção de exercício */}
+      <Modal
+        visible={openPickerId !== null}
+        transparent
+        animationType="slide"
+        statusBarTranslucent
+        onRequestClose={() => setOpenPickerId(null)}
+      >
+        <Pressable
+          style={styles.bsBackdrop}
+          onPress={() => setOpenPickerId(null)}
+        />
+        <View style={styles.bsSheet}>
+          <View style={styles.bsHandle} />
+          <View style={styles.bsHeader}>
+            <Text style={styles.bsTitle}>Selecionar Exercício</Text>
+            <TouchableOpacity onPress={() => setOpenPickerId(null)}>
+              <Text style={styles.bsClose}>✕</Text>
+            </TouchableOpacity>
+          </View>
+          {catalogLoading ? (
+            <ActivityIndicator
+              color={theme.primary}
+              style={{ marginVertical: 32 }}
+            />
+          ) : (
+            <FlatList
+              data={catalogExercises}
+              keyExtractor={(item) => item.id}
+              keyboardShouldPersistTaps="handled"
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.bsItem}
+                  activeOpacity={0.6}
+                  onPress={() => {
+                    if (openPickerId) {
+                      handleExerciseChange(openPickerId, 'name', item.name);
+                    }
+                    setOpenPickerId(null);
+                  }}
+                >
+                  <Text style={styles.bsItemText}>{item.name}</Text>
+                </TouchableOpacity>
+              )}
+              ItemSeparatorComponent={() => (
+                <View style={styles.bsSeparator} />
+              )}
+            />
+          )}
+        </View>
+      </Modal>
 
       <DevNavBar
         activeRoute="TrainingPlan"

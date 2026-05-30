@@ -54,9 +54,9 @@ export function StudentWorkoutHistoryScreen({ navigation, route }: Props) {
       >
         <TouchableOpacity
           onPress={() => navigation.goBack()}
-          style={styles.backBtn}
+          style={localStyles.backBtn}
         >
-          <Text style={styles.backBtnText}>←</Text>
+          <Text style={localStyles.backBtnText}>←</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Histórico de {alunoNome}</Text>
         <Text style={styles.subtitle}>
