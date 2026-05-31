@@ -406,7 +406,15 @@ ___
 
 ## Relatório de testes de software
 
-Os testes realizados nas funcionalidades RF-003, RF-004, RF-009, RF-010 e RF-015 indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do Firebase Cloud Firestore.
+Os testes realizados nas funcionalidades indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do Firebase Cloud Firestore.
+
+**RF-001 — Cadastro de usuário**
+ 
+A funcionalidade de cadastro foi validada em dois cenários complementares. No primeiro, foi verificado que o sistema realiza o cadastro com sucesso ao preencher corretamente os campos obrigatórios, redirecionando o usuário para a tela principal da aplicação. No segundo, foi confirmado que o sistema exibe mensagens de validação quando os campos são submetidos em branco, impedindo o cadastro incompleto. Os dois casos de teste foram aprovados.
+ 
+**RF-002 — Login e logout**
+ 
+O fluxo de autenticação foi testado em ambas as direções. O login com credenciais válidas foi realizado com sucesso, e o logout a partir do card "Minha Conta" encerrou a sessão corretamente, retornando o usuário à tela de login. Os dois casos de teste foram aprovados.
  
 **RF-003 — Plano de treino**
  
@@ -415,6 +423,10 @@ A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo
 **RF-004 — Registro de treino**
  
 A tela de **Treino em execução** carrega automaticamente os planos cadastrados no banco ao entrar em foco, integrando diretamente o plano criado na RF-003 com os exercícios disponíveis para registro — integração que estava ausente na versão anterior. A tela prioriza interação rápida, com botões de ajuste de carga e repetições e validação dos campos obrigatórios antes do registro. Ao finalizar, a sessão é persistida no histórico via Firestore. Todos os cinco casos de teste foram aprovados.
+
+**RF-006 — Catálogo de exercícios**
+ 
+O catálogo exibiu corretamente os exercícios com nome, grupo muscular e descrição básica. Observa-se que o procedimento descrito no caso de teste CT-RF006-02, referente à pesquisa de exercício, registrou o acesso à tela "Histórico" em vez da tela de catálogo, indicando uma inconsistência no preenchimento do registro de teste que deverá ser corrigida na próxima revisão do documento. Ambos os casos foram aprovados conforme registrado.
  
 **RF-007 — Evolução de carga por exercício**
 
@@ -431,6 +443,18 @@ A funcionalidade foi implementada diretamente no fluxo existente da tela de regi
 **RF-010 — Cronômetro de descanso com notificação**
  
 O cronômetro foi implementado como componente isolado. A integração com o fluxo de registro de série é direta: ao acionar **Registrar série**, o timer é disparado automaticamente com a duração previamente configurada, controle de pausa e retomada sem perda de estado, opção de pular o descanso e feedback visual progressivo com mudança de cor e animação de pulso nos últimos segundos. Sete dos oito casos de teste foram aprovados sem ressalvas; o caso CT-RF010-07 foi aprovado com observação referente à limitação do som no ambiente de emulação.
+
+**RF-011 — Tutorial de exercícios**
+ 
+Os testes confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente com seus respectivos tutoriais visuais e instruções textuais. A navegação pela lista não apresentou falhas de carregamento, e as instruções demonstraram boa legibilidade e organização visual. Os três casos de teste foram aprovados.
+ 
+**RF-013 — Gerenciamento do catálogo pelo administrador**
+ 
+A funcionalidade de adição de exercícios ao catálogo pelo perfil de administrador foi validada com sucesso. O cadastro com preenchimento correto incluiu o novo exercício na listagem do catálogo, enquanto a tentativa com campos obrigatórios em branco gerou as mensagens de validação esperadas, impedindo o cadastro. Os dois casos de teste foram aprovados.
+ 
+**RF-014 — Relatório administrativo**
+ 
+A tela de relatórios exibiu corretamente as informações consolidadas ao ser acessada com perfil de administrador, apresentando o total de usuários cadastrados e o total de treinos registrados. O caso de teste foi aprovado.
  
 **RF-015 — Lembrete de Registro de Peso**
  
