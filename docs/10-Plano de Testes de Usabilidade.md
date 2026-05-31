@@ -31,99 +31,152 @@ O teste será realizado com **5 participantes**, representando diferentes nívei
 
 ## 3. Cenários de Teste
 
-### Cenário 1 — Acessar Plano de Treino
-
-* **Objetivo:** Avaliar se a navegação até a tela de plano de treino é clara e intuitiva.
-
-* **Contexto:** O usuário deseja acessar o plano de treino utilizando a navegação principal do aplicativo.
-
-* **Tarefa:** Abrir o aplicativo e acessar a tela `Plano`.
-
-* **Critério de Sucesso:** O usuário consegue localizar a tela sem dificuldades ou ajuda externa.
+### Cenário 1 - Realizar Cadastro na Aplicação (RF-001)
+- **Objetivo:** Avaliar a facilidade de criação de uma nova conta.
+- **Contexto:** O usuário está acessando o aplicativo pela primeira vez.
+- **Tarefa:** Informar e-mail, senha e concluir o cadastro.
+- **Critério de Sucesso:** O usuário consegue criar a conta sem auxílio externo e compreende as mensagens exibidas pelo sistema.
 
 ---
 
-### Cenário 2 — Editar Dados do Plano de Treino
-
-* **Objetivo:** Avaliar a clareza dos campos de edição do plano de treino.
-
-* **Contexto:** O usuário deseja atualizar informações gerais do plano.
-
-* **Tarefa:** Alterar o nome do plano e o profissional responsável.
-
-* **Critério de Sucesso:** O usuário consegue editar os campos corretamente sem dificuldades no preenchimento.
+### Cenário 2 — Realizar Login e Logout (RF-002)
+- **Objetivo:** Verificar a clareza do processo de autenticação.
+- **Contexto:** O usuário já possui uma conta cadastrada.
+- **Tarefa:** Realizar login e posteriormente efetuar logout da aplicação.
+- **Critério de Sucesso:** O usuário consegue acessar e encerrar a sessão sem dificuldades.
 
 ---
 
-### Cenário 3 — Adicionar Exercício ao Plano
-
-* **Objetivo:** Verificar a facilidade de adicionar exercícios com séries e repetições.
-
-* **Contexto:** O usuário deseja incluir um novo exercício no plano de treino.
-
-* **Tarefa:** Adicionar um exercício, preencher séries e repetições e salvar o card do exercício.
-
-* **Critério de Sucesso:** O usuário consegue concluir o preenchimento sem confusão na interface.
+### Cenário 3 — Visualizar Plano de Treino (RF-003)
+- **Objetivo:** Avaliar se a navegação até a tela de plano de treino é clara e intuitiva.
+- **Contexto:** O usuário deseja consultar o plano de treino indicado pelo profissional.
+- **Tarefa:** Abrir o aplicativo e acessar a tela `Plano`.
+- **Critério de Sucesso:** O usuário consegue localizar e visualizar o plano de treino sem auxílio.
 
 ---
 
-### Cenário 4 — Registrar Série Durante o Treino
-
-* **Objetivo:** Avaliar a rapidez e clareza do registro de séries durante a execução do treino.
-
-* **Contexto:** Durante o treino, o usuário deseja registrar carga e repetições realizadas.
-
-* **Tarefa:** Informar carga, repetições e registrar a série.
-
-* **Critério de Sucesso:** O usuário consegue registrar a série corretamente sem necessidade de orientação adicional.
+### Cenário 4 — Editar Dados do Plano de Treino (RF-003)
+- **Objetivo:** Avaliar a clareza dos campos de edição do plano de treino.
+- **Contexto:** O usuário deseja atualizar informações gerais do plano.
+- **Tarefa:** Alterar o nome do plano e o profissional responsável.
+- **Critério de Sucesso:** O usuário consegue editar os campos corretamente sem dificuldades no preenchimento.
 
 ---
 
-### Cenário 5 — Utilizar Botões Rápidos de Ajuste
-
-* **Objetivo:** Verificar se os atalhos rápidos facilitam o ajuste de carga e repetições.
-
-* **Contexto:** O usuário deseja alterar rapidamente os valores do exercício durante o treino.
-
-* **Tarefa:** Utilizar os botões de ajuste rápido (`+5`, `-5`, `+1` e `-1`) antes de registrar a série.
-
-* **Critério de Sucesso:** O usuário consegue utilizar os atalhos corretamente sem erros frequentes.
+### Cenário 5 — Adicionar Exercício ao Plano (RF-003)
+- **Objetivo:** Verificar a facilidade de adicionar exercícios com séries e repetições.
+- **Contexto:** O usuário deseja incluir um novo exercício no plano de treino.
+- **Tarefa:** Adicionar um exercício, preencher séries e repetições e salvar o card do exercício.
+- **Critério de Sucesso:** O usuário consegue concluir o preenchimento sem confusão na interface.
 
 ---
 
-### Cenário 6 — Substituir Exercício Durante o Treino
-
-* **Objetivo:** Avaliar a facilidade de troca de exercícios durante a execução do treino.
-
-* **Contexto:** O usuário deseja substituir um exercício atual por outro exercício disponível no plano.
-
-* **Tarefa:** Selecionar outro exercício do plano e registrar uma nova série.
-
-* **Critério de Sucesso:** O usuário consegue trocar o exercício sem interromper o fluxo do treino.
+### Cenário 6 — Registrar Série Durante o Treino (RF-004)
+- **Objetivo:** Avaliar a rapidez e clareza do registro de séries durante a execução do treino.
+- **Contexto:** Durante o treino, o usuário deseja registrar carga e repetições realizadas.
+- **Tarefa:** Informar carga, repetições e registrar a série.
+- **Critério de Sucesso:** O usuário consegue registrar a série corretamente sem necessidade de orientação adicional.
 
 ---
 
-### Cenário 7 — Utilizar Cronômetro de Descanso
-
-* **Objetivo:** Verificar a compreensão e usabilidade do cronômetro de descanso.
-
-* **Contexto:** Após registrar uma série, o usuário deseja iniciar o descanso entre exercícios.
-
-* **Tarefa:** Iniciar o cronômetro utilizando uma das opções rápidas disponíveis e aguardar o término da contagem.
-
-* **Critério de Sucesso:** O usuário consegue iniciar e compreender o funcionamento do cronômetro sem dificuldades.
+### Cenário 7 — Utilizar Botões Rápidos de Ajuste (RF-004)
+- **Objetivo:** Verificar se os atalhos rápidos facilitam o ajuste de carga e repetições.
+- **Contexto:** O usuário deseja alterar rapidamente os valores do exercício durante o treino.
+- **Tarefa:** Utilizar os botões de ajuste rápido (`+5`, `-5`, `+1` e `-1`) antes de registrar a série.
+- **Critério de Sucesso:** O usuário consegue utilizar os atalhos corretamente sem erros frequentes.
 
 ---
 
-### Cenário 8 — Configurar e Gerenciar Lembrete de Peso (RF-015)
-* **Objetivo:** Avaliar a usabilidade do fluxo de criação, escolha de frequência, alternância e exclusão de lembretes de peso.
-* **Contexto:** O usuário deseja criar um alarme para ser lembrado de registrar o peso corporal de segunda a sexta-feira, e testar o desligamento temporário do mesmo.
-* **Tarefa:** 
-    1. Acessar a funcionalidade de gerenciamento de lembretes a partir da tela de progresso.
-    2. Adicionar um novo alarme escolhendo um horário qualquer e selecionar a frequência "Dias da semana (Seg à Sex)".
-    3. Utilizar o componente Switch para desativar temporariamente o alarme criado.
-    4. Excluir o lembrete utilizando o botão de lixeira do card.
-* **Critério de Sucesso:** O usuário compreende a transição sequencial entre o seletor de horas e o modal inferior de repetição, interage com o Switch e remove o card de forma independente e sem hesitação na interface.
+### Cenário 8 — Consultar Histórico de Treinos (RF-005)
+- **Objetivo:** Avaliar a facilidade de acesso ao histórico de treinos realizados.
+- **Contexto:** O usuário deseja consultar treinos executados anteriormente.
+- **Tarefa:** Acessar o histórico e visualizar data, exercícios e cargas registradas.
+- **Critério de Sucesso:** O usuário encontra as informações sem auxílio.
+
+___
+
+### Cenário 9 — Consultar Catálogo de Exercícios (RF-006)
+- **Objetivo:** Avaliar a organização e clareza do catálogo de exercícios.
+- **Contexto:** O usuário deseja pesquisar um exercício.
+- **Tarefa:** Acessar o catálogo e visualizar nome, grupo muscular e descrição.
+- **Critério de Sucesso:** O usuário localiza facilmente as informações desejadas.
+
+---
+
+### Cenário 10 — Visualizar Gráfico de Evolução de Carga (RF-007)
+- **Objetivo:** Avaliar a compreensão das informações apresentadas no gráfico.
+- **Contexto:** O usuário deseja acompanhar sua evolução ao longo do tempo.
+- **Tarefa:** Selecionar um exercício e visualizar o gráfico de evolução de carga.
+- **Critério de Sucesso:** O usuário consegue interpretar as informações apresentadas.
+
+---
+
+### Cenário 11 — Registrar e Consultar Histórico de Peso (RF-008)
+- **Objetivo:** Avaliar a facilidade de registrar e acompanhar o peso corporal.
+- **Contexto**: O usuário deseja monitorar sua evolução física.
+- **Tarefa:** Registrar um novo peso e visualizar o histórico de registros.
+- **Critério de Sucesso:** O usuário consegue registrar e consultar os dados sem dificuldades.
+
+---
+
+### Cenário 12 — Substituir Exercício Durante o Treino (RF-009)
+- **Objetivo:** Avaliar a facilidade de troca de exercícios durante a execução do treino.
+- **Contexto:** O usuário deseja substituir um exercício atual por outro disponível.
+- **Tarefa:** Selecionar outro exercício do plano e registrar uma nova série.
+- **Critério de Sucesso:** O usuário consegue trocar o exercício sem interromper o fluxo do treino.
+
+---
+
+### Cenário 13 — Utilizar Cronômetro de Descanso (RF-010)
+- **Objetivo:** Verificar a compreensão e usabilidade do cronômetro de descanso.
+- **Contexto:** Após registrar uma série, o usuário deseja iniciar o período de descanso.
+- **Tarefa:** Iniciar o cronômetro e aguardar o término da contagem.
+- **Critério de Sucesso:** O usuário compreende e utiliza o cronômetro sem dificuldades.
+
+---
+
+### Cenário 14 — Visualizar Tutorial de Exercício (RF-011)
+- **Objetivo:** Avaliar a clareza das instruções de execução dos exercícios.
+- **Contexto:** O usuário deseja consultar a forma correta de realizar um exercício.
+- **Tarefa:** Acessar o guia de exercícios e visualizar as instruções.
+- **Critério de Sucesso:** O usuário localiza e compreende as orientações disponíveis.
+
+---
+
+### Cenário 15 — Duplicar Plano de Treino (RF-012)
+- **Objetivo:** Avaliar a facilidade de criar uma cópia de um plano existente.
+- **Contexto:** O usuário deseja reutilizar um plano já cadastrado.
+- **Tarefa:** Selecionar um plano e utilizar a opção Duplicar.
+- **Critério de Sucesso:** O usuário cria uma cópia do plano sem dificuldades.
+
+---
+
+### Cenário 16 — Adicionar Exercício ao Catálogo (RF-013)
+- **Objetivo:** Avaliar a usabilidade da funcionalidade administrativa de cadastro de exercícios.
+- **Contexto:** O educador físico deseja cadastrar um novo exercício.
+- **Tarefa:** Informar nome, grupo muscular e descrição e salvar o cadastro.
+- **Critério de Sucesso:** O exercício é cadastrado corretamente e fica disponível no catálogo.
+
+---
+
+### Cenário 17 — Visualizar Relatório Gerencial (RF-014)
+- **Objetivo:** Avaliar a compreensão dos indicadores administrativos do sistema.
+- **Contexto:** O administrador deseja acompanhar informações gerais da aplicação.
+- **Tarefa:** Acessar o relatório e visualizar a quantidade de usuários cadastrados e treinos registrados.
+- **Critério de Sucesso:** O administrador consegue localizar e interpretar os indicadores apresentados.
+
+---
+
+### Cenário 18 — Configurar e Gerenciar Lembrete de Peso (RF-015)
+- **Objetivo:** Avaliar a usabilidade do fluxo de criação, configuração e gerenciamento dos lembretes de peso.
+- **Contexto:** O usuário deseja criar um lembrete recorrente para registrar seu peso corporal.
+- **Tarefa:**
+1. Acessar a funcionalidade de lembretes.
+2. Adicionar um novo alarme.
+3. Definir horário e frequência.
+4. Desativar o lembrete utilizando o Switch.
+5. Excluir o lembrete criado.
+- **Critério de Sucesso:** O usuário consegue criar, editar o estado e excluir o lembrete sem auxílio.
 
 ---
 
