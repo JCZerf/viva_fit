@@ -74,19 +74,37 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 ---
 
 ## RF-004 — Registro de Exercícios
-**Requisito:** O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas.
+**Requisito:** O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas em até 5 segundos
 
-| **Caso de Teste** | CT-RF004-01 – Registrar série com carga e repetições |
+| **Caso de Teste** | CT-RF004-01 – Acessar tela de Registro de Treino |
 |:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue registrar séries realizadas. |
-| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Informar carga e repetições.<br>5. Clicar em "Registrar Série".|
-| **Critério de Êxito** | A série é registrada corretamente no histórico do treino. |
+| **Objetivo** | Verificar se o usuário consegue acessar a tela de registro de treino. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3.Utilizar a navegação inferior.<br>4. Selecionar a opção "Registro".|
+| **Critério de Êxito** | A tela "Treino em Execução" é exibida corretamente com os componentes necessários para registro. |
 
-| **Caso de Teste** | CT-RF004-02 – Validar campos obrigatórios no registro |
+| **Caso de Teste** | CT-RF004-02 – Registrar execução de série com carga e repetições |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue registrar uma série realizada. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Informar carga e repetições.<br>5. Clicar em "Registrar Série".|
+| **Critério de Êxito** | A série é adicionada à lista de registros e o sistema exibe confirmação.|
+
+| **Caso de Teste** | CT-RF004-03 – Utilizar botões rápidos de ajuste de carga e repetições |
+|:---:|:---|
+| **Objetivo** | Verificar o funcionamento dos botões rápidos de ajuste. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Utilizar os botões de incremento e decremento de carga e repetições.<br>5. Observar a atualização dos valores. |
+| **Critério de Êxito** | Os valores são atualizados imediatamente após cada acionamento. |
+
+| **Caso de Teste** | CT-RF004-04 – Validar campos obrigatórios antes do registro |
 |:---:|:---|
 | **Objetivo** | Verificar se o sistema impede registros incompletos. |
-| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Deixar os campos vazios.<br>5. Clicar em "Registrar Série".|
-| **Critério de Êxito** | O sistema apresenta alerta solicitando preenchimento obrigatório.|
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Deixar carga ou repetições em branco.<br>5. Clicar em "Registrar Série". |
+| **Critério de Êxito** | O sistema exibe mensagem de validação solicitando preenchimento dos campos obrigatórios. |
+
+| **Caso de Teste** | CT-RF004-05 – Alternar exercício atual durante o treino |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue trocar o exercício atual durante o treino. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Selecionar outro exercício da lista.<br>5. Confirmar a alteração. |
+| **Critério de Êxito** | O exercício atual é atualizado corretamente na interface. |
 
 ---
 
@@ -127,11 +145,11 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 ## RF-007 — Evolução de Carga
 **Requisito:** O sistema deve permitir visualizar gráfico de evolução de carga por exercício ao longo do tempo.
 
-| Caso de Teste | CT-RF007-01 – Visualizar gráfico de evolução |
+| Caso de Teste | CT-RF007-01 – Analisar a evolução do gráfico das cargas de cada exercício |
 |:---|:---|
-| **Objetivo** | Verificar se o gráfico de evolução é exibido corretamente. |
-| **Passos** | 1. Acessar a tela "Ver Progresso".<br>2. Selecionar um exercício. |
-| **Critério de Êxito** | O gráfico é exibido e atualizado conforme o exercício selecionado. |
+| **Objetivo** | Verificar se o gráfico de evolução é exibido e atualizado corretamente. |
+| **Passos** | 1. Acessar a tela "Ver Progresso".<br>2. Selecionar um exercício.<br>3. Observar a atualização do gráfico. |
+| **Critério de Êxito** | O gráfico é atualizado corretamente conforme o exercício selecionado. |
 
 ---
 
