@@ -9,11 +9,34 @@ O registro de testes de usabilidade reúne as informações observadas durante a
 - Usuário 3: 70 anos, ensino fundamental incompleto, conhecimento básico em tecnologia, possui pouca familiaridade com apps móveis.
 - Usuário 4: 25 anos, ensino superior completo, conhecimento avançado em tecnologia, treina regularmente.
 - Usuário 5: 28 anos, ensino superior completo, conhecimento intermediário em tecnologia, pratica atividades físicas semanalmente.
-- Usuário 6: 41 anos, ensino superior completo, conhecimento avançado em tecnologia, treina 4 vezes por semana e utiliza app fitness.
 
 ## Cenários avaliados
 
-**Cenário 1: Acessar a tela de Plano de Treino**
+**Cenário 1: Realizar Cadastro na Aplicação (RF-001)**
+
+O usuário deve informar e-mail e senha para criar uma nova conta. O cenário avalia a clareza do processo de cadastro e das mensagens apresentadas pelo sistema.
+
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos                                    | Feedback do Usuário                    |
+| --------- | ----------------- | ---------------------------- | --------------------- | -------------------------------------------------- | -------------------------------------- |
+| Usuário 1 | 35                | 5                            | Sim                   | Nenhum                                             | Processo simples e fácil de entender.  |
+| Usuário 2 | 18                | 4                            | Sim                   | Nenhum                                             | Cadastro rápido e intuitivo.           |
+| Usuário 3 | 52                | 7                            | Sim                   | Digitou senha incorretamente na primeira tentativa | Gostaria de letras maiores nos campos. |
+| Usuário 4 | 16                | 4                            | Sim                   | Nenhum                                             | Fluxo objetivo e familiar.             |
+| Usuário 5 | 22                | 4                            | Sim                   | Nenhum                                             | Campos organizados e claros.           |
+
+**Cenário 2: Realizar Login e Logout (RF-002)**
+
+O usuário deve acessar o sistema utilizando suas credenciais e posteriormente encerrar a sessão. O cenário avalia a facilidade de autenticação e encerramento de acesso.
+
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos                    | Feedback do Usuário                     |
+| --------- | ----------------- | ---------------------------- | --------------------- | ---------------------------------- | --------------------------------------- |
+| Usuário 1 | 18                | 3                            | Sim                   | Nenhum                             | Encontrou facilmente a opção de acesso. |
+| Usuário 2 | 7                 | 2                            | Sim                   | Nenhum                             | Processo muito rápido.                  |
+| Usuário 3 | 30                | 4                            | Sim                   | Tocou no campo errado inicialmente | Os botões poderiam ser maiores.         |
+| Usuário 4 | 6                 | 2                            | Sim                   | Nenhum                             | Login simples e direto.                 |
+| Usuário 5 | 10                | 2                            | Sim                   | Nenhum                             | Logout foi fácil de localizar.          |
+
+**Cenário 3: Visualizar  Plano de Treino (RF-003)**
 
 O usuário deve abrir o aplicativo e usar a navegação inferior para acessar a tela **Plano**. O cenário avalia se a navegação é compreensível e se o usuário identifica onde está a funcionalidade relacionada à RF-003.
 
@@ -25,7 +48,7 @@ O usuário deve abrir o aplicativo e usar a navegação inferior para acessar a 
 | Usuário 4 | 6 | 1 | Sim | Nenhum | Fluxo considerado simples. |
 | Usuário 5 | 9 | 1 | Sim | Nenhum | A barra inferior ajudou a localizar a tela rapidamente. |
 
-**Cenário 2: Editar dados gerais do plano de treino**
+**Cenário 4: Editar dados gerais do plano de treino (RF-003)**
 
 O usuário deve alterar o **Nome do plano** e o **Profissional responsável** na tela **Plano de Treino**. O cenário avalia se os campos são claros e se a interface comunica que o plano vem de orientação profissional, conforme RF-003.
 
@@ -37,7 +60,7 @@ O usuário deve alterar o **Nome do plano** e o **Profissional responsável** na
 | Usuário 4 | 21 | 4 | Sim | Nenhum | Interface considerada objetiva. |
 | Usuário 5 | 29 | 4 | Sim | Nenhum | A separação por seção facilitou o preenchimento. |
 
-**Cenário 3: Adicionar exercício com séries e repetições**
+**Cenário 5: Adicionar exercício ao Plano (RF-003)**
 
 O usuário deve tocar em **Adicionar exercício**, preencher o nome do exercício, informar séries e repetições. O cenário avalia o fluxo principal da RF-003.
 
@@ -49,7 +72,7 @@ O usuário deve tocar em **Adicionar exercício**, preencher o nome do exercíci
 | Usuário 4 | 28 | 6 | Sim | Nenhum | Achou o resumo do card útil. |
 | Usuário 5 | 36 | 6 | Sim | Nenhum | Considerou clara a relação entre exercício, séries e repetições. |
 
-**Cenário 4: Registrar uma série durante o treino**
+**Cenário 6: Registrar uma série durante o treino (RF-004)**
 
 O usuário deve acessar **Registro**, informar carga e repetições e tocar em **Registrar série**. O cenário avalia o fluxo principal da RF-004, especialmente a rapidez do registro.
 
@@ -61,7 +84,7 @@ O usuário deve acessar **Registro**, informar carga e repetições e tocar em *
 | Usuário 4 | 6 | 3 | Sim | Nenhum | Conseguiu registrar em tempo próximo ao objetivo de 5 segundos. |
 | Usuário 5 | 11 | 3 | Sim | Nenhum | Gostou da confirmação após registrar. |
 
-**Cenário 5: Ajustar carga e repetições pelos botões rápidos**
+**Cenário 7: Ajustar carga e repetições pelos botões rápidos (RF-004)**
 
 O usuário deve alterar os valores usando os botões **-5**, **+5**, **-1** e **+1**, depois registrar a série. O cenário avalia se os atalhos reduzem esforço e favorecem o requisito de registro rápido da RF-004.
 
@@ -73,31 +96,31 @@ O usuário deve alterar os valores usando os botões **-5**, **+5**, **-1** e **
 | Usuário 4 | 7 | 5 | Sim | Nenhum | Registro ficou muito rápido. |
 | Usuário 5 | 12 | 5 | Sim | Nenhum | Achou o ajuste de carga prático. |
 
-**Cenário 6: Editar ou substituir exercício durante o treino (RF-009)**
+**Cenário 8: Consultar Histórico de Treinos (RF-005)**
 
-O usuário deve selecionar um exercício na tela **Treino em execução**, alterar a seleção para outro exercício do plano e registrar uma série normalmente. O cenário avalia se o sistema permite substituir rapidamente o exercício atual sem interromper o fluxo do treino.
+O usuário deve acessar o histórico de treinos e visualizar exercícios realizados, datas e cargas registradas. O cenário avalia a clareza das informações apresentadas.
 
-| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
-| Usuário 1 | 24 | 5 | Sim | Nenhum | Entendeu que podia trocar o exercício tocando em outro card. |
-| Usuário 2 | 13 | 4 | Sim | Nenhum | Fluxo foi considerado rápido e intuitivo. |
-| Usuário 3 | 41 | 6 | Sim | Tentou editar o nome manualmente | Compreendeu após selecionar outro exercício da lista. |
-| Usuário 4 | 11 | 4 | Sim | Nenhum | Achou prática a troca sem precisar sair da tela. |
-| Usuário 5 | 18 | 4 | Sim | Nenhum | Gostou do feedback exibido ao selecionar novo exercício. |
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos                    | Feedback do Usuário                         |
+| --------- | ----------------- | ---------------------------- | --------------------- | ---------------------------------- | ------------------------------------------- |
+| Usuário 1 | 21                | 4                            | Sim                   | Nenhum                             | Gostou de visualizar os treinos anteriores. |
+| Usuário 2 | 12                | 3                            | Sim                   | Nenhum                             | Histórico organizado e fácil de consultar.  |
+| Usuário 3 | 35                | 5                            | Sim                   | Demorou para localizar o histórico | As datas poderiam ficar mais destacadas.    |
+| Usuário 4 | 11                | 3                            | Sim                   | Nenhum                             | Informações apresentadas de forma objetiva. |
+| Usuário 5 | 15                | 3                            | Sim                   | Nenhum                             | Fácil acompanhar os registros antigos.      |
 
-**Cenário 7: Utilizar cronômetro de descanso com alerta sonoro (RF-010)**
+**Cenário 9: Consultar Catálogo de Exercícios (RF-006)**
 
-O usuário deve registrar uma série, iniciar o descanso utilizando uma das opções disponíveis e aguardar o término do cronômetro. O cenário avalia se o temporizador é compreensível, se a contagem regressiva é visível e se a notificação sonora auxilia o retorno ao treino.
+O usuário deve acessar o catálogo e visualizar informações sobre exercícios disponíveis. O cenário avalia a organização e compreensão dos dados exibidos.
 
-| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
-| Usuário 1 | 19 | 4 | Sim | Nenhum | O aviso sonoro ajudou a perceber o fim do descanso. |
-| Usuário 2 | 9 | 3 | Sim | Nenhum | Cronômetro foi considerado simples e útil. |
-| Usuário 3 | 33 | 5 | Sim | Demorou para entender pausa do descanso | Gostou do número grande do contador. |
-| Usuário 4 | 7 | 3 | Sim | Nenhum | Fluxo rápido e adequado para uso durante treino intenso. |
-| Usuário 5 | 12 | 4 | Sim | Nenhum | Considerou úteis as opções rápidas de tempo. |
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos | Feedback do Usuário                              |
+| --------- | ----------------- | ---------------------------- | --------------------- | --------------- | ------------------------------------------------ |
+| Usuário 1 | 19                | 3                            | Sim                   | Nenhum          | Descrições ajudaram a identificar os exercícios. |
+| Usuário 2 | 10                | 2                            | Sim                   | Nenhum          | Navegação rápida e intuitiva.                    |
+| Usuário 3 | 28                | 4                            | Sim                   | Nenhum          | Gostou da separação por grupo muscular.          |
+| Usuário 4 | 9                 | 2                            | Sim                   | Nenhum          | Informações suficientes para consulta rápida.    |
+| Usuário 5 | 13                | 3                            | Sim                   | Nenhum          | Catálogo bem organizado.                         |
 
-**Cenário 8: Analisar o Gráfico da Progressão de Carga por Exercício (RF-007)**
+**Cenário 10: Visualizar Gráfico de Evolução de Carga (RF-007)**
 
 O usuário deve selecionar a  **Lista Suspensa** em seguida o **Tipo de Exercício** na tela visual do gráfico aparecerá os dados das cargas registradas pelo personal trainer ao longo do treino. O cenário avalia se os dados são consistentes e claros e a interface de fácil interpretação, conforme RF-007.
 
@@ -109,7 +132,7 @@ O usuário deve selecionar a  **Lista Suspensa** em seguida o **Tipo de Exercíc
 | Usuário 4 | 19 | 6 | Sim | Nenhum | Interface considerada objetiva. |
 | Usuário 5 | 09 | 3 | Sim | Nenhum | Simples e objetivo, ótimo para acompanhar a evolução. |
 
-**Cenário 9: Acompanhar o Histórico de Registro do Peso do Usuário (RF-008)**
+**Cenário 11: Registrar e Consultar Histórico de Peso (RF-008)**
 
 O usuário deve preencher o card  **Registro de Peso** em seguida clicar no botão **Salvar** na tela aparecerá a lista com o histórico do peso corporal do usuário (aluno). Apresentando a data do registro e o seu peso. O cenário avalia se os dados foram gravados de acordo com o interesse do usuário, conforme RF-008.
 
@@ -120,7 +143,31 @@ O usuário deve preencher o card  **Registro de Peso** em seguida clicar no bot�
 | Usuário 3 | 11 | 4 | Sim | Nenhum | Legal poder registrar o meu peso e já acompanhar o histórico dos resgistros de forma online. | 
 | Usuário 4 | 19 | 4 | Sim | Nenhum | Dados foram compreendidos sem ajuda. |
 
-**Cenário 10: Visualizar tutorial de exercício (RF-011)**
+**Cenário 12: Editar ou substituir exercício durante o treino (RF-009)**
+
+O usuário deve selecionar um exercício na tela **Treino em execução**, alterar a seleção para outro exercício do plano e registrar uma série normalmente. O cenário avalia se o sistema permite substituir rapidamente o exercício atual sem interromper o fluxo do treino.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 24 | 5 | Sim | Nenhum | Entendeu que podia trocar o exercício tocando em outro card. |
+| Usuário 2 | 13 | 4 | Sim | Nenhum | Fluxo foi considerado rápido e intuitivo. |
+| Usuário 3 | 41 | 6 | Sim | Tentou editar o nome manualmente | Compreendeu após selecionar outro exercício da lista. |
+| Usuário 4 | 11 | 4 | Sim | Nenhum | Achou prática a troca sem precisar sair da tela. |
+| Usuário 5 | 18 | 4 | Sim | Nenhum | Gostou do feedback exibido ao selecionar novo exercício. |
+
+**Cenário 13: Utilizar cronômetro de descanso com alerta sonoro (RF-010)**
+
+O usuário deve registrar uma série, iniciar o descanso utilizando uma das opções disponíveis e aguardar o término do cronômetro. O cenário avalia se o temporizador é compreensível, se a contagem regressiva é visível e se a notificação sonora auxilia o retorno ao treino.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques/toques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário** |
+|-------------|------------------------|----------------------------------|----------------------------|----------------------|--------------------------|
+| Usuário 1 | 19 | 4 | Sim | Nenhum | O aviso sonoro ajudou a perceber o fim do descanso. |
+| Usuário 2 | 9 | 3 | Sim | Nenhum | Cronômetro foi considerado simples e útil. |
+| Usuário 3 | 33 | 5 | Sim | Demorou para entender pausa do descanso | Gostou do número grande do contador. |
+| Usuário 4 | 7 | 3 | Sim | Nenhum | Fluxo rápido e adequado para uso durante treino intenso. |
+| Usuário 5 | 12 | 4 | Sim | Nenhum | Considerou úteis as opções rápidas de tempo. |
+
+**Cenário 14: Visualizar Tutorial de Exercício (RF-011)**
 
 O usuário deve acessar a tela **Guia de Exercícios**, selecionar um exercício disponível e visualizar as instruções em texto relacionadas à execução correta do movimento. O cenário avalia se as orientações são compreensíveis, legíveis e fáceis de localizar durante o uso do aplicativo.
 
@@ -133,7 +180,44 @@ O usuário deve acessar a tela **Guia de Exercícios**, selecionar um exercício
 | Usuário 5 | 13 | 3 | Sim | Nenhum | Achou útil consultar a execução correta antes do treino. |
 | Usuário 6 | 9 | 2 | Sim | Nenhum | Considerou o guia prático para consultar durante os exercícios. |
 
-**Cenário 11: Configurar e Receber Alarme Customizado de Peso (RF-015)**
+**Cenário 15: Duplicar Plano de Treino (RF-012)**
+
+O usuário deve selecionar um plano existente e criar uma cópia para edição. O cenário avalia a facilidade de reutilização de planos.
+
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos               | Feedback do Usuário                         |
+| --------- | ----------------- | ---------------------------- | --------------------- | ----------------------------- | ------------------------------------------- |
+| Usuário 1 | 24                | 4                            | Sim                   | Nenhum                        | Entendeu facilmente a função de duplicar.   |
+| Usuário 2 | 11                | 3                            | Sim                   | Nenhum                        | Recurso útil para criar variações.          |
+| Usuário 3 | 39                | 5                            | Sim                   | Confundiu duplicar com editar | Compreendeu após visualizar a cópia criada. |
+| Usuário 4 | 10                | 3                            | Sim                   | Nenhum                        | Processo rápido e intuitivo.                |
+| Usuário 5 | 15                | 3                            | Sim                   | Nenhum                        | Evita retrabalho no cadastro de treinos.    |
+
+
+**Cenário 16: Adicionar Exercício ao Catálogo (RF-013)**
+
+O profissional deve cadastrar um novo exercício informando nome, grupo muscular e descrição. O cenário avalia a usabilidade da funcionalidade administrativa.
+
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos                                | Feedback do Usuário                                  |
+| --------- | ----------------- | ---------------------------- | --------------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| Usuário 1 | 31                | 5                            | Sim                   | Nenhum                                         | Campos claros e organizados.                         |
+| Usuário 2 | 17                | 4                            | Sim                   | Nenhum                                         | Cadastro rápido e simples.                           |
+| Usuário 3 | 48                | 6                            | Sim                   | Esqueceu de preencher a descrição inicialmente | Mensagens ajudaram a concluir a tarefa.              |
+| Usuário 4 | 15                | 4                            | Sim                   | Nenhum                                         | Fluxo objetivo para profissionais.                   |
+| Usuário 5 | 20                | 4                            | Sim                   | Nenhum                                         | Processo semelhante a outros formulários do sistema. |
+
+**Cenário 17: Visualizar Relatório Gerencial (RF-014)**
+
+O administrador deve acessar o relatório contendo quantidade de usuários cadastrados e treinos registrados. O cenário avalia a compreensão dos indicadores exibidos.
+
+| Usuário   | Tempo Total (seg) | Quantidade de cliques/toques | Tarefa foi concluída? | Erros Cometidos | Feedback do Usuário                           |
+| --------- | ----------------- | ---------------------------- | --------------------- | --------------- | --------------------------------------------- |
+| Usuário 1 | 17                | 3                            | Sim                   | Nenhum          | Dados apresentados de forma clara.            |
+| Usuário 2 | 9                 | 2                            | Sim                   | Nenhum          | Fácil localizar as informações principais.    |
+| Usuário 3 | 27                | 4                            | Sim                   | Nenhum          | Precisou observar com atenção os indicadores. |
+| Usuário 4 | 8                 | 2                            | Sim                   | Nenhum          | Relatório simples e objetivo.                 |
+| Usuário 5 | 12                | 2                            | Sim                   | Nenhum          | Compreendeu rapidamente os números exibidos.  |
+
+**Cenário 18: Configurar e Receber Alarme Customizado de Peso (RF-015)**
 
 O usuário deve acessar o fluxo de lembretes na tela de progresso, cadastrar um alarme selecionando hora/minuto no relógio nativo, definir o modo de recorrência "Dias da semana" no modal inferior deslizante e aguardar o recebimento da notificação com o app fechado ou em background. O cenário avalia o comportamento da API nativa e a clareza da interface de agendamento de alarmes.
 
@@ -144,7 +228,7 @@ O usuário deve acessar o fluxo de lembretes na tela de progresso, cadastrar um 
 | Usuário 3 | 42 | 5 | Sim | Hesitou em fechar o relógio nativo | Gostou do visual do card e da simplicidade de exclusão. |
 | Usuário 4 | 12 | 3 | Sim | Nenhum | O agendamento em segundo plano funcionou perfeitamente. |
 | Usuário 5 | 16 | 3 | Sim | Nenhum | Interface intuitiva. O Switch de liga/desliga é muito prático. |
-| Usuário 6 | 10 | 3 | Sim | Nenhum | Disparo nativo perfeito no Android com banner flutuante, som e vibração ativa. |
+
 
 ## Indicadores consolidados
 
