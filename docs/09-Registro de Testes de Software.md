@@ -240,9 +240,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar as instruções exibidas para os exercícios. |
 | **Critério de Êxito** | As instruções são exibidas de forma clara, organizada e legível para o usuário. |
 
-### Evidência
-
-<img width="400" height="225" alt="Gif da tela" src="https://github.com/user-attachments/assets/09eb0ae8-960a-41ed-a7bb-4ffdc9fcf2d5" />
+https://github.com/user-attachments/assets/a26be74e-da14-4684-9f82-046535f37596
 
 
 ### RF-015
