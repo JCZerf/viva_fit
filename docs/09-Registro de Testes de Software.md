@@ -242,11 +242,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ### Evidência
 
-
-
-https://github.com/user-attachments/assets/0becb113-56a6-4c6c-8380-a6c412b6afdb
-
-
+<img width="400" height="225" alt="Gif da tela" src="https://github.com/user-attachments/assets/09eb0ae8-960a-41ed-a7bb-4ffdc9fcf2d5" />
 
 
 ### RF-015
