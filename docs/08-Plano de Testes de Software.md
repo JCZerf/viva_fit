@@ -93,3 +93,30 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Critério de Êxito** | O sistema exibe corretamente o total de usuários e treinos cadastrados no sistema. |
 
 ---
+
+## RF-015 — Lembrete de Registro de Peso
+**Requisito:** O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele.
+
+| Caso de Teste | CT-RF015-01 – Adicionar Lembrete com Frequência Personalizada |
+|:---|:---|
+| **Objetivo** | Verificar se o usuário consegue configurar um alarme de peso escolhendo o horário e os modos de repetição. |
+| **Passos** | 1. Acessar a tela "Ver Progresso".<br>2. Clicar no botão "ADICIONAR LEMBRETE".<br>3. Selecionar o horário desejado no componente de relógio.<br>4. No modal "Repita", selecionar uma das opções: "Apenas uma vez", "Dias da semana (Seg à Sex)" ou "Diariamente". |
+| **Critério de Êxito** | O card do lembrete é renderizado corretamente na lista exibindo o horário e a frequência escolhida, e um alerta de sucesso é exibido na tela. |
+
+<br>
+
+| Caso de Teste | CT-RF015-02 – Ativar/Desativar Alarme pelo Switch |
+|:---|:---|
+| **Objetivo** | Validar se o componente Switch desativa ou reativa o agendamento de notificações do lembrete. |
+| **Passos** | 1. Acessar a tela "Ver Progresso" e localizar a listagem de lembretes.<br>2. Clicar no componente Switch de um alarme ativo para alternar seu estado.<br>3. Observar a mudança visual e o comportamento do componente. |
+| **Critério de Êxito** | O Switch muda de cor/posição e o status visual do card reflete o estado atualizado do alarme, interrompendo ou reativando o disparo das notificações nativas. |
+
+<br>
+
+| Caso de Teste | CT-RF015-03 – Editar e Excluir Lembrete Existente |
+|:---|:---|
+| **Objetivo** | Garantir que o usuário consiga alterar o horário/frequência de um alarme ou removê-lo completamente do sistema. |
+| **Passos** | 1. No card do lembrete desejado, clicar no ícone de lápis (Editar).<br>2. Alterar o horário e a frequência no fluxo dos modais e salvar.<br>3. No mesmo ou em outro card, clicar no ícone de lixeira (Excluir). |
+| **Critério de Êxito** | Ao editar, as informações do card são atualizadas imediatamente com o novo horário. Ao excluir, o card correspondente desaparece da lista e a notificação agendada no sistema operacional é cancelada. |
+
+---
