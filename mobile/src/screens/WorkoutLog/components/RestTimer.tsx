@@ -18,7 +18,7 @@ interface RestTimerProps {
 }
 
 // Opções de duração
-export const REST_OPTIONS = [10, 60, 90, 120] as const;
+export const REST_OPTIONS = [30, 60, 90, 120] as const;
 export type RestOption = (typeof REST_OPTIONS)[number];
 
 // Helpers
