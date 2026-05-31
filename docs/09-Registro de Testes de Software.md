@@ -212,28 +212,42 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ---
 
-### RF-011
+## RF-011 — Visualizar Tutorial de Exercícios
 
-| **Caso de Teste** | **CT-RF011-01 - Visualizar tutorial de exercício** |
-|:---:|:---|
+| Campo | Descrição |
+|---------|---------|
+| **Caso de Teste** | CT-RF011-01 - Visualizar tutorial de exercício |
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se o usuário consegue acessar e visualizar corretamente o tutorial de um exercício. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela `Guia de Exercícios`.<br>4. Selecionar um exercício disponível na lista.<br>5. Visualizar o tutorial e as instruções em texto do exercício selecionado. |
-| **Critério de Êxito** | O tutorial do exercício é exibido corretamente com instruções legíveis e compreensíveis para o usuário. |
+| **Objetivo do Teste** | Verificar se o usuário consegue visualizar corretamente o tutorial de um exercício e suas instruções textuais. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar um exercício exibido na lista.<br>6. Verificar a exibição do tutorial e das instruções em texto. |
+| **Critério de Êxito** | O exercício é exibido corretamente com seu tutorial visual e instruções textuais, sem falhas de carregamento. |
 
-| **Caso de Teste** | **CT-RF011-02 - Navegar entre diferentes tutoriais** |
-|:---:|:---|
+
+| Campo | Descrição |
+|---------|---------|
+| **Caso de Teste** | CT-RF011-02 - Navegar entre diferentes exercícios |
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se o usuário consegue navegar entre diferentes exercícios e visualizar seus respectivos tutoriais. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício da lista.<br>4. Retornar para a lista de exercícios.<br>5. Selecionar outro exercício diferente. |
-| **Critério de Êxito** | O sistema exibe corretamente o tutorial correspondente ao exercício selecionado sem apresentar erros de navegação. |
+| **Objetivo do Teste** | Verificar se o usuário consegue visualizar os tutoriais de diferentes exercícios presentes na lista. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar um exercício da lista.<br>6. Rolar a tela para visualizar outros exercícios.<br>7. Confirmar a exibição dos respectivos tutoriais e instruções. |
+| **Critério de Êxito** | Os diferentes exercícios são exibidos corretamente durante a navegação pela lista, apresentando seus respectivos tutoriais e instruções sem erros de exibição. |
 
-| **Caso de Teste** | **CT-RF011-03 - Verificar legibilidade das instruções** |
-|:---:|:---|
+
+| Campo | Descrição |
+|---------|---------|
+| **Caso de Teste** | CT-RF011-03 - Verificar legibilidade das instruções |
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
 | **Objetivo do Teste** | Verificar se as instruções dos exercícios possuem boa legibilidade e organização visual. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Acessar a tela `Guia de Exercícios`.<br>3. Selecionar um exercício.<br>4. Ler as instruções exibidas na tela. |
-| **Critério de Êxito** | Os textos são exibidos de forma clara, organizada e com tamanho adequado para leitura durante o uso do aplicativo. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar as instruções exibidas para os exercícios. |
+| **Critério de Êxito** | As instruções são exibidas de forma clara, organizada e legível para o usuário. |
+
+### Evidência
+
+
+
+https://github.com/user-attachments/assets/0becb113-56a6-4c6c-8380-a6c412b6afdb
+
+
+
 
 ### RF-015
 
