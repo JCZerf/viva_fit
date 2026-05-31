@@ -1,4 +1,4 @@
-﻿P# Especificações do Projeto
+﻿# Especificações do Projeto
 
 Esta seção apresenta a proposta de solução do projeto VivaFit a partir da perspectiva dos usuários, considerando as necessidades relacionadas à organização de treinos, ao registro estruturado de cargas e repetições e ao acompanhamento da evolução física ao longo do tempo. Para isso, são utilizadas técnicas de análise e especificação de requisitos que permitem compreender os diferentes perfis de usuários e traduzir essas necessidades em funcionalidades para o sistema, com foco em tornar o processo de treino mais organizado, acessível e motivador.
 
