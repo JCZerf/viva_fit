@@ -17,7 +17,7 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 |:---|:---|
 | **Objetivo** | Verificar se o sistema valida campos obrigatórios. |
 | **Passos** | 1. Abrir a tela de cadastro.<br>2. Deixar campos vazios.<br>3. Clicar em "Cadastrar". |
-| **Critério de Êxito** | O sistema exibe mensagens de validação solicitando o preenchimento dos campos. |
+| **Critério de Êxito** | O sistema exibe mensagens de validação solicitando o preenchimento dos campos obrigatórios. |
 
 ---
 
@@ -26,15 +26,101 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 
 | Caso de Teste | CT-RF002-01 – Realizar login |
 |:---|:---|
-| **Objetivo** | Verificar se o usuário consegue acessar o sistema. |
+| **Objetivo** | Verificar se o usuário consegue acessar o sistema com credenciais válidas. |
 | **Passos** | 1. Abrir o aplicativo.<br>2. Informar e-mail e senha válidos.<br>3. Clicar em "Entrar". |
 | **Critério de Êxito** | O usuário é autenticado e direcionado para a tela principal. |
 
 | Caso de Teste | CT-RF002-02 – Realizar logout |
 |:---|:---|
-| **Objetivo** | Verificar se o usuário consegue sair da aplicação. |
-| **Passos** | 1. Estar autenticado.<br>2. Acessar o menu do usuário.<br>3. Selecionar "Sair". |
+| **Objetivo** | Verificar se o usuário consegue encerrar sua sessão na aplicação. |
+| **Passos** | 1. Estar autenticado.<br>2. Acessar o card "Minha conta".<br>3. Selecionar "Sair". |
 | **Critério de Êxito** | O sistema encerra a sessão e retorna à tela de login. |
+
+---
+
+## RF-003 — Plano de Treino
+**Requisito:** O sistema deve permitir que o usuário visualize e siga o plano de treino indicado pelo seu profissional de Educação Física, que define exercícios, séries e repetições
+
+| **Caso de Teste** | **CT-RF003-01 - Acessar tela de Plano de Treino** |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue visualizar e editar os dados gerais do plano. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Plano de Treino".|
+| **Critério de Êxito** | A tela de plano de treino é exibida corretamente com os exercícios cadastrados. |
+
+| **Caso de Teste** | **CT-RF003-02 - Registrar dados gerais do plano de treino** |
+|:---:|:---|
+| **Objetivo** |Verificar se o usuário consegue acessar o plano de treino. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Plano de Treino".<br>4. Preencher ou editar os campos "Nome do Plano" e "Profissional Responsável" |
+| **Critério de Êxito** | Os dados são exibidos e atualizados corretamente na interface. |
+
+| **Caso de Teste** | **CT-RF003-03 - Adicionar e organizar exercícios no plano** |
+|:---:|:---|
+| **Objetivo** | Verificar se exercícios podem ser adicionados ao plano. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Plano de Treino".<br>4. Clicar em "Adicionar Exercício".<br>5. Informar exercício, séries e repetições.<br>6. Salvar. |
+| **Critério de Êxito** | O exercício é adicionado corretamente à lista do plano. |
+
+| **Caso de Teste** | **CT-RF003-04 - Remover exercício do plano** |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue remover exercícios do plano. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Plano de Treino".<br>4. Selecionar um exercício cadastrado.<br>5. Clicar em "Remover". |
+| **Critério de Êxito** | O exercício é removido da lista e a interface é atualizada. |
+
+| **Caso de Teste** | **CT-RF003-05 - Salvar plano de treino** |
+|:---:|:---|
+| **Objetivo** | Verificar se o plano pode ser salvo após alterações. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Plano de Treino".<br>4. Editar dados do plano.<br>5. Adicionar ou remover exercícios.<br>6. Clicar em "Salvar Plano". |
+| **Critério de Êxito** | O sistema salva as alterações e exibe mensagem de confirmação. |
+
+---
+
+## RF-004 — Registro de Exercícios
+**Requisito:** O sistema deve permitir registrar a execução de exercícios com carga e repetições realizadas.
+
+| **Caso de Teste** | CT-RF004-01 – Registrar série com carga e repetições |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue registrar séries realizadas. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Informar carga e repetições.<br>5. Clicar em "Registrar Série".|
+| **Critério de Êxito** | A série é registrada corretamente no histórico do treino. |
+
+| **Caso de Teste** | CT-RF004-02 – Validar campos obrigatórios no registro |
+|:---:|:---|
+| **Objetivo** | Verificar se o sistema impede registros incompletos. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Deixar os campos vazios.<br>5. Clicar em "Registrar Série".|
+| **Critério de Êxito** | O sistema apresenta alerta solicitando preenchimento obrigatório.|
+
+---
+
+## RF-005 — Histórico de Treinos
+**Requisito:** O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas.
+
+| **Caso de Teste** | CT-RF005-01 – Visualizar histórico de treinos |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue acessar o histórico de treinos realizados. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Histórico".|
+| **Critério de Êxito** | O sistema exibe os treinos realizados com data, exercícios e cargas. |
+
+| **Caso de Teste** | CT-RF005-02 – Validar ordenação cronológica |
+|:---:|:---|
+| **Objetivo** | Verificar se os treinos são exibidos em ordem cronológica. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Registrar treinos em datas diferentes.<br>4. Acessar a tela "Histórico".|
+| **Critério de Êxito** | Os treinos aparecem ordenados do mais recente para o mais antigo. |
+
+---
+
+## RF-006 — Catálogo de Exercícios
+**Requisito:** O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica.
+
+| **Caso de Teste** | CT-RF006-01 – Visualizar catálogo de exercícios |
+|:---:|:---|
+| **Objetivo** | Verificar se o catálogo é exibido corretamente. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Catálogo de Exercícios".|
+| **Critério de Êxito** | O sistema apresenta exercícios com nome, grupo muscular e descrição. |
+
+| **Caso de Teste** | CT-RF006-02 – Pesquisar exercício |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue localizar exercícios específicos. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Catálogo de Exercícios".<br>4. Informar o nome de um exercício na pesquisa.<br>5. Confirmar a busca.|
+| **Critério de Êxito** | O sistema retorna os exercícios compatíveis com a pesquisa. |
 
 ---
 
@@ -66,6 +152,23 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 
 ---
 
+## RF-009 — Editar ou Substituir Exercícios
+**Requisito:** O sistema deve permitir editar ou substituir exercícios.
+
+| **Caso de Teste** | CT-RF009-01 – Substituir exercício durante treino |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue trocar exercícios durante o treino. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar o treino em execução.<br>4. Selecionar outro exercício.<br>5. Confirmar a alteração. |
+| **Critério de Êxito** | O exercício é alterado corretamente no treino. |
+
+| **Caso de Teste** | CT-RF009-02 – Registrar série após substituição |
+|:---:|:---|
+| **Objetivo** | Verificar se o sistema registra séries após alteração de exercício. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Substituir um exercício.<br>4. Registrar uma série. |
+| **Critério de Êxito** | A série é registrada corretamente para o novo exercício. |
+
+---
+
 ## RF-010 — Cronômetro de Descanso
 **Requisito:** O sistema deve incluir cronômetro de descanso entre séries com notificação sonora.
 
@@ -83,12 +186,62 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 
 ---
 
+## RF-011 — Tutorial de Exercícios
+**Requisito:** O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto.
+
+| **Caso de Teste** | CT-RF011-01 – Visualizar tutorial de exercício |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue trocar exercícios durante o treino. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Guia de Exercícios".<br>4. Selecionar um exercício. |
+| **Critério de Êxito** | O tutorial é exibido corretamente com instruções legíveis. |
+
+| **Caso de Teste** | CT-RF011-02 – Navegar entre tutoriais |
+|:---:|:---|
+| **Objetivo** | Verificar navegação entre diferentes exercícios. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Guia de Exercícios".<br>4. Selecionar um exercício.<br>5. Retornar à lista. <br> 6. Selecionar outro exercício. |
+| **Critério de Êxito** | O sistema exibe corretamente o tutorial correspondente ao exercício selecionado. |
+
+---
+## RF-012 — Duplicar Plano de Treino
+**Requisito:** O sistema deve permitir duplicar um plano de treino existente para criar variações.
+
+| **Caso de Teste** | CT-RF012-01 – Duplicar plano de treino |
+|:---:|:---|
+| **Objetivo** | Verificar navegação entre diferentes exercícios. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Selecionar um plano existente.<br>4. Clicar em "Duplicar Plano". |
+| **Critério de Êxito** | O sistema cria uma cópia do plano selecionado. |
+
+| **Caso de Teste** | CT-RF012-02 – Editar plano duplicado |
+|:---:|:---|
+| **Objetivo** | Verificar independência entre plano original e cópia. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Selecionar um plano existente.<br>4. Clicar em "Duplicar Plano".<br>5. Editar a cópia.<br>6. Salvar alterações.  |
+| **Critério de Êxito** | O plano original permanece inalterado. |
+
+---
+
+## RF-013 — Cadastro de Exercícios pelo Administrador
+**Requisito:** O sistema deve permitir ao administrador/educador físico adicionar novos exercícios ao catálogo.
+
+| **Caso de Teste** | CT-RF013-01 – Adicionar exercício ao catálogo |
+|:---:|:---|
+| **Objetivo** | Verificar cadastro de novos exercícios. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login como administrador.<br>3. Acessar gerenciamento de exercícios.<br>4. Adicionar novo exercício.<br>5. Salvar. |
+| **Critério de Êxito** | O exercício é salvo e exibido no catálogo. |
+
+| **Caso de Teste** | CT-RF013-02 – Validar campos obrigatórios no cadastro de exercício |
+|:---:|:---|
+| **Objetivo** | Verificar validação de campos obrigatórios. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login como administrador.<br>3. cessar gerenciamento de exercícios.<br>4. Deixar campos obrigatórios vazios.<br>5. Tentar salvar o exercício. |
+| **Critério de Êxito** | O sistema impede o cadastro e apresenta mensagens de validação. |
+
+---
+
 ## RF-014 — Relatórios Administrativos
 **Requisito:** O sistema deve permitir visualizar relatório básico com total de usuários e treinos registrados.
 
 | Caso de Teste | CT-RF014-01 – Visualizar relatório administrativo |
 |:---|:---|
-| **Objetivo** | Verificar visualização dos relatórios administrativos. |
+| **Objetivo** | Verificar se o usuário consegue acessar o tutorial do exercício. |
 | **Passos** | 1. Realizar login como administrador.<br>2. Acessar a tela "Relatórios". |
 | **Critério de Êxito** | O sistema exibe corretamente o total de usuários e treinos cadastrados no sistema. |
 
@@ -103,20 +256,14 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Passos** | 1. Acessar a tela "Ver Progresso".<br>2. Clicar no botão "ADICIONAR LEMBRETE".<br>3. Selecionar o horário desejado no componente de relógio.<br>4. No modal "Repita", selecionar uma das opções: "Apenas uma vez", "Dias da semana (Seg à Sex)" ou "Diariamente". |
 | **Critério de Êxito** | O card do lembrete é renderizado corretamente na lista exibindo o horário e a frequência escolhida, e um alerta de sucesso é exibido na tela. |
 
-<br>
-
 | Caso de Teste | CT-RF015-02 – Ativar/Desativar Alarme pelo Switch |
 |:---|:---|
 | **Objetivo** | Validar se o componente Switch desativa ou reativa o agendamento de notificações do lembrete. |
 | **Passos** | 1. Acessar a tela "Ver Progresso" e localizar a listagem de lembretes.<br>2. Clicar no componente Switch de um alarme ativo para alternar seu estado.<br>3. Observar a mudança visual e o comportamento do componente. |
 | **Critério de Êxito** | O Switch muda de cor/posição e o status visual do card reflete o estado atualizado do alarme, interrompendo ou reativando o disparo das notificações nativas. |
 
-<br>
-
 | Caso de Teste | CT-RF015-03 – Editar e Excluir Lembrete Existente |
 |:---|:---|
 | **Objetivo** | Garantir que o usuário consiga alterar o horário/frequência de um alarme ou removê-lo completamente do sistema. |
 | **Passos** | 1. No card do lembrete desejado, clicar no ícone de lápis (Editar).<br>2. Alterar o horário e a frequência no fluxo dos modais e salvar.<br>3. No mesmo ou em outro card, clicar no ícone de lixeira (Excluir). |
 | **Critério de Êxito** | Ao editar, as informações do card são atualizadas imediatamente com o novo horário. Ao excluir, o card correspondente desaparece da lista e a notificação agendada no sistema operacional é cancelada. |
-
----
