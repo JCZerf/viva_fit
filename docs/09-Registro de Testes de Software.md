@@ -176,7 +176,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com exercício selecionado e campos preenchidos, foi acionado o botão **Registrar série**. |
 | Resultado obtido | Após o registro da série, o modal de descanso foi aberto automaticamente com a contagem regressiva conforme a duração previamente selecionada, sem necessidade de ação adicional do usuário. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do modal abrindo automaticamente após registro. |
+| Registro de evidência | ![RF10CT4](img/ct4.gif) |
  
 | **Caso de Teste** | **CT-RF010-05 - Pausar e retomar o cronômetro de descanso** |
 |:---:|:---|
