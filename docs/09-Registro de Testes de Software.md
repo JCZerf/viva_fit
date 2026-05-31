@@ -4,6 +4,46 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ## Registros dos casos de teste
 
+### RF-001
+
+| **Caso de Teste** | CT-RF001-01 - Realizar cadastro de usuário |
+|:---:|:---|
+| Requisito Associado | RF-001 - O sistema deve permitir que o usuário realize cadastro com e-mail e senha. |
+| Procedimento executado | Foi acessada a tela de cadastro e os campos obrigatórios foram deixados em branco. Em seguida foi acionado o botão "Cadastrar".|
+| Resultado obtido | O cadastro foi realizado com sucesso e o usuário foi direcionado para a tela principal da aplicação. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+| **Caso de Teste** | CT-RF001-02 - Validar campos obrigatórios no cadastro |
+|:---:|:---|
+| Requisito Associado | RF-001 - O sistema deve permitir que o usuário realize cadastro com e-mail e senha. |
+| Procedimento executado | O aplicativo VivaFit foi iniciado. Na tela inicial foi selecionada a opção "Criar conta". Foram preenchidos os campos de e-mail, senha e confirmação de senha, e em seguida foi acionado o botão "Cadastrar". |
+| Resultado obtido | O sistema exibiu mensagens de validação solicitando o preenchimento dos campos obrigatórios antes da conclusão do cadastro.. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+---
+
+### RF-002
+
+| **Caso de Teste** | CT-RF002-01 - Realizar login |
+|:---:|:---|
+| Requisito Associado | RF-002 - O sistema deve permitir que o usuário administrador/educador físico faça login e logout da aplicação. |
+| Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
+| Resultado obtido | | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". | |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+| **Caso de Teste** | CT-RF002-02 - Realizar logout |
+|:---:|:---|
+| Requisito Associado | RF-002 - O sistema deve permitir que o usuário administrador/educador físico faça login e logout da aplicação. |
+| Procedimento executado | Com o usuário autenticado, foi acessado o card "Minha Conta" e selecionada a opção "Sair". |
+| Resultado obtido | A sessão foi encerrada e o sistema retornou para a tela de login.|
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+___
+
 ### RF-003
 
 | **Caso de Teste** | **CT-RF003-01 - Acessar tela de Plano de Treino** |
@@ -91,6 +131,43 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Registro de evidência | Pendente de anexação: inserir link para print ou screencast alternando o exercício atual. |
 
 ---
+### RF-005
+
+| **Caso de Teste** | CT-RF005-01 - Visualizar histórico de treinos |
+|:---:|:---|
+| Requisito Associado | RF-005 - O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas. |
+| Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
+| Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+| **Caso de Teste** | CT-RF005-02 - Validar ordenação cronológica |
+|:---:|:---|
+| Requisito Associado | RF-005 - O sistema deve exibir o histórico completo de treinos realizados com data, exercícios e cargas utilizadas. |
+| Procedimento executado | Foram registrados treinos em datas distintas e posteriormente acessada a tela "Histórico". |
+| Resultado obtido | Os treinos foram exibidos em ordem cronológica, do mais recente para o mais antigo. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+---
+
+### RF-006
+
+| **Caso de Teste** | CT-RF006-01 - Visualizar catálogo de exercícios |
+|:---:|:---|
+| Requisito Associado | RF-006 - O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica.|
+| Procedimento executado | Após realizar login, foi acessada a tela "Catálogo de Exercícios".|
+| Resultado obtido | O sistema exibiu corretamente os exercícios contendo nome, grupo muscular e descrição básica. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+| **Caso de Teste** | CT-RF006-02 - Pesquisar exercício |
+|:---:|:---|
+| Requisito Associado | RF-006 - O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica. |
+| Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
+| Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
 
 ### RF-007
 
@@ -100,7 +177,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Na tela **Ver Progresso**, com um tipo de exercício já selecionado, o gráfico apresenta a evolução do peso da carga e sua evolução ao longo do tempo. Por meio do opção de lista suspensa **Selecionar exercício**. |
 | Resultado obtido | O campo **Exercício selecionado** foi atualizado imediatamente, juntamente com a atualização do seu gráfico em questão. Na tela apresentada abaixo, foi selecionado o exercício Supino Inclinado (Halteres). |
 | Status | Aprovação Temporária |
-| Registro de evidência | <img width="721" height="1600" alt="image" src="https://github.com/user-attachments/assets/db20cb67-a15f-4916-9e88-35c332623859" />
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/db20cb67-a15f-4916-9e88-35c332623859" />
 
 ---
 
@@ -112,7 +189,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Na tela **Ver Progresso**, logo abaixo, no card de **Registro de Peso**, o usuário (aluno) poderá digitar o seu peso corporal atual e na sequência clicar no botão **Salvar**. |
 | Resultado obtido | Na lista abaixo, aparecerá todo o seu histórico do seu Peso Corporal, sendo possível conferir a sua evolução. |
 | Status | Aprovado |
-| Registro de evidência | <img width="720" height="1808" alt="image" src="https://github.com/user-attachments/assets/2f97b4ef-3cfe-4bd3-b28e-d37a2ad23cbf" />
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/2f97b4ef-3cfe-4bd3-b28e-d37a2ad23cbf" />
 
 ---
 
@@ -124,7 +201,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Na tela **Treino em execução**, com um exercício já selecionado, foi expandido um plano de treino e selecionado um exercício diferente por meio do botão **Selecionar**. |
 | Resultado obtido | O campo **Exercício selecionado** foi atualizado imediatamente com o novo exercício. Os campos de carga e repetições foram limpos, e uma mensagem de confirmação com o nome do exercício escolhido foi exibida. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="518" alt="RF009_CT1_1" src="img/RF009_CT1_1.png" /><img width="300" height="518" alt="RF009_CT1_2" src="img/RF009_CT1_2.png" />|
+| Registro de evidência | <img width="300" height="666" alt="RF009_CT1_1" src="img/RF009_CT1_1.png" /><img width="300" height="666" alt="RF009_CT1_2" src="img/RF009_CT1_2.png" />|
  
 | **Caso de Teste** | **CT-RF009-02 - Registrar série após substituir exercício** |
 |:---:|:---|
@@ -214,44 +291,67 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 ## RF-011 — Visualizar Tutorial de Exercícios
 
-| Campo | Descrição |
-|---------|---------|
 | **Caso de Teste** | CT-RF011-01 - Visualizar exercícios e instruções |
+|:---:|:---|
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
 | **Objetivo do Teste** | Verificar se o usuário consegue visualizar corretamente os exercícios, seus tutoriais visuais e instruções textuais. |
 | **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar os exercícios exibidos na tela juntamente com seus tutoriais e instruções. |
 | **Critério de Êxito** | Os exercícios são exibidos corretamente contendo tutorial visual e instruções textuais, sem falhas de carregamento. |
 
----
-
-| Campo | Descrição |
-|---------|---------|
 | **Caso de Teste** | CT-RF011-02 - Navegar pela lista de exercícios |
+|:---:|:---|
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
 | **Objetivo do Teste** | Verificar se o usuário consegue navegar pela lista e visualizar diferentes exercícios disponíveis no plano selecionado. |
 | **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Rolar a tela para visualizar diferentes exercícios da lista. |
 | **Critério de Êxito** | Os exercícios são exibidos corretamente durante a navegação pela lista, sem erros de carregamento ou exibição. |
 
----
-
-| Campo | Descrição |
-|---------|---------|
 | **Caso de Teste** | CT-RF011-03 - Verificar legibilidade das instruções |
+|:---:|:---|
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
 | **Objetivo do Teste** | Verificar se as instruções apresentadas para os exercícios possuem boa legibilidade e organização visual. |
 | **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Ler as instruções exibidas nos exercícios apresentados. |
 | **Critério de Êxito** | As instruções são exibidas de forma clara, organizada e legível para o usuário. |
 
-### Evidência
+### Registro de Evidência (RF-011)
 
 https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
-
----
 
 ### Resultado dos Testes
 
 Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente juntamente com seus respectivos tutoriais visuais e instruções textuais. Durante a navegação pela lista, foi possível visualizar diferentes exercícios sem falhas de carregamento ou exibição. Além disso, as instruções apresentaram boa legibilidade e organização visual, permitindo a compreensão adequada da execução dos exercícios.
 
+---
+
+### RF-013
+
+| **Caso de Teste** | CT-RF013-01 - Adicionar exercício ao catálogo |
+|:---:|:---|
+| Requisito Associado | RF-013 - O sistema deve permitir ao administrador/educador físico adicionar novos exercícios ao catálogo. |
+| Procedimento executado | Foi realizado login como administrador. Em seguida foi acessada a área de gerenciamento de exercícios, preenchidos os dados de um novo exercício e acionada a opção de salvar. |
+| Resultado obtido | O exercício foi cadastrado com sucesso e passou a ser exibido no catálogo. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+| **Caso de Teste** | CT-RF013-02 - Validar campos obrigatórios no cadastro de exercício |
+|:---:|:---|
+| Requisito Associado | RF-013 - O sistema deve permitir ao administrador/educador físico adicionar novos exercícios ao catálogo. |
+| Procedimento executado | Foi acessada a área de gerenciamento de exercícios e os campos obrigatórios foram deixados em branco antes de tentar salvar o cadastro. |
+| Resultado obtido | O sistema impediu o cadastro e apresentou mensagens de validação para os campos obrigatórios. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+___
+
+### RF-014
+| **Caso de Teste** | CT-RF014-01 - Visualizar relatório administrativo |
+|:---:|:---|
+| Requisito Associado | RF-014 - O sistema deve permitir visualizar relatório básico com total de usuários e treinos registrados. |
+| Procedimento executado | Foi realizado login com perfil de administrador e acessada a tela "Relatórios". |
+| Resultado obtido | O sistema exibiu corretamente as informações consolidadas contendo o total de usuários cadastrados e o total de treinos registrados. |
+| Status | Aprovado |
+| Registro de evidência | **inserir link do print**  |
+
+---
 
 ### RF-015
 
@@ -261,7 +361,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | O aplicativo foi iniciado via Expo Go no smartphone Android. A partir da tela de progresso, foi acionado o fluxo de configuração de alarmes de peso. |
 | Resultado obtido | A tela **Lembretes de Peso** foi exibida corretamente, apresentando o título, texto de instrução, listagem de cards de lembretes existentes e o botão flutuante para adicionar novos registros. |
 | Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/62cd3081-2c3c-489d-a50d-3b3f6294bd2c" /> |
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/62cd3081-2c3c-489d-a50d-3b3f6294bd2c" /> |
 
 | **Caso de Teste** | **CT-RF015-02 - Criar lembrete com frequência e horário específicos** |
 |:---:|:---|
@@ -269,7 +369,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | Na tela **Lembretes de Peso**, foi acionado o botão **ADICIONAR LEMBRETE**, selecionado um horário no seletor nativo e, no modal inferior, escolhida a frequência (ex: "Dias da semana"). |
 | Resultado obtido | O lembrete foi salvo com sucesso, gerando um novo card visual na lista com o horário e a frequência configurados, exibindo mensagem de confirmação em tela. |
 | Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/a671309a-8fad-4eb6-aaf9-53d54270a81d" /> |
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/a671309a-8fad-4eb6-aaf9-53d54270a81d" /> |
 
 | **Caso de Teste** | **CT-RF015-03 - Disparo de notificação nativa com alerta sonoro e vibração** |
 |:---:|:---|
@@ -277,7 +377,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | Foi agendado um lembrete para 1 minuto à frente do horário atual do dispositivo. O aplicativo foi colocado em segundo plano e a tela do smartphone foi bloqueada. |
 | Resultado obtido | Ao atingir o horário configurado, o smartphone Android emitiu com sucesso a notificação flutuante com o texto do VivaFit, acompanhada do alerta sonoro padrão e da vibração intermitente do motor da bateria. |
 | Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/03757e9d-f528-420f-8880-bc9dca4aa046" /> |
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/03757e9d-f528-420f-8880-bc9dca4aa046" /> |
 
 | **Caso de Teste** | **CT-RF015-04 - Alternar ativação do lembrete via componente Switch** |
 |:---:|:---|
@@ -285,7 +385,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | Na listagem de alarmes, o componente Switch de um lembrete configurado foi acionado para alternar entre os estados ativo (ligado) e inativo (desligado). |
 | Resultado obtido | O componente alterou sua cor e posição na interface imediatamente, desativando ou reativando o respectivo agendamento de segundo plano no sistema operacional. |
 | Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/a0b5445d-f93c-47e0-84f0-a78eaaee9139" /> |
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/a0b5445d-f93c-47e0-84f0-a78eaaee9139" /> |
 
 | **Caso de Teste** | **CT-RF015-05 - Modificar horário e tipo de repetição do alarme** |
 |:---:|:---|
@@ -293,8 +393,8 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | No card de um alarme existente, foi acionado o botão de edição (ícone de lápis verde). Um novo horário foi definido no relógio e uma nova frequência foi selecionada no menu deslizante. |
 | Resultado obtido | O card existente foi atualizado com sucesso na interface substituindo as informações anteriores, cancelando a regra nativa antiga no Android e agendando o novo horário corrigido. |
 | Status | Aprovado |
-| Registro de evidência 1| <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/797c2f8d-727b-41d9-a072-1ec2ac14211a" /> |
-| Registro de evidência 2| <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/e5bb1c42-5c98-40e7-9c8b-1557f86135d9" /> |
+| Registro de evidência 1| <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/797c2f8d-727b-41d9-a072-1ec2ac14211a" /> |
+| Registro de evidência 2| <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/e5bb1c42-5c98-40e7-9c8b-1557f86135d9" /> |
 
 | **Caso de Teste** | **CT-RF015-06 - Remover lembrete de peso cadastrado** |
 |:---:|:---|
@@ -302,7 +402,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | Em um card de alarme ativo na lista, foi acionado diretamente o botão de exclusão representado pelo ícone de lixeira vermelha. |
 | Resultado obtido | O card correspondente foi removido instantaneamente da listagem visual e a rotina do sistema cancelou em segundo plano todas as notificações agendadas vinculadas àquele registro. |
 | Status | Aprovado |
-| Registro de evidência | <img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/9eb45825-7517-4471-bac1-423ae7c7e3dc" /> |
+| Registro de evidência | <img width="300" height="666" alt="image" src="https://github.com/user-attachments/assets/9eb45825-7517-4471-bac1-423ae7c7e3dc" /> |
 
 ## Relatório de testes de software
 
