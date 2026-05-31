@@ -176,7 +176,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com exercício selecionado e campos preenchidos, foi acionado o botão **Registrar série**. |
 | Resultado obtido | Após o registro da série, o modal de descanso foi aberto automaticamente com a contagem regressiva conforme a duração previamente selecionada, sem necessidade de ação adicional do usuário. |
 | Status | Aprovado |
-| Registro de evidência | ![RF10CT4](img/ct4.gif) |
+| Registro de evidência | ![RF10CT4](img/RF010_CT4.gif) |
  
 | **Caso de Teste** | **CT-RF010-05 - Pausar e retomar o cronômetro de descanso** |
 |:---:|:---|
@@ -192,7 +192,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com o cronômetro em execução, foi acionado o botão **Pular descanso**. |
 | Resultado obtido | O modal foi fechado imediatamente e o usuário retornou à tela de registro de treino, podendo registrar a próxima série sem aguardar o fim do descanso. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do botão de pular descanso. |
+| Registro de evidência | ![RF10CT6](img/RF010_CT6.gif) |
  
 | **Caso de Teste** | **CT-RF010-07 - Notificação ao fim do descanso** |
 |:---:|:---|
