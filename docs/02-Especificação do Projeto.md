@@ -208,6 +208,7 @@ A priorização considerou o prazo de desenvolvimento (3 meses), a equipe dispon
 |RF-012| O sistema deve permitir duplicar um plano de treino existente para criar variações | Could have | Juliana |
 |RF-013| O sistema deve permitir ao administrador/educador físico adicionar novos exercícios ao catálogo com nome, grupo muscular e descrição | Could have | Administrador |
 |RF-014| O sistema deve permitir ao administrador/educador físico visualizar relatório básico com número total de usuários cadastrados e treinos registrados | Could have | Administrador |
+|RF-015| O sistema deve permitir o gerenciamento de lembretes de peso com notificações configuráveis. | Could have | Administrador |
 
 ### Requisitos não Funcionais
 
