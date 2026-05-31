@@ -6,10 +6,16 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppTheme } from '../../config/colors'; 
 
+// IMPORTAÇÃO PARA PERSISTÊNCIA DE DADOS LOCAL OFFLINE
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 // IMPORTAÇÃO DO COMPONENTE PADRÃO
 import { AppModal, DevNavBar } from '../../components';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+
+// IMPORTAÇÃO DA TELA/CARD DE LEMBRETES (RF-015)
+import ReminderScreen from '../Reminder/ReminderScreen';
 
 // IMPORTAÇÕES DO BANCO DE DADOS
 import { getExerciseProgress, seedTestData, getAllExerciseNames } from '../../database/repositories/workoutRepository';
@@ -35,6 +41,9 @@ export default function ProgressScreen() {
   const pickerButtonRef = useRef<View>(null);
 
   const [selectedPoint, setSelectedPoint] = useState({ date: '', value: 0 });
+
+  // ESTADO LOCAL QUE ARMAZENA OS ALARMES CARREGADOS DO DISCO
+  const [localReminders, setLocalReminders] = useState<any[]>([]);
   
   const showAppModal = (title: string, message: string) => {
     setAppModalTitle(title);
@@ -49,11 +58,13 @@ export default function ProgressScreen() {
     datasets: [{ data: [0] }]
   });
 
+  // CARREGA OS ALARMES DO DISCO TODA VEZ QUE A TELA ENTRAR EM FOCO
   useFocusEffect(
     useCallback(() => {
       if (!user) {
         setExerciseList([]);
         setWeightHistory([]);
+        setLocalReminders([]);
         return;
       }
 
@@ -61,6 +72,7 @@ export default function ProgressScreen() {
         // await seedTestData(); 
         await loadExercises();
         await loadWeightData();
+        await loadPersistedReminders();
       };
       init();
     }, [user])
@@ -71,6 +83,20 @@ export default function ProgressScreen() {
       loadChartData(selectedExercise);
     }
   }, [selectedExercise]);
+
+  // FUNÇÃO QUE LÊ AS INFORMAÇÕES SALVAS COMPARTILHADAS PELO REMINDER SCREEN
+  const loadPersistedReminders = async () => {
+    try {
+      const jsonValue = await AsyncStorage.getItem('@vivafit_reminders');
+      if (jsonValue != null) {
+        setLocalReminders(JSON.parse(jsonValue));
+      } else {
+        setLocalReminders([]);
+      }
+    } catch (error) {
+      console.error("Erro ao carregar alarmes persistidos:", error);
+    }
+  };
 
   const loadExercises = async () => {
     if (!user) return;
@@ -175,7 +201,7 @@ export default function ProgressScreen() {
        
         
         <Text style={styles.screenTitle}>Ver progresso</Text> 
-    
+        
 
         <View style={styles.pickerContainer}>
           <Text style={styles.pickerLabel}>Selecione o Exercício:</Text>
@@ -277,6 +303,10 @@ export default function ProgressScreen() {
           />
         </View>
 
+        {/* COMPONENTE DE LEMBRETES ALIMENTADO COM O ESTADO DO ASYNC STORAGE */}
+        <ReminderScreen remindersList={localReminders} />
+
+        {/* 2º ELEMENTO DE FLUXO: CARD DE REGISTRO DE PESO CORPORAL */}
         <View style={styles.centeredContainer}>
           <View style={styles.largeInputCard}>
             <Text style={styles.inputCardTitle}>Registro de Peso</Text>
@@ -321,7 +351,7 @@ export default function ProgressScreen() {
           onGoHome={() => navigation.navigate('Home')}
           onGoTrainingPlan={() =>
             navigation.navigate(
-              user?.perfil === 'ADMIN'
+              user?.role === 'ADMIN'
                 ? 'TrainingPlanAdmin'
                 : 'TrainingPlanUser'
             )
@@ -396,7 +426,7 @@ return StyleSheet.create({
   successMessage: { color: theme.text, fontSize: 16, textAlign: 'center', marginBottom: 30, lineHeight: 22, paddingHorizontal: 10 },
   successWeightHighlight: { color: theme.primary, fontWeight: 'bold' },
   successConfirmButton: { width: '80%', marginTop: 10 },
-  sectionTitle: { color: theme.text, fontSize: 18, fontWeight: 'bold', marginBottom: 15, paddingLeft: 5 },
+  sectionTitle: { color: theme.text, fontSize: 18, fontWeight: 'bold', marginTop: 10, marginBottom: 15, paddingLeft: 5 },
   chartCard: { backgroundColor: theme.surface, borderRadius: 16, padding: 10, alignItems: 'center', marginBottom: 40 },
   chart: { borderRadius: 16, paddingRight: 45, marginTop: 10 }, 
   centeredContainer: { alignItems: 'center', marginBottom: 40 },

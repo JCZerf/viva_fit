@@ -31,6 +31,7 @@ import { TrainingHistoryScreen } from "../screens/TrainingHistory/TrainingHistor
 import { TrainingPlanScreenAdmin } from "../screens/TrainingPlanAdmin/TrainingPlanScreenAdmin";
 import { TrainingPlanScreenUser } from "../screens/TrainingPlanUser/TrainingPlanScreenUser";
 import ProgressScreen from "../screens/TrainingProgress/ProgressScreen";
+import ReminderManagementScreen from "../screens/Reminder/ReminderManagementScreen";
 import { WelcomeScreen } from "../screens/Welcome/Welcome";
 import { WorkoutLogScreen } from "../screens/WorkoutLog/WorkoutLogScreen";
 
@@ -48,6 +49,7 @@ export type RootStackParamList = {
   Account: undefined;
   EditProfile: undefined;
   Progress: undefined;
+  ReminderManagement: undefined; // REGISTRO DO TIPO DA NOVA TELA
   // Professor flow (aluno)
   ProfessorList: undefined;
   ProfessorProfile: { professor: any };
@@ -142,6 +144,13 @@ export function RootNavigator() {
               <Stack.Screen name="Account" component={AccountScreen} />
               <Stack.Screen name="EditProfile" component={EditProfileScreen} />
               <Stack.Screen name="Progress" component={ProgressScreen} />
+              
+              {/* INJEÇÃO DA NOVA TELA ISOLADA DE CONFIGURAÇÃO DE ALARMES */}
+              <Stack.Screen 
+                name="ReminderManagement" 
+                component={ReminderManagementScreen} 
+              />
+
               {/* Rotas do fluxo Professor (visão do aluno) */}
               <Stack.Screen
                 name="ProfessorList"
