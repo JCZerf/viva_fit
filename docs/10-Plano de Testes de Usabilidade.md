@@ -151,8 +151,6 @@ O teste será realizado com **5 participantes**, representando diferentes nívei
 
 ## 5. Acessibilidade e Interface
 
-## 5. Acessibilidade e Interface
-
 Será avaliado se botões, campos numéricos, **componentes Switch e seletores de horário nativos** possuem tamanho e contraste adequados para uso durante os treinos, especialmente para usuários com menor familiaridade tecnológica. Também será observado se mensagens, alertas de sucesso e feedbacks visuais de modais são claros durante a interação.
 
 ---
