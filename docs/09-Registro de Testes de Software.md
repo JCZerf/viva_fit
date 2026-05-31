@@ -152,7 +152,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Na tela **Treino em execução**, foi verificada a presença da seção **Descanso entre séries**, com as opções de duração e o botão de iniciar. |
 | Resultado obtido | A seção foi exibida corretamente logo abaixo do botão **Registrar série**, apresentando os botões de seleção de tempo (30s, 1min, 1,5min, 2min) e o botão **Iniciar descanso**. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da seção de descanso na tela de registro. |
+| Registro de evidência | ![RF10CT1](img/RF010_CT1.png) |
  
 | **Caso de Teste** | **CT-RF010-02 - Selecionar duração do descanso** |
 |:---:|:---|
@@ -160,7 +160,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Na seção **Descanso entre séries**, foram tocados alternadamente os botões de duração disponíveis: **30s**, **1min**, **1,5min** e **2min**. |
 | Resultado obtido | O botão selecionado foi destacado visualmente com alteração de cor de fundo, indicando a duração ativa. Apenas uma opção permaneceu ativa por vez. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando a seleção das durações. |
+| Registro de evidência | ![RF10CT2_1](img/RF010_CT2_1.png) ![RF10CT2_2](img/RF010_CT2_2.png) |
  
 | **Caso de Teste** | **CT-RF010-03 - Iniciar cronômetro de descanso manualmente** |
 |:---:|:---|
@@ -168,7 +168,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com uma duração selecionada, foi acionado o botão **Iniciar descanso** na seção correspondente. |
 | Resultado obtido | Um modal de descanso foi exibido com a contagem regressiva iniciando a partir da duração selecionada, barra de progresso e botões **⏸ Pausar** e **Pular descanso**. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do modal de cronômetro em execução. |
+| Registro de evidência | ![RF10CT3](img/RF010_CT3.png) |
  
 | **Caso de Teste** | **CT-RF010-04 - Iniciar cronômetro automaticamente ao registrar série** |
 |:---:|:---|
@@ -184,7 +184,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com o cronômetro em execução, foi acionado o botão **⏸ Pausar**. Após alguns segundos, foi acionado o botão **▶ Retomar**. |
 | Resultado obtido | A contagem parou ao pausar e continuou do ponto onde estava ao retomar, sem reiniciar o tempo. O rótulo do botão alternou corretamente entre **⏸ Pausar** e **▶ Retomar**. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast demonstrando pausa e retomada do cronômetro. |
+| Registro de evidência | ![RF10CT5_1](img/RF010_CT5_1.png) ![RF10CT5_2](img/RF010_CT5_2.png) |
  
 | **Caso de Teste** | **CT-RF010-06 - Pular o cronômetro de descanso** |
 |:---:|:---|
@@ -200,7 +200,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O cronômetro foi iniciado com a duração de **30s** e aguardado até o término da contagem. |
 | Resultado obtido | Ao atingir zero, o cronômetro exibiu o texto **"VAI!"** em destaque e a mensagem "Descanso concluído! Pronto para a próxima série?". O dispositivo emitiu vibração de notificação. Em dispositivos com o arquivo de som configurado (`assets/alarme.mp3`), o alarme sonoro também foi disparado. O botão passou a exibir **Continuar** para fechar o modal. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da notificação ao fim do descanso. |
+| Registro de evidência | ![RF10CT7](img/RF010_CT7.png) |
  
 | **Caso de Teste** | **CT-RF010-08 - Feedback visual de alerta nos últimos segundos** |
 |:---:|:---|
@@ -208,7 +208,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O cronômetro foi iniciado e observado nos últimos 10 segundos da contagem regressiva. |
 | Resultado obtido | A cor do temporizador alterou para vermelho ao atingir 10 segundos restantes, e a animação de pulso foi ativada nos últimos 3 segundos, reforçando o alerta visual de proximidade do fim do descanso. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast do alerta visual nos últimos segundos. |
+| Registro de evidência | ![RF10CT8](img/RF010_CT8_1.png) |
 
 ---
 
