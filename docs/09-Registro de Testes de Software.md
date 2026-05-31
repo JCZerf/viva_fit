@@ -216,32 +216,41 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 
 | Campo | Descrição |
 |---------|---------|
-| **Caso de Teste** | CT-RF011-01 - Visualizar tutorial de exercício |
+| **Caso de Teste** | CT-RF011-01 - Visualizar exercícios e instruções |
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se o usuário consegue visualizar corretamente o tutorial de um exercício e suas instruções textuais. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar um exercício exibido na lista.<br>6. Verificar a exibição do tutorial e das instruções em texto. |
-| **Critério de Êxito** | O exercício é exibido corretamente com seu tutorial visual e instruções textuais, sem falhas de carregamento. |
+| **Objetivo do Teste** | Verificar se o usuário consegue visualizar corretamente os exercícios, seus tutoriais visuais e instruções textuais. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar os exercícios exibidos na tela juntamente com seus tutoriais e instruções. |
+| **Critério de Êxito** | Os exercícios são exibidos corretamente contendo tutorial visual e instruções textuais, sem falhas de carregamento. |
 
+---
 
 | Campo | Descrição |
 |---------|---------|
-| **Caso de Teste** | CT-RF011-02 - Navegar entre diferentes exercícios |
+| **Caso de Teste** | CT-RF011-02 - Navegar pela lista de exercícios |
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se o usuário consegue visualizar os tutoriais de diferentes exercícios presentes na lista. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar um exercício da lista.<br>6. Rolar a tela para visualizar outros exercícios.<br>7. Confirmar a exibição dos respectivos tutoriais e instruções. |
-| **Critério de Êxito** | Os diferentes exercícios são exibidos corretamente durante a navegação pela lista, apresentando seus respectivos tutoriais e instruções sem erros de exibição. |
+| **Objetivo do Teste** | Verificar se o usuário consegue navegar pela lista e visualizar diferentes exercícios disponíveis no plano selecionado. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Rolar a tela para visualizar diferentes exercícios da lista. |
+| **Critério de Êxito** | Os exercícios são exibidos corretamente durante a navegação pela lista, sem erros de carregamento ou exibição. |
 
+---
 
 | Campo | Descrição |
 |---------|---------|
 | **Caso de Teste** | CT-RF011-03 - Verificar legibilidade das instruções |
 | **Requisito Associado** | RF-011 — O sistema deve permitir visualizar tutorial de cada exercício com instruções em texto. |
-| **Objetivo do Teste** | Verificar se as instruções dos exercícios possuem boa legibilidade e organização visual. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Visualizar as instruções exibidas para os exercícios. |
+| **Objetivo do Teste** | Verificar se as instruções apresentadas para os exercícios possuem boa legibilidade e organização visual. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela **Guia de Exercícios**.<br>4. Selecionar um plano de treino disponível.<br>5. Ler as instruções exibidas nos exercícios apresentados. |
 | **Critério de Êxito** | As instruções são exibidas de forma clara, organizada e legível para o usuário. |
 
+### Evidência
 
-https://github.com/user-attachments/assets/edc26ab7-d8c9-47f7-aa42-f0ba93fe9308
+https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
+
+---
+
+### Resultado dos Testes
+
+Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente juntamente com seus respectivos tutoriais visuais e instruções textuais. Durante a navegação pela lista, foi possível visualizar diferentes exercícios sem falhas de carregamento ou exibição. Além disso, as instruções apresentaram boa legibilidade e organização visual, permitindo a compreensão adequada da execução dos exercícios.
 
 
 ### RF-015
