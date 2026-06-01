@@ -398,60 +398,66 @@ ___
 
 ## Relatório de testes de software
 
+# Relatório de testes de software
+
 Os testes realizados nas funcionalidades indicaram que as interfaces atendem aos fluxos principais previstos para a versão atual do VivaFit. Ao contrário da iteração anterior, em que os dados eram mantidos apenas em estado local da tela, as funcionalidades agora contam com persistência real por meio do Firebase Cloud Firestore.
 
-**RF-001 — Cadastro de usuário**
- 
-A funcionalidade de cadastro foi validada em dois cenários complementares. No primeiro, foi verificado que o sistema realiza o cadastro com sucesso ao preencher corretamente os campos obrigatórios, redirecionando o usuário para a tela principal da aplicação. No segundo, foi confirmado que o sistema exibe mensagens de validação quando os campos são submetidos em branco, impedindo o cadastro incompleto. Os dois casos de teste foram aprovados.
- 
-**RF-002 — Login e logout**
- 
-O fluxo de autenticação foi testado em ambas as direções. O login com credenciais válidas foi realizado com sucesso, e o logout a partir do card "Minha Conta" encerrou a sessão corretamente, retornando o usuário à tela de login. Os dois casos de teste foram aprovados.
- 
-**RF-003 — Plano de treino**
- 
-A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e ficam disponíveis na tela de registro ao recarregar a tela, eliminando a limitação de estado local da versão anterior. Todos os cinco casos de teste foram aprovados.
- 
-**RF-004 — Registro de treino**
- 
-A tela de **Treino em execução** carrega automaticamente os planos cadastrados no banco ao entrar em foco, integrando diretamente o plano criado na RF-003 com os exercícios disponíveis para registro — integração que estava ausente na versão anterior. A tela prioriza interação rápida, com botões de ajuste de carga e repetições e validação dos campos obrigatórios antes do registro. Ao finalizar, a sessão é persistida no histórico via Firestore. Todos os cinco casos de teste foram aprovados.
+## RF-001 — Cadastro de usuário
 
-**RF-006 — Catálogo de exercícios**
- 
-O catálogo exibiu corretamente os exercícios com nome, grupo muscular e descrição básica. Observa-se que o procedimento descrito no caso de teste CT-RF006-02, referente à pesquisa de exercício, registrou o acesso à tela "Histórico" em vez da tela de catálogo, indicando uma inconsistência no preenchimento do registro de teste que deverá ser corrigida na próxima revisão do documento. Ambos os casos foram aprovados conforme registrado.
- 
-**RF-007 — Evolução de carga por exercício**
+A funcionalidade de cadastro foi validada em dois cenários complementares. No primeiro, foi verificado que o sistema impede a realização do cadastro quando os campos obrigatórios são deixados em branco, exibindo mensagens de validação apropriadas ao usuário. No segundo cenário, foi confirmado que o cadastro é realizado com sucesso quando os dados são preenchidos corretamente, redirecionando o usuário para a tela principal da aplicação. Os dois casos de teste foram aprovados.
 
-A tela **Ver Progresso** oferece ao usuário a capacidade de monitorar o ganho de força por meio de gráficos de linha intuitivos. O componente de lista suspensa (Dropdown) respondeu de forma imediata nos testes práticos, alterando o contexto do exercício ativo e atualizando as coordenadas do gráfico em tempo real. O comportamento dinâmico foi validado e aprovado com sucesso ao selecionar o exercício "Supino Inclinado (Halteres)", apresentando curvas de evolução precisas e sem atrasos de renderização. Todos os casos de teste foram aprovados.
+## RF-002 — Login e logout
 
-**RF-008 — Histórico de peso corporal**
+O fluxo de autenticação foi testado em ambas as direções. O login com credenciais válidas foi realizado com sucesso, permitindo o acesso à área principal do aplicativo. O logout, acessado a partir do card "Minha Conta", encerrou a sessão corretamente e retornou o usuário à tela de login. Os dois casos de teste foram aprovados.
 
-Implementada diretamente na interface de monitoramento de metas do aluno, a funcionalidade centraliza o controle antropométrico. Os testes indicaram que os campos de entrada de dados numéricos coletam o peso atual sem mascaramento de caracteres e, ao acionar o botão de salvamento, realizam a gravação na base persistente. A listagem inferior carrega automaticamente os registros anteriores organizados por data de inserção, garantindo uma leitura limpa do histórico de evolução física do usuário. Todos os casos de teste foram aprovados.
- 
-**RF-009 — Substituição de exercícios durante o treino**
- 
-A funcionalidade foi implementada diretamente no fluxo existente da tela de registro. O usuário pode expandir qualquer plano carregado do banco e tocar em **Selecionar** em um exercício diferente a qualquer momento durante o treino, sem necessidade de reiniciar a sessão. A troca atualiza o campo de exercício ativo, limpa os campos de carga e repetições e exibe confirmação visual. A validação de exercício não selecionado permanece ativa, impedindo registros inválidos independentemente do estado de substituição. Os três casos de teste foram aprovados sem ressalvas.
- 
-**RF-010 — Cronômetro de descanso com notificação**
- 
-O cronômetro foi implementado como componente isolado. A integração com o fluxo de registro de série é direta: ao acionar **Registrar série**, o timer é disparado automaticamente com a duração previamente configurada, controle de pausa e retomada sem perda de estado, opção de pular o descanso e feedback visual progressivo com mudança de cor e animação de pulso nos últimos segundos. Sete dos oito casos de teste foram aprovados sem ressalvas; o caso CT-RF010-07 foi aprovado com observação referente à limitação do som no ambiente de emulação.
+## RF-003 — Plano de treino
 
-**RF-011 — Tutorial de exercícios**
- 
-Os testes confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente com seus respectivos tutoriais visuais e instruções textuais. A navegação pela lista não apresentou falhas de carregamento, e as instruções demonstraram boa legibilidade e organização visual. Os três casos de teste foram aprovados.
- 
-**RF-013 — Gerenciamento do catálogo pelo administrador**
- 
-A funcionalidade de adição de exercícios ao catálogo pelo perfil de administrador foi validada com sucesso. O cadastro com preenchimento correto incluiu o novo exercício na listagem do catálogo, enquanto a tentativa com campos obrigatórios em branco gerou as mensagens de validação esperadas, impedindo o cadastro. Os dois casos de teste foram aprovados.
- 
-**RF-014 — Relatório administrativo**
- 
-A tela de relatórios exibiu corretamente as informações consolidadas ao ser acessada com perfil de administrador, apresentando o total de usuários cadastrados e o total de treinos registrados. O caso de teste foi aprovado.
- 
-**RF-015 — Lembrete de Registro de Peso**
- 
-A funcionalidade foi integrada de forma nativa utilizando a API de agendamento em segundo plano do dispositivo. O usuário consegue configurar o horário exato e selecionar a frequência de repetição por meio de um menu deslizante inferior customizado, oferecendo as opções "Apenas uma vez", "Dias da semana (Seg à Sex)" e "Diariamente". A interface gerencia inteligentemente a sobrescritura e o cancelamento de alarmes antigos no sistema operacional durante os fluxos de edição e exclusão de cards. Os testes em segundo plano validaram o recebimento correto das notificações na central do aparelho, acompanhadas de prioridade alta no banner flutuante, disparo de alerta sonoro e resposta física do motor de vibração da bateria. Todos os seis casos de teste foram aprovados com sucesso.
- 
-Como pontos fortes do conjunto, as telas apresentam navegação simples pela barra inferior, campos objetivos e organização visual coerente com a proposta do aplicativo. A integração entre plano de treino e registro de execução está funcional e persistida em banco de dados. A substituição de exercícios durante o treino e o cronômetro automático de descanso reduzem a fricção do uso real em academia, enquanto o sistema de lembretes personalizados garante o engajamento do aluno no controle antropométrico contínuo.
- 
-As principais pendências para as próximas iterações são o registro de testes das demais funcionalidades e a anexação das evidências formais dos testes, preferencialmente por meio de prints ou screencasts executados no emulador Android ou em dispositivo físico de testes, conforme solicitado no template de registro de testes.
+A funcionalidade permite ao usuário registrar e organizar o plano indicado pelo profissional de Educação Física, definindo exercícios, séries e repetições. Os dados do plano são persistidos no banco de dados e permanecem disponíveis após o recarregamento da aplicação. Durante os testes foi possível acessar a tela de plano de treino, editar informações gerais, adicionar exercícios, remover exercícios existentes e salvar o plano. Todos os cinco casos de teste foram aprovados.
+
+## RF-004 — Registro de treino
+
+A tela de Treino em Execução carrega automaticamente os planos cadastrados no banco de dados, integrando diretamente o plano de treino com o fluxo de execução dos exercícios. Os testes validaram o registro de séries com carga e repetições, o funcionamento dos botões rápidos de ajuste, a validação dos campos obrigatórios e a troca do exercício atual durante a execução do treino. Ao finalizar o registro, as informações são persistidas no histórico por meio do Firestore. Todos os cinco casos de teste foram aprovados.
+
+## RF-005 — Histórico de Treinos
+
+A funcionalidade de histórico de treinos foi validada quanto à exibição e organização dos registros realizados pelo usuário. Os testes confirmaram que o sistema apresenta corretamente os treinos executados, incluindo data, exercícios registrados e cargas utilizadas. Também foi verificada a ordenação cronológica dos registros, garantindo que os treinos mais recentes sejam exibidos primeiro. Os dois casos de teste foram aprovados, demonstrando que a funcionalidade atende aos requisitos de acompanhamento e consulta do histórico de treinos.
+
+## RF-006 — Catálogo de exercícios
+
+O catálogo exibiu corretamente os exercícios cadastrados, apresentando nome, grupo muscular e descrição básica. A navegação pela funcionalidade ocorreu sem falhas e as informações foram exibidas conforme esperado. O caso de teste executado foi aprovado, confirmando que a funcionalidade atende aos requisitos definidos.
+
+## RF-007 — Evolução de carga por exercício
+
+A tela Ver Progresso oferece ao usuário a capacidade de monitorar a evolução das cargas utilizadas em cada exercício ao longo do tempo. Durante os testes, o componente de seleção de exercícios respondeu de forma imediata, atualizando o gráfico correspondente sempre que um novo exercício era selecionado. O comportamento dinâmico foi validado sem falhas de renderização, permitindo uma análise visual eficiente da progressão de desempenho. O caso de teste foi aprovado.
+
+## RF-008 — Histórico de peso corporal
+
+A funcionalidade permite registrar o peso corporal do usuário e acompanhar sua evolução por meio de uma lista histórica. Os testes demonstraram que os valores inseridos são armazenados corretamente e exibidos de forma organizada na interface. A atualização da lista ocorreu imediatamente após cada registro, permitindo o acompanhamento contínuo da evolução física do usuário. O caso de teste foi aprovado.
+
+## RF-009 — Substituição de exercícios durante o treino
+
+A funcionalidade foi implementada diretamente no fluxo da tela de registro de treino. Os testes confirmaram que o usuário pode selecionar um exercício diferente durante a execução do treino sem interromper a sessão em andamento. A alteração atualiza imediatamente o exercício ativo, limpa os campos de carga e repetições e exibe uma confirmação visual da mudança realizada. Também foi validado o bloqueio de registros quando nenhum exercício está selecionado. Os três casos de teste foram aprovados.
+
+## RF-010 — Cronômetro de descanso com notificação
+
+O cronômetro de descanso foi integrado ao fluxo de registro de séries, sendo iniciado automaticamente após o registro de uma nova série ou manualmente pelo usuário. Foram validados os recursos de seleção de duração, abertura do modal de descanso, pausa, retomada, encerramento antecipado e alertas visuais nos segundos finais da contagem. Também foi confirmado o funcionamento da vibração e das notificações ao término do descanso. Todos os oito casos de teste foram aprovados. O caso CT-RF010-07 apresentou apenas uma observação relacionada à limitação da reprodução sonora em ambiente de emulação, sem impacto na validação da funcionalidade.
+
+## RF-011 — Tutorial de exercícios
+
+Os testes confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente com seus respectivos tutoriais visuais e instruções textuais. A navegação pela lista ocorreu sem falhas de carregamento, e as instruções apresentaram boa legibilidade e organização visual, permitindo a compreensão adequada da execução dos exercícios. Os três casos de teste foram aprovados.
+
+## RF-013 — Gerenciamento do catálogo pelo administrador
+
+A funcionalidade de adição de exercícios ao catálogo pelo perfil de administrador foi validada com sucesso. O cadastro com preenchimento correto incluiu o novo exercício na listagem do catálogo, enquanto as tentativas de cadastro com campos obrigatórios não preenchidos geraram as mensagens de validação esperadas, impedindo o salvamento das informações incompletas. Os dois casos de teste foram aprovados.
+
+## RF-014 — Relatório administrativo
+
+A tela de relatórios foi acessada utilizando um perfil de administrador. O sistema apresentou corretamente as informações consolidadas referentes ao total de usuários cadastrados e ao total de treinos registrados na aplicação. O caso de teste foi aprovado, demonstrando que a funcionalidade atende aos requisitos estabelecidos.
+
+## RF-015 — Lembretes de registro de peso
+
+A funcionalidade foi implementada utilizando os recursos nativos de agendamento de notificações do dispositivo. Os testes demonstraram que o usuário consegue criar lembretes personalizados, definir horários específicos, selecionar frequências de repetição, ativar ou desativar alarmes, editar configurações existentes e remover lembretes cadastrados. Também foi validado o recebimento de notificações em segundo plano, acompanhadas de vibração e alerta sonoro conforme configurado pelo sistema operacional. Todos os seis casos de teste foram aprovados com sucesso.
+
+Como pontos fortes do conjunto, as telas apresentam navegação simples por meio da barra inferior, organização visual consistente e integração adequada entre as funcionalidades. A persistência dos dados por meio do Firebase Cloud Firestore garante que as informações permaneçam disponíveis entre diferentes sessões de uso. Destacam-se ainda a integração entre plano de treino e registro de execução, o cronômetro automático de descanso, o monitoramento de evolução física e o sistema de lembretes personalizados.
+
+As principais pendências para as próximas iterações concentram-se na ampliação da cobertura dos testes, na inclusão das evidências formais pendentes e na realização de validações adicionais em dispositivos físicos distintos, garantindo maior confiabilidade e abrangência dos resultados obtidos.
