@@ -12,7 +12,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Foi acessada a tela de cadastro e os campos obrigatórios foram deixados em branco. Em seguida foi acionado o botão "Cadastrar".|
 | Resultado obtido | O cadastro foi realizado com sucesso e o usuário foi direcionado para a tela principal da aplicação. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF001-01](img/CT-RF001-01.jpeg)  |
 
 | **Caso de Teste** | CT-RF001-02 - Validar campos obrigatórios no cadastro |
 |:---:|:---|
@@ -20,7 +20,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O aplicativo VivaFit foi iniciado. Na tela inicial foi selecionada a opção "Criar conta". Foram preenchidos os campos de e-mail, senha e confirmação de senha, e em seguida foi acionado o botão "Cadastrar". |
 | Resultado obtido | O sistema exibiu mensagens de validação solicitando o preenchimento dos campos obrigatórios antes da conclusão do cadastro.. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF001-02](img/CT-RF001-02.jpeg)  |
 
 ---
 
@@ -30,9 +30,9 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 |:---:|:---|
 | Requisito Associado | RF-002 - O sistema deve permitir que o usuário administrador/educador físico faça login e logout da aplicação. |
 | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
-| Resultado obtido | | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". | |
+| Resultado obtido | | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF002-01](img/CT-RF002-01.jpeg)  |
 
 | **Caso de Teste** | CT-RF002-02 - Realizar logout |
 |:---:|:---|
@@ -40,7 +40,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com o usuário autenticado, foi acessado o card "Minha Conta" e selecionada a opção "Sair". |
 | Resultado obtido | A sessão foi encerrada e o sistema retornou para a tela de login.|
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF002-02](img/CT-RF002-02.jpeg)|
 
 ___
 
@@ -52,7 +52,7 @@ ___
 | Procedimento executado | O aplicativo foi iniciado no emulador Android. A partir da tela inicial, foi utilizada a navegação inferior para acessar a opção **Plano**. |
 | Resultado obtido | A tela **Plano de Treino** foi exibida corretamente, apresentando título, resumo do plano, dados do plano e lista de exercícios cadastrados. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da tela **Plano de Treino** no emulador. |
+| Registro de evidência | ![CT-RF003-01](img/CT-RF003-01.jpeg) |
 
 | **Caso de Teste** | **CT-RF003-02 - Registrar dados gerais do plano de treino** |
 |:---:|:---|
@@ -96,7 +96,7 @@ ___
 | Procedimento executado | O aplicativo foi iniciado no emulador Android. A partir da navegação inferior, foi selecionada a opção **Registro**. |
 | Resultado obtido | A tela **Treino em execução** foi exibida corretamente, apresentando exercício atual, campo de carga, campo de repetições, botões rápidos e lista de séries registradas. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da tela **Registro**. |
+| Registro de evidência | ![CT-RF004-01](img/CT-RF004-01.jpeg) |
 
 | **Caso de Teste** | **CT-RF004-02 - Registrar execução de série com carga e repetições** |
 |:---:|:---|
@@ -104,7 +104,7 @@ ___
 | Procedimento executado | Na tela **Treino em execução**, foram preenchidos os campos **Carga (kg)** e **Repetições**. Em seguida, foi acionado o botão **Registrar série**. |
 | Resultado obtido | A série foi adicionada à lista de séries registradas e a aplicação exibiu mensagem de confirmação. |
 | Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast registrando uma série. |
+| Registro de evidência | ![CT-RF004-02](img/CT-RF004-02.jpeg) |
 
 | **Caso de Teste** | **CT-RF004-03 - Utilizar botões rápidos de ajuste de carga e repetições** |
 |:---:|:---|
@@ -139,7 +139,7 @@ ___
 | Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
 | Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) |
 
 | **Caso de Teste** | CT-RF005-02 - Validar ordenação cronológica |
 |:---:|:---|
@@ -147,7 +147,7 @@ ___
 | Procedimento executado | Foram registrados treinos em datas distintas e posteriormente acessada a tela "Histórico". |
 | Resultado obtido | Os treinos foram exibidos em ordem cronológica, do mais recente para o mais antigo. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) |
 
 ---
 
@@ -159,15 +159,7 @@ ___
 | Procedimento executado | Após realizar login, foi acessada a tela "Catálogo de Exercícios".|
 | Resultado obtido | O sistema exibiu corretamente os exercícios contendo nome, grupo muscular e descrição básica. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
-
-| **Caso de Teste** | CT-RF006-02 - Pesquisar exercício |
-|:---:|:---|
-| Requisito Associado | RF-006 - O sistema deve apresentar catálogo de exercícios com nome, grupo muscular e descrição básica. |
-| Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
-| Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
-| Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF006-01](img/CT-RF006-01.jpeg)   |
 
 ### RF-007
 
@@ -330,7 +322,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | Foi realizado login como administrador. Em seguida foi acessada a área de gerenciamento de exercícios, preenchidos os dados de um novo exercício e acionada a opção de salvar. |
 | Resultado obtido | O exercício foi cadastrado com sucesso e passou a ser exibido no catálogo. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF013-01](img/CT-RF013-01.jpg)   |
 
 | **Caso de Teste** | CT-RF013-02 - Validar campos obrigatórios no cadastro de exercício |
 |:---:|:---|
@@ -338,7 +330,7 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 | Procedimento executado | Foi acessada a área de gerenciamento de exercícios e os campos obrigatórios foram deixados em branco antes de tentar salvar o cadastro. |
 | Resultado obtido | O sistema impediu o cadastro e apresentou mensagens de validação para os campos obrigatórios. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF013-02](img/CT-RF013-02.jpeg)   |
 
 ___
 
