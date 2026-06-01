@@ -42,7 +42,8 @@
           "photosPermission": "Usado para escolher foto de perfil da galeria.",
           "cameraPermission": "Usado para tirar foto de perfil."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ]
   }
 }
