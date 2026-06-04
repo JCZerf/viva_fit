@@ -134,12 +134,6 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Catálogo de Exercícios".|
 | **Critério de Êxito** | O sistema apresenta exercícios com nome, grupo muscular e descrição. |
 
-| **Caso de Teste** | CT-RF006-02 – Pesquisar exercício |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue localizar exercícios específicos. |
-| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Catálogo de Exercícios".<br>4. Informar o nome de um exercício na pesquisa.<br>5. Confirmar a busca.|
-| **Critério de Êxito** | O sistema retorna os exercícios compatíveis com a pesquisa. |
-
 ---
 
 ## RF-007 — Evolução de Carga
