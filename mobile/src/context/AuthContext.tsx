@@ -113,19 +113,19 @@ function mapFirebaseError(
   if (error instanceof FirebaseError) {
     switch (error.code) {
       case 'auth/email-already-in-use':
-        return 'Este email ja esta cadastrado.';
+        return 'Este email já esta cadastrado.';
       case 'auth/invalid-email':
-        return 'Informe um email valido.';
+        return 'Informe um email válido.';
       case 'auth/weak-password':
         return 'A senha precisa ter pelo menos 6 caracteres.';
       case 'auth/configuration-not-found':
-        return 'Nao foi possivel entrar agora. Tente novamente em alguns instantes.';
+        return 'Não foi possível entrar agora. Tente novamente em alguns instantes.';
       case 'auth/invalid-credential':
       case 'auth/user-not-found':
       case 'auth/wrong-password':
-        return 'Email ou senha invalidos.';
+        return 'Email ou senha inválidos.';
       case 'auth/requires-recent-login':
-        return 'Por seguranca, faca login novamente antes de alterar email ou senha.';
+        return 'Por segurança, faça login novamente antes de alterar email ou senha.';
       default:
         return error.message;
     }
@@ -216,7 +216,7 @@ export function AuthProvider({
 
     if (!remoteProfile) {
       throw new Error(
-        'Nao foi possivel carregar sua conta agora. Tente novamente.'
+        'Não foi possível carregar sua conta agora. Tente novamente.'
       );
     }
 
@@ -259,7 +259,7 @@ export function AuthProvider({
     if (!remoteProfile) {
       await firebaseSignOut(auth);
       throw new Error(
-        'Nao foi possivel carregar sua conta. Tente novamente.'
+        'Não foi possível carregar sua conta. Tente novamente.'
       );
     }
 
@@ -278,7 +278,7 @@ export function AuthProvider({
     ) {
       await firebaseSignOut(auth);
       throw new Error(
-        'Seu cadastro esta em analise pela nossa equipe de suporte.'
+        'Seu cadastro esta em análise pela nossa equipe de suporte.'
       );
     }
 

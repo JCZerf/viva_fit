@@ -60,7 +60,7 @@ export function DevNavBar({
   const allItems: NavItem[] = [
     {
       route: 'Home',
-      label: 'Inicio',
+      label: 'Início',
       activeIcon: 'home',
       inactiveIcon: 'home-outline',
       onPress: onGoHome,

@@ -61,7 +61,7 @@ export function SignInScreen({ navigation }: SignInScreenProps) {
       showAttentionModal(
         error instanceof Error
           ? error.message
-          : "Nao foi possivel realizar o login.",
+          : "Não foi possível realizar o login.",
       );
     }
   };
@@ -144,7 +144,7 @@ export function SignInScreen({ navigation }: SignInScreenProps) {
     <SafeAreaView style={styles.container}>
       <AppModal
         visible={isModalVisible}
-        title="Atencao"
+        title="Atenção"
         message={modalMessage}
         onClose={() => setIsModalVisible(false)}
       />
@@ -166,7 +166,7 @@ export function SignInScreen({ navigation }: SignInScreenProps) {
           <Text style={styles.tagline}>Treine. Evolua. Supere-se.</Text>
         </View>
 
-        <Text style={styles.subtitle}>Faca login para acessar sua conta.</Text>
+        <Text style={styles.subtitle}>Faça login para acessar sua conta.</Text>
 
         <View style={styles.formContainer}>
           <View style={styles.inputContainer}>

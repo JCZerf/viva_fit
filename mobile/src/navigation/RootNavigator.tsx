@@ -18,6 +18,7 @@ import { SignUpScreen } from "../screens/Auth/SignUpScreen";
 import { ExerciseCatalogScreen } from "../screens/ExerciseCatalog/ExerciseCatalogScreen";
 import { ExerciseTutorialScreen } from "../screens/ExerciseTutorial/ExerciseTutorialScreen";
 import { HomeScreen } from "../screens/Home/HomeScreen";
+import { AdminReportScreen } from "../screens/Professor/AdminReportScreen";
 import { EvaluationFormScreen } from "../screens/Professor/EvaluationFormScreen";
 import { ProfessorHistorySelectScreen } from "../screens/Professor/ProfessorHistorySelectScreen";
 import { ProfessorListScreen } from "../screens/Professor/ProfessorListScreen";
@@ -59,6 +60,8 @@ export type RootStackParamList = {
   EvaluationForm: { alunoUid: string; alunoNome: string };
   ProfessorHistorySelect: undefined;
   StudentWorkoutHistory: { alunoUid: string; alunoNome: string };
+  // Relatório
+  AdminReport: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -174,6 +177,10 @@ export function RootNavigator() {
                 component={ProfessorHistorySelectScreen}
               />
               <Stack.Screen
+                name="AdminReport"
+                component={AdminReportScreen}
+              />
+              <Stack.Screen
                 name="StudentWorkoutHistory"
                 component={StudentWorkoutHistoryScreen}
               />
@@ -185,8 +192,8 @@ export function RootNavigator() {
       <AppModal
         visible={Boolean(user) && shouldShowWelcomeModal}
         title="Bem-vindo ao VivaFit!"
-        message="Sua conta foi criada com sucesso. Agora voce ja pode organizar seus treinos e acompanhar sua evolucao."
-        buttonLabel="Comecar"
+        message="Sua conta foi criada com sucesso. Agora você já pode organizar seus treinos e acompanhar sua evolução."
+        buttonLabel="Começar"
         onClose={dismissWelcomeModal}
       />
     </>

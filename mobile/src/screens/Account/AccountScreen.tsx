@@ -170,7 +170,7 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
       showAttentionModal(
         error instanceof Error
           ? error.message
-          : "Nao foi possivel salvar a foto.",
+          : "Não foi possível salvar a foto.",
       );
     } finally {
       setIsUploadingPhoto(false);
@@ -186,7 +186,7 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
       showAttentionModal(
         error instanceof Error
           ? error.message
-          : "Nao foi possivel sair da conta.",
+          : "Não foi possível sair da conta.",
       );
     }
   };
@@ -209,14 +209,14 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
     <SafeAreaView style={styles.container}>
       <AppModal
         visible={isModalVisible}
-        title="Atencao"
+        title="Atenção"
         message={modalMessage}
         onClose={() => setIsModalVisible(false)}
       />
       <AppModal
         visible={isPhotoModalVisible}
         title="Foto de perfil"
-        message="Escolha uma opcao"
+        message="Escolha uma opção"
         onClose={() => setIsPhotoModalVisible(false)}
         actions={[
           {
@@ -378,7 +378,7 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
               <Ionicons name="create-outline" size={22} color={theme.primary} />
               <Text style={styles.actionTitle}>Editar perfil</Text>
               <Text style={styles.actionText}>
-                Abra a tela de edicao e atualize seus dados.
+                Abra a tela de edição e atualize seus dados.
               </Text>
             </TouchableOpacity>
 
@@ -394,7 +394,7 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
               />
               <Text style={styles.actionTitle}>Sair</Text>
               <Text style={styles.actionText}>
-                Encerrar a sessao neste dispositivo.
+                Encerrar a sessão neste dispositivo.
               </Text>
             </TouchableOpacity>
           </View>
