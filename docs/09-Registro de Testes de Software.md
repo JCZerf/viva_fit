@@ -337,11 +337,11 @@ ___
 ### RF-014
 | **Caso de Teste** | CT-RF014-01 - Visualizar relatório administrativo |
 |:---:|:---|
-| Requisito Associado | RF-014 - O sistema deve permitir visualizar relatório básico com total de usuários e treinos registrados. |
+| Requisito Associado | RF-014 - O sistema deve permitir ao administrador/educador físico visualizar relatório básico com número total de usuários cadastrados e treinos registrados |
 | Procedimento executado | Foi realizado login com perfil de administrador e acessada a tela "Relatórios". |
 | Resultado obtido | O sistema exibiu corretamente as informações consolidadas contendo o total de usuários cadastrados e o total de treinos registrados. |
 | Status | Aprovado |
-| Registro de evidência | **inserir link do print**  |
+| Registro de evidência | ![CT-RF014-01](img/CT-RF014-01.jpeg)  |
 
 ---
 
