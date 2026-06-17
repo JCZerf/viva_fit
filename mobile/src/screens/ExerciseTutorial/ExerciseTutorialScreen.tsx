@@ -46,6 +46,8 @@ export function ExerciseTutorialScreen({
 
         const loadedExercises = await listExercisesWithMuscles();
         setPlans(loadedPlans);
+        setPlans(loadedPlans);
+        console.log("PLANS:", loadedPlans);
         setExercises(loadedExercises);
         if (loadedPlans.length > 0) {
           setSelectedPlanId(loadedPlans[0].id);

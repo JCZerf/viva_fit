@@ -4,10 +4,27 @@ import {
   getDocs,
   query,
   where,
-} from 'firebase/firestore';
-import { getFirebaseFirestore } from './firebaseApp';
+  deleteDoc,
+  updateDoc,
+  doc,
+} from "firebase/firestore";
+import { getFirebaseFirestore } from "./firebaseApp";
 
 const db = () => getFirebaseFirestore();
+
+export async function updateTrainingPlan(
+  planId: string,
+  payload: {
+    name: string;
+    items: TrainingPlanItemFirebase[];
+  },
+) {
+  await updateDoc(doc(db(), "trainingPlans", planId), payload);
+}
+
+export async function deleteTrainingPlan(planId: string): Promise<void> {
+  await deleteDoc(doc(db(), "trainingPlans", planId));
+}
 
 export interface TrainingPlanItemFirebase {
   exercise_name: string;
@@ -34,7 +51,7 @@ export async function savePlanForStudent(payload: {
   trainerName: string;
   items: TrainingPlanItemFirebase[];
 }): Promise<string> {
-  const ref = await addDoc(collection(db(), 'trainingPlans'), {
+  const ref = await addDoc(collection(db(), "trainingPlans"), {
     ...payload,
     createdAt: new Date().toISOString(),
   });
@@ -45,14 +62,16 @@ export async function savePlanForStudent(payload: {
  * Aluno: lista TODOS os seus planos (de qualquer professor que aceitou).
  * Firestore rule garante que só o próprio aluno lê.
  */
-export async function listMyPlans(alunoUid: string): Promise<FirebaseTrainingPlan[]> {
+export async function listMyPlans(
+  alunoUid: string,
+): Promise<FirebaseTrainingPlan[]> {
   const q = query(
-    collection(db(), 'trainingPlans'),
-    where('alunoUid', '==', alunoUid)
+    collection(db(), "trainingPlans"),
+    where("alunoUid", "==", alunoUid),
   );
   const snap = await getDocs(q);
   return snap.docs
-    .map((d) => ({ id: d.id, ...d.data() } as FirebaseTrainingPlan))
+    .map((d) => ({ id: d.id, ...d.data() }) as FirebaseTrainingPlan)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
@@ -62,15 +81,15 @@ export async function listMyPlans(alunoUid: string): Promise<FirebaseTrainingPla
  */
 export async function listPlansForStudent(
   alunoUid: string,
-  professorUid: string
+  professorUid: string,
 ): Promise<FirebaseTrainingPlan[]> {
   const q = query(
-    collection(db(), 'trainingPlans'),
-    where('alunoUid', '==', alunoUid),
-    where('professorUid', '==', professorUid)
+    collection(db(), "trainingPlans"),
+    where("alunoUid", "==", alunoUid),
+    where("professorUid", "==", professorUid),
   );
   const snap = await getDocs(q);
   return snap.docs
-    .map((d) => ({ id: d.id, ...d.data() } as FirebaseTrainingPlan))
+    .map((d) => ({ id: d.id, ...d.data() }) as FirebaseTrainingPlan)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
