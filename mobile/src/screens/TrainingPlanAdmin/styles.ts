@@ -19,7 +19,10 @@ export function createTrainingPlanStyles(theme: AppTheme) {
       paddingBottom: spacing["4xl"],
     },
     header: {
+      flexDirection: "row",
+      alignItems: "flex-start",
       gap: spacing.sm,
+      paddingTop: 4,
     },
     kicker: {
       color: theme.primary,
@@ -261,6 +264,10 @@ export function createTrainingPlanStyles(theme: AppTheme) {
     half: {
       flex: 1,
       gap: spacing.xs,
+    },
+    backBtn: {
+      fontSize: 22,
+      color: theme.primary,
     },
   });
 }

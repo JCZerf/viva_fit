@@ -210,14 +210,19 @@ export function TrainingPlanScreenAdmin({
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
           <Text style={styles.title}>
             {alunoNome ? `Plano para ${alunoNome}` : "Plano de Treino"}
           </Text>
-          <Text style={styles.subtitle}>
-            Organize exercicios, series e repeticoes em uma ficha simples para
-            consultar durante o treino.
-          </Text>
         </View>
+
+        <Text style={styles.subtitle}>
+          Organize exercicios, series e repeticoes em uma ficha simples para
+          consultar durante o treino.
+        </Text>
 
         <View style={styles.summaryRow}>
           <View style={styles.summaryItem}>

@@ -1,15 +1,14 @@
-import { StyleSheet } from 'react-native';
-import { AppTheme } from '../../config/colors';
+import { StyleSheet } from "react-native";
+import { AppTheme } from "../../config/colors";
 
 export function createExerciseTutorialStyles(
   theme: AppTheme,
-  isDarkMode: boolean
+  isDarkMode: boolean,
 ) {
   return StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor:
-        theme.background,
+      backgroundColor: theme.background,
     },
     scroll: {
       flex: 1,
@@ -22,7 +21,7 @@ export function createExerciseTutorialStyles(
     title: {
       color: theme.text,
       fontSize: 34,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       marginTop: 12,
       letterSpacing: -1,
     },
@@ -36,8 +35,7 @@ export function createExerciseTutorialStyles(
       paddingVertical: 8,
     },
     planButton: {
-      backgroundColor:
-        theme.surface,
+      backgroundColor: theme.surface,
       borderWidth: 1,
       borderColor: theme.border,
       paddingHorizontal: 18,
@@ -45,13 +43,12 @@ export function createExerciseTutorialStyles(
       borderRadius: 999,
     },
     planButtonActive: {
-      backgroundColor:
-        theme.primary,
+      backgroundColor: theme.primary,
       borderColor: theme.primary,
     },
     planButtonText: {
       color: theme.text,
-      fontWeight: '600',
+      fontWeight: "600",
       fontSize: 14,
     },
     planButtonTextActive: {
@@ -59,23 +56,32 @@ export function createExerciseTutorialStyles(
     },
     emptyText: {
       color: theme.textSecondary,
-      textAlign: 'center',
+      textAlign: "center",
       marginTop: 40,
       fontSize: 15,
     },
     loadingContainer: {
       flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
     },
     footerNote: {
-      color: isDarkMode
-        ? '#71717A'
-        : theme.textTertiary,
+      color: isDarkMode ? "#71717A" : theme.textTertiary,
       fontSize: 12,
-      textAlign: 'center',
+      textAlign: "center",
       marginTop: 8,
       lineHeight: 18,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      marginBottom: 8,
+    },
+
+    backBtn: {
+      fontSize: 22,
+      color: theme.primary,
     },
   });
 }

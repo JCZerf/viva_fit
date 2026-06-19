@@ -35,19 +35,15 @@ export function AdminReportScreen({ navigation }: Props) {
       const db = getFirebaseFirestore();
 
       const usersSnapshot = await getDocs(
-        collection(db, getUserCollectionName())
+        collection(db, getUserCollectionName()),
       );
 
-      const workoutsSnapshot = await getDocs(
-        collection(db, "workoutSessions")
-      );
+      const workoutsSnapshot = await getDocs(collection(db, "workoutSessions"));
 
       setTotalUsers(usersSnapshot.size);
       setTotalWorkouts(workoutsSnapshot.size);
 
-      setLastUpdate(
-        new Date().toLocaleString("pt-BR")
-      );
+      setLastUpdate(new Date().toLocaleString("pt-BR"));
     } catch (error) {
       console.error("Erro ao carregar relatório:", error);
     } finally {
@@ -60,7 +56,7 @@ export function AdminReportScreen({ navigation }: Props) {
     useCallback(() => {
       setLoading(true);
       loadReport();
-    }, [])
+    }, []),
   );
 
   const handleRefresh = () => {
@@ -76,6 +72,17 @@ export function AdminReportScreen({ navigation }: Props) {
     content: {
       padding: 20,
       paddingBottom: 120,
+    },
+    header: {
+      flexDirection: "row" as const,
+      alignItems: "center" as const,
+      gap: 16,
+      marginBottom: 8,
+    },
+
+    backBtn: {
+      fontSize: 22,
+      color: theme.primary,
     },
     title: {
       fontSize: 24,
@@ -144,37 +151,32 @@ export function AdminReportScreen({ navigation }: Props) {
     <SafeAreaView style={styles.container}>
       <ScrollView
         refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={handleRefresh}
-          />
+          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
       >
         <View style={styles.content}>
-          <Text style={styles.title}>Relatório Geral</Text>
+          <View style={styles.header}>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <Text style={styles.backBtn}>←</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.title}>Relatório Geral</Text>
+          </View>
 
           <Text style={styles.subtitle}>
             Indicadores gerais do sistema VivaFit.
           </Text>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>
-              Usuários Cadastrados
-            </Text>
+            <Text style={styles.cardTitle}>Usuários Cadastrados</Text>
 
-            <Text style={styles.cardValue}>
-              {totalUsers}
-            </Text>
+            <Text style={styles.cardValue}>{totalUsers}</Text>
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>
-              Treinos Registrados
-            </Text>
+            <Text style={styles.cardTitle}>Treinos Registrados</Text>
 
-            <Text style={styles.cardValue}>
-              {totalWorkouts}
-            </Text>
+            <Text style={styles.cardValue}>{totalWorkouts}</Text>
           </View>
 
           <Text style={styles.updateText}>
@@ -185,9 +187,7 @@ export function AdminReportScreen({ navigation }: Props) {
             style={styles.refreshButton}
             onPress={handleRefresh}
           >
-            <Text style={styles.refreshButtonText}>
-              Atualizar Relatório
-            </Text>
+            <Text style={styles.refreshButtonText}>Atualizar Relatório</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

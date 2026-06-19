@@ -258,6 +258,13 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.headerTitle}>Minha Conta</Text>
+        </View>
         <LinearGradient
           colors={
             isDarkMode
@@ -268,7 +275,6 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
           end={{ x: 1, y: 1 }}
           style={styles.heroCard}
         >
-
           {/* Avatar tocável — abre câmera/galeria ao clicar */}
           <TouchableOpacity
             style={styles.avatarContainer}
@@ -284,11 +290,7 @@ export function AccountScreen({ navigation }: AccountScreenProps) {
               />
             ) : (
               <View style={styles.avatarPlaceholder}>
-                <Ionicons
-                  name="person"
-                  size={44}
-                  color={theme.textSecondary}
-                />
+                <Ionicons name="person" size={44} color={theme.textSecondary} />
               </View>
             )}
 
@@ -626,6 +628,23 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
       left: 20,
       right: 20,
       bottom: 20,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      marginBottom: 16,
+    },
+
+    backBtn: {
+      fontSize: 22,
+      color: theme.primary,
+    },
+
+    headerTitle: {
+      color: theme.text,
+      fontSize: typography.fontSize.xl,
+      fontWeight: "700",
     },
   });
 }

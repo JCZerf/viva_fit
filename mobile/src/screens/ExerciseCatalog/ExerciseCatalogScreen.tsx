@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Keyboard,
@@ -11,38 +11,40 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { DevNavBar, PrimaryButton } from '../../components';
-import { createExerciseCatalogStyles } from './styles';
-import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
-import { ExerciseDetailCard } from './components/ExerciseCatalogCard';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { DevNavBar, PrimaryButton } from "../../components";
+import { createExerciseCatalogStyles } from "./styles";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
+import { ExerciseDetailCard } from "./components/ExerciseCatalogCard";
 import {
   createExercise,
   deleteExercise,
   Exercise,
   listExercisesWithMuscles,
   updateExercise,
-} from '../../database/repositories/exerciseRepository';
+} from "../../database/repositories/exerciseRepository";
 
 interface ExerciseCatalogScreenProps {
   navigation: any;
 }
 
-export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps) {
+export function ExerciseCatalogScreen({
+  navigation,
+}: ExerciseCatalogScreenProps) {
   const { user } = useAuth();
   const { theme, isDarkMode } = useTheme();
   const styles = createExerciseCatalogStyles(theme, isDarkMode);
-  const isProfessor = user?.role === 'PROFESSOR';
+  const isProfessor = user?.role === "PROFESSOR";
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingExercise, setEditingExercise] = useState<Exercise | null>(null);
   const [isFormModalVisible, setIsFormModalVisible] = useState(false);
-  const [exerciseName, setExerciseName] = useState('');
-  const [exerciseDescription, setExerciseDescription] = useState('');
-  const [exerciseMuscles, setExerciseMuscles] = useState('');
+  const [exerciseName, setExerciseName] = useState("");
+  const [exerciseDescription, setExerciseDescription] = useState("");
+  const [exerciseMuscles, setExerciseMuscles] = useState("");
   const [saving, setSaving] = useState(false);
 
   const loadExercises = () => {
@@ -58,9 +60,9 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
 
   const handleAddExercise = () => {
     setEditingExercise(null);
-    setExerciseName('');
-    setExerciseDescription('');
-    setExerciseMuscles('');
+    setExerciseName("");
+    setExerciseDescription("");
+    setExerciseMuscles("");
     setIsFormModalVisible(true);
   };
 
@@ -68,7 +70,7 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
     setEditingExercise(exercise);
     setExerciseName(exercise.name);
     setExerciseDescription(exercise.description);
-    setExerciseMuscles(exercise.muscleGroups.join(', '));
+    setExerciseMuscles(exercise.muscleGroups.join(", "));
     setIsFormModalVisible(true);
   };
 
@@ -82,7 +84,7 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
     if (!exerciseName.trim() || !exerciseDescription.trim()) return;
 
     const muscles = exerciseMuscles
-      .split(',')
+      .split(",")
       .map((muscle) => muscle.trim())
       .filter(Boolean);
 
@@ -93,13 +95,13 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
           editingExercise.id,
           exerciseName.trim(),
           exerciseDescription.trim(),
-          muscles
+          muscles,
         );
       } else {
         await createExercise(
           exerciseName.trim(),
           exerciseDescription.trim(),
-          muscles
+          muscles,
         );
       }
 
@@ -122,13 +124,20 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Catálogo de Exercícios</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.title}>Catálogo de Exercícios</Text>
+        </View>
+
         <Text style={styles.subtitle}>
           Toque no card para expandir e ver os detalhes do exercício.
         </Text>
 
         {loading && (
-          <View style={{ paddingTop: 32, alignItems: 'center' }}>
+          <View style={{ paddingTop: 32, alignItems: "center" }}>
             <ActivityIndicator size="large" color={theme.primary} />
           </View>
         )}
@@ -163,14 +172,14 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
         onRequestClose={handleCloseModal}
       >
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
           style={{ flex: 1 }}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <View style={styles.overlay}>
               <View style={styles.sheet}>
                 <Text style={styles.modalTitle}>
-                  {editingExercise ? 'Editar Exercício' : 'Adicionar Exercício'}
+                  {editingExercise ? "Editar Exercício" : "Adicionar Exercício"}
                 </Text>
 
                 <Text style={styles.label}>Nome</Text>
@@ -216,7 +225,9 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
                     label="Salvar"
                     onPress={handleSave}
                     loading={saving}
-                    disabled={!exerciseName.trim() || !exerciseDescription.trim()}
+                    disabled={
+                      !exerciseName.trim() || !exerciseDescription.trim()
+                    }
                     style={{ flex: 1 }}
                   />
                 </View>
@@ -237,16 +248,14 @@ export function ExerciseCatalogScreen({ navigation }: ExerciseCatalogScreenProps
 
       <DevNavBar
         activeRoute="Home"
-        onGoHome={() => navigation.navigate('Home')}
+        onGoHome={() => navigation.navigate("Home")}
         onGoTrainingPlan={() =>
           navigation.navigate(
-            isProfessor
-              ? 'TrainingPlanAdmin'
-              : 'TrainingPlanUser'
+            isProfessor ? "TrainingPlanAdmin" : "TrainingPlanUser",
           )
         }
-        onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
-        onGoAccount={() => navigation.navigate('Account')}
+        onGoWorkoutLog={() => navigation.navigate("WorkoutLog")}
+        onGoAccount={() => navigation.navigate("Account")}
       />
     </SafeAreaView>
   );

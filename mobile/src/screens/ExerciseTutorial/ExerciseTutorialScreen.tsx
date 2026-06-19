@@ -84,7 +84,13 @@ export function ExerciseTutorialScreen({
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Guia de Exercícios</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.title}>Guia de Exercícios</Text>
+        </View>
         <Text style={styles.subtitle}>
           Selecione um plano para visualizar os exercícios.
         </Text>
