@@ -20,10 +20,9 @@ export function createExerciseTutorialStyles(
     },
     title: {
       color: theme.text,
-      fontSize: 34,
-      fontWeight: "bold",
-      marginTop: 12,
-      letterSpacing: -1,
+      fontSize: 24,
+      fontWeight: "700",
+      letterSpacing: 0,
     },
     subtitle: {
       color: theme.textSecondary,

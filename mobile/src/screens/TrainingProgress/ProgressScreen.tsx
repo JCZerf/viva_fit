@@ -435,7 +435,6 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
       color: theme.text,
       fontSize: 26,
       fontWeight: "bold",
-      marginBottom: 20,
       textAlign: "left",
       paddingLeft: 5,
     },

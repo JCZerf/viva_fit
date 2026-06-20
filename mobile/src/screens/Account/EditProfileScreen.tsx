@@ -335,6 +335,7 @@ function createStyles(theme: AppTheme) {
     backBtn: {
       fontSize: 22,
       color: theme.primary,
+      marginTop: -3,
     },
 
     headerTitle: {

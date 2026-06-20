@@ -639,6 +639,7 @@ function createStyles(theme: AppTheme, isDarkMode: boolean) {
     backBtn: {
       fontSize: 22,
       color: theme.primary,
+      marginTop: -3,
     },
 
     headerTitle: {

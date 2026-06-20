@@ -103,7 +103,11 @@ export function StudentDetailScreen({ navigation, route }: Props) {
       paddingVertical: 16,
       gap: 12,
     },
-    backBtn: { fontSize: 22, color: theme.primary },
+    backBtn: {
+      fontSize: 22,
+      color: theme.primary,
+      marginTop: -3,
+    },
     title: { fontSize: 20, fontWeight: "700", color: theme.text, flex: 1 },
     tabRow: {
       flexDirection: "row",
