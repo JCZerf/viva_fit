@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Switch, FlatList, Platform, Alert, Modal } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Switch, FlatList, Platform, Modal } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
@@ -39,6 +39,8 @@ export default function ReminderManagementScreen() {
   const [tempHours, setTempHours] = useState<number>(0);
   const [tempMinutes, setTempMinutes] = useState<number>(0);
   const [editingReminderId, setEditingReminderId] = useState<string | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
 
   // CARREGA OS LEMBRETES SALVOS LOGO NA INICIALIZAÇÃO DA TELA
   useEffect(() => {
@@ -122,7 +124,6 @@ export default function ReminderManagementScreen() {
     );
     setReminders(updatedReminders);
     
-    // ATUALIZA O DISCO LOCAL AO ALTERAR O SWITCH
     try {
       await AsyncStorage.setItem('@vivafit_reminders', JSON.stringify(updatedReminders));
     } catch (error) {
@@ -145,7 +146,6 @@ export default function ReminderManagementScreen() {
     const filteredReminders = reminders.filter((item) => item.id !== id);
     setReminders(filteredReminders);
     
-    // ATUALIZA O DISCO LOCAL AO EXCLUIR UM ALARME
     try {
       await AsyncStorage.setItem('@vivafit_reminders', JSON.stringify(filteredReminders));
     } catch (error) {
@@ -157,7 +157,7 @@ export default function ReminderManagementScreen() {
     setShowRepeatModal(false);
     if (!tempTime) return;
 
-    const baseRepeat: RepeatType = selectedOption.startsWith('Dias da semana') 
+    const baseRepeat: RepeatType = selectedOption.includes('Dias da semana') 
       ? 'Dias da semana' 
       : selectedOption as RepeatType;
 
@@ -180,7 +180,8 @@ export default function ReminderManagementScreen() {
 
       setTimeout(() => {
         const txt = baseRepeat === 'Dias da semana' ? displayLabel : baseRepeat;
-        Alert.alert("Sucesso", `Lembrete alterado para às ${tempTime} (${txt})!`);
+        setSuccessMessage(`Lembrete alterado para às ${tempTime} (${txt})!`);
+        setShowSuccessModal(true);
       }, 350);
 
     } else {
@@ -196,11 +197,11 @@ export default function ReminderManagementScreen() {
 
       setTimeout(() => {
         const txt = baseRepeat === 'Dias da semana' ? displayLabel : baseRepeat;
-        Alert.alert("Sucesso", `Lembrete configurado para às ${tempTime} (${txt})!`);
+        setSuccessMessage(`Lembrete configurado para às ${tempTime} (${txt})!`);
+        setShowSuccessModal(true);
       }, 350);
     }
 
-    // ATUALIZA O DISCO LOCAL AO CRIAR OU EDITAR UM ALARME
     try {
       await AsyncStorage.setItem('@vivafit_reminders', JSON.stringify(finalReminders));
     } catch (error) {
@@ -267,7 +268,8 @@ export default function ReminderManagementScreen() {
           value={date}
           mode="time"
           is24Hour={true}
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          display="spinner"
+          themeVariant="dark"
           onChange={(e, d) => {
             setShowTimePicker(false);
             if (d) {
@@ -279,6 +281,7 @@ export default function ReminderManagementScreen() {
         />
       )}
 
+      {/* MODAL DE REPETIÇÃO */}
       <Modal visible={showRepeatModal} transparent animationType="slide">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
@@ -288,6 +291,24 @@ export default function ReminderManagementScreen() {
                 <Text style={styles.modalOptionText}>{opt}</Text>
               </TouchableOpacity>
             ))}
+          </View>
+        </View>
+      </Modal>
+
+      {/* MODAL DE SUCESSO CUSTOMIZADO DO VIVAFIT */}
+      <Modal visible={showSuccessModal} transparent animationType="fade">
+        <View style={styles.successModalOverlay}>
+          <View style={styles.successModalContent}>
+            <Ionicons name="checkmark-circle-outline" size={60} color={theme.primary} style={{ marginBottom: 10 }} />
+            <Text style={styles.successModalTitle}>Sucesso</Text>
+            <Text style={styles.successModalMessage}>{successMessage}</Text>
+            
+            <TouchableOpacity 
+              style={styles.modalSuccessButton} 
+              onPress={() => setShowSuccessModal(false)}
+            >
+              <Text style={styles.modalSuccessButtonText}>OK</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </Modal>
@@ -334,6 +355,14 @@ function createStyles(theme: any, isDarkMode: boolean) {
     modalContent: { backgroundColor: theme.surface, padding: 25, borderTopLeftRadius: 20, borderTopRightRadius: 20 },
     modalTitle: { color: theme.text, fontSize: 18, fontWeight: 'bold', marginBottom: 15, textAlign: 'center' },
     modalOption: { paddingVertical: 15, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: theme.border },
-    modalOptionText: { color: theme.text, fontSize: 16 }
+    modalOptionText: { color: theme.text, fontSize: 16 },
+    
+    // ESTILOS DO ALERTA DE SUCESSO DO VIVAFIT
+    successModalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', alignItems: 'center' },
+    successModalContent: { backgroundColor: theme.surface, width: '80%', padding: 25, borderRadius: 22, alignItems: 'center', borderWidth: 1, borderColor: theme.border },
+    successModalTitle: { color: theme.primary, fontSize: 22, fontWeight: 'bold', marginBottom: 10 },
+    successModalMessage: { color: theme.text, fontSize: 15, textAlign: 'center', marginBottom: 20, lineHeight: 22 },
+    modalSuccessButton: { backgroundColor: theme.primary, width: '100%', paddingVertical: 14, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+    modalSuccessButtonText: { color: theme.textInverse, fontWeight: 'bold', fontSize: 16 }
   });
 }
