@@ -73,7 +73,13 @@ export default function ReminderManagementScreen() {
       if (codeType === 'Apenas uma vez') {
         const id = await Notifications.scheduleNotificationAsync({
           content,
-          trigger: { hour: hours, minute: minutes, repeats: false } as Notifications.CalendarTriggerInput,
+          // CORRIGIDO: Agora passamos o tipo explicitamente para o formato moderno do Expo
+          trigger: { 
+            type: SchedulableTriggerInputTypes.CALENDAR, 
+            hour: hours, 
+            minute: minutes, 
+            repeats: false 
+          },
         });
         ids.push(id);
       } else if (codeType === 'Diariamente') {
