@@ -27,10 +27,7 @@ export function StudentWorkoutHistoryScreen({ navigation, route }: Props) {
   const { alunoUid, alunoNome } = route.params;
   const { theme } = useTheme();
   const styles = createTrainingHistoryStyles(theme);
-  const localStyles = StyleSheet.create({
-    backBtn: { marginBottom: 8 },
-    backBtnText: { fontSize: 22, color: theme.primary },
-  });
+
   const [sessions, setSessions] = useState<WorkoutSession[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -52,13 +49,14 @@ export function StudentWorkoutHistoryScreen({ navigation, route }: Props) {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={localStyles.backBtn}
-        >
-          <Text style={localStyles.backBtnText}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.title}>Histórico de {alunoNome}</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.title}>Histórico de {alunoNome}</Text>
+        </View>
+
         <Text style={styles.subtitle}>
           Toque no card para expandir e ver os detalhes do treino.
         </Text>

@@ -184,8 +184,18 @@ export function WorkoutLogScreen({ navigation }: WorkoutLogScreenProps) {
             keyboardShouldPersistTaps="handled"
           >
             <View style={styles.header}>
-              <Text style={styles.kicker}>Registro rápido</Text>
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 12 }}
+              >
+                <TouchableOpacity onPress={() => navigation.goBack()}>
+                  <Text style={styles.backBtn}>←</Text>
+                </TouchableOpacity>
+
+                <Text style={styles.kicker}>Registro rápido</Text>
+              </View>
+
               <Text style={styles.title}>Treino em execução</Text>
+
               <Text style={styles.subtitle}>
                 Escolha um exercício do seu plano, informe carga e repetições e
                 registre cada série.

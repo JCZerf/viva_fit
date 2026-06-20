@@ -1,24 +1,30 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
   Text,
   View,
-} from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { DevNavBar } from '../../components';
-import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
-import { listMyPlans, FirebaseTrainingPlan } from '../../integrations/firebase/firebaseTrainingPlans';
-import { PlanHistoryCardUser } from './components/PlanHistoryCardUser';
-import { createTrainingPlanUserStyles } from './styles';
+  TouchableOpacity,
+} from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { DevNavBar } from "../../components";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
+import {
+  listMyPlans,
+  FirebaseTrainingPlan,
+} from "../../integrations/firebase/firebaseTrainingPlans";
+import { PlanHistoryCardUser } from "./components/PlanHistoryCardUser";
+import { createTrainingPlanUserStyles } from "./styles";
 
 interface TrainingPlanScreenUserProps {
   navigation: any;
 }
 
-export function TrainingPlanScreenUser({ navigation }: TrainingPlanScreenUserProps) {
+export function TrainingPlanScreenUser({
+  navigation,
+}: TrainingPlanScreenUserProps) {
   const { user } = useAuth();
   const { theme } = useTheme();
   const styles = createTrainingPlanUserStyles(theme);
@@ -33,12 +39,12 @@ export function TrainingPlanScreenUser({ navigation }: TrainingPlanScreenUserPro
       listMyPlans(user.uid)
         .then(setPlans)
         .finally(() => setLoading(false));
-    }, [user])
+    }, [user]),
   );
 
   const formatDate = (iso: string): string => {
     const date = new Date(iso);
-    return date.toLocaleDateString('pt-BR');
+    return date.toLocaleDateString("pt-BR");
   };
 
   return (
@@ -48,25 +54,35 @@ export function TrainingPlanScreenUser({ navigation }: TrainingPlanScreenUserPro
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Meu Plano</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.title}>Meu Plano</Text>
+        </View>
+
         <Text style={styles.subtitle}>
-          Planos criados pelo seu professor. Toque para expandir e ver os exercícios.
+          Planos criados pelo seu professor. Toque para expandir e ver os
+          exercícios.
         </Text>
 
         {loading && (
-          <View style={{ paddingTop: 32, alignItems: 'center' }}>
+          <View style={{ paddingTop: 32, alignItems: "center" }}>
             <ActivityIndicator size="large" color={theme.primary} />
           </View>
         )}
 
         {!loading && plans.length === 0 && (
-          <Text style={styles.subtitle}>Nenhum plano disponível no momento.</Text>
+          <Text style={styles.subtitle}>
+            Nenhum plano disponível no momento.
+          </Text>
         )}
 
         {plans.map((plan) => (
           <PlanHistoryCardUser
             key={plan.id}
-            title={`${plan.name}${plan.trainerName ? ` · ${plan.trainerName}` : ''}`}
+            title={`${plan.name}${plan.trainerName ? ` · ${plan.trainerName}` : ""}`}
             createdAt={formatDate(plan.createdAt)}
             exercises={plan.items.map((item, idx) => ({
               id: `${plan.id}-${idx}`,
@@ -79,16 +95,16 @@ export function TrainingPlanScreenUser({ navigation }: TrainingPlanScreenUserPro
 
       <DevNavBar
         activeRoute="TrainingPlan"
-        onGoHome={() => navigation.navigate('Home')}
+        onGoHome={() => navigation.navigate("Home")}
         onGoTrainingPlan={() =>
           navigation.navigate(
-            user?.role === 'ADMIN' || user?.role === 'PROFESSOR'
-              ? 'TrainingPlanAdmin'
-              : 'TrainingPlanUser'
+            user?.role === "ADMIN" || user?.role === "PROFESSOR"
+              ? "TrainingPlanAdmin"
+              : "TrainingPlanUser",
           )
         }
-        onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
-        onGoAccount={() => navigation.navigate('Account')}
+        onGoWorkoutLog={() => navigation.navigate("WorkoutLog")}
+        onGoAccount={() => navigation.navigate("Account")}
       />
     </SafeAreaView>
   );

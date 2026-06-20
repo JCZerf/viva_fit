@@ -1,24 +1,30 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
   Text,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { DevNavBar } from '../../components';
-import { createTrainingHistoryStyles } from './styles';
-import { WorkoutHistoryCard } from './components/WorkoutHistoryCardUser';
-import { listWorkoutHistory, WorkoutSession } from '../../database/repositories/workoutRepository';
-import { useFocusEffect } from '@react-navigation/native';
-import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
+  TouchableOpacity,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { DevNavBar } from "../../components";
+import { createTrainingHistoryStyles } from "./styles";
+import { WorkoutHistoryCard } from "./components/WorkoutHistoryCardUser";
+import {
+  listWorkoutHistory,
+  WorkoutSession,
+} from "../../database/repositories/workoutRepository";
+import { useFocusEffect } from "@react-navigation/native";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 
 interface TrainingHistoryScreenProps {
   navigation: any;
 }
 
-export function TrainingHistoryScreen({ navigation }: TrainingHistoryScreenProps) {
+export function TrainingHistoryScreen({
+  navigation,
+}: TrainingHistoryScreenProps) {
   const { user } = useAuth();
   const { theme } = useTheme();
   const styles = createTrainingHistoryStyles(theme);
@@ -39,13 +45,13 @@ export function TrainingHistoryScreen({ navigation }: TrainingHistoryScreenProps
       listWorkoutHistory(user.uid)
         .then(setSessions)
         .finally(() => setLoading(false));
-    }, [user])
+    }, [user]),
   );
 
   // Formata ISO string para dd/mm/yyyy legível.
   const formatDate = (iso: string): string => {
     const date = new Date(iso);
-    return date.toLocaleDateString('pt-BR');
+    return date.toLocaleDateString("pt-BR");
   };
 
   return (
@@ -55,13 +61,19 @@ export function TrainingHistoryScreen({ navigation }: TrainingHistoryScreenProps
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Histórico de Treinos</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.title}>Histórico de Treinos</Text>
+        </View>
         <Text style={styles.subtitle}>
           Toque no card para expandir e ver os detalhes do treino salvo.
         </Text>
 
         {loading && (
-          <View style={{ paddingTop: 32, alignItems: 'center' }}>
+          <View style={{ paddingTop: 32, alignItems: "center" }}>
             <ActivityIndicator size="large" color={theme.primary} />
           </View>
         )}
@@ -86,20 +98,20 @@ export function TrainingHistoryScreen({ navigation }: TrainingHistoryScreenProps
 
       <DevNavBar
         activeRoute="Home"
-        onGoHome={() => navigation.navigate('Home')}
+        onGoHome={() => navigation.navigate("Home")}
         onGoTrainingPlan={() =>
           navigation.navigate(
-            user?.perfil === 'ADMIN'
-              ? 'TrainingPlanAdmin'
-              : 'TrainingPlanUser'
+            user?.perfil === "ADMIN" ? "TrainingPlanAdmin" : "TrainingPlanUser",
           )
         }
-        onGoWorkoutLog={() => navigation.navigate('WorkoutLog')}
-        onGoAccount={() => navigation.navigate('Account')}
+        onGoWorkoutLog={() => navigation.navigate("WorkoutLog")}
+        onGoAccount={() => navigation.navigate("Account")}
       />
     </SafeAreaView>
   );
 }
 
-{/*Navegação com SafeAreaView para garantir que as 
-  telas respeitem a area do topo do dispositivo.*/}
+{
+  /*Navegação com SafeAreaView para garantir que as 
+  telas respeitem a area do topo do dispositivo.*/
+}

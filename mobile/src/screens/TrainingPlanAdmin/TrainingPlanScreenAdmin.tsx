@@ -23,12 +23,21 @@ import {
   Exercise,
   listExercisesWithMuscles,
 } from "../../database/repositories/exerciseRepository";
-import { savePlanForStudent } from "../../integrations/firebase/firebaseTrainingPlans";
+import {
+  savePlanForStudent,
+  updateTrainingPlan,
+} from "../../integrations/firebase/firebaseTrainingPlans";
 import { createTrainingPlanStyles } from "./styles";
 
 interface TrainingPlanScreenProps {
   navigation: any;
-  route?: { params?: { alunoUid?: string; alunoNome?: string } };
+  route?: {
+    params?: {
+      alunoUid?: string;
+      alunoNome?: string;
+      editingPlan?: any;
+    };
+  };
 }
 
 interface ExerciseItem {
@@ -49,6 +58,7 @@ export function TrainingPlanScreenAdmin({
   const alunoUid = route?.params?.alunoUid;
   const alunoNome = route?.params?.alunoNome;
 
+  const editingPlan = route?.params?.editingPlan;
   const [planName, setPlanName] = useState("Treino A - Superiores");
   const [trainerName, setTrainerName] = useState("");
   const [exercises, setExercises] = useState<ExerciseItem[]>([]);
@@ -86,6 +96,21 @@ export function TrainingPlanScreenAdmin({
       .then(setCatalogExercises)
       .finally(() => setCatalogLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (!editingPlan) return;
+
+    setPlanName(editingPlan.name);
+
+    setExercises(
+      editingPlan.items.map((item: any, index: number) => ({
+        id: String(index),
+        name: item.exercise_name,
+        sets: String(item.sets),
+        reps: String(item.reps),
+      })),
+    );
+  }, [editingPlan]);
 
   const handleExerciseChange = (
     id: string,
@@ -143,13 +168,20 @@ export function TrainingPlanScreenAdmin({
         order_index: index,
       }));
 
-      await savePlanForStudent({
-        alunoUid,
-        professorUid: user.uid,
-        name: planName,
-        trainerName,
-        items,
-      });
+      if (editingPlan) {
+        await updateTrainingPlan(editingPlan.id, {
+          name: planName,
+          items,
+        });
+      } else {
+        await savePlanForStudent({
+          alunoUid,
+          professorUid: user.uid,
+          name: planName,
+          trainerName,
+          items,
+        });
+      }
 
       showModal(
         "Plano salvo",
@@ -178,14 +210,19 @@ export function TrainingPlanScreenAdmin({
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backBtn}>←</Text>
+          </TouchableOpacity>
+
           <Text style={styles.title}>
             {alunoNome ? `Plano para ${alunoNome}` : "Plano de Treino"}
           </Text>
-          <Text style={styles.subtitle}>
-            Organize exercicios, series e repeticoes em uma ficha simples para
-            consultar durante o treino.
-          </Text>
         </View>
+
+        <Text style={styles.subtitle}>
+          Organize exercicios, series e repeticoes em uma ficha simples para
+          consultar durante o treino.
+        </Text>
 
         <View style={styles.summaryRow}>
           <View style={styles.summaryItem}>
