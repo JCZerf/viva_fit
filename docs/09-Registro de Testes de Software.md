@@ -12,7 +12,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Foi acessada a tela de cadastro e os campos obrigatórios foram deixados em branco. Em seguida foi acionado o botão "Cadastrar".|
 | Resultado obtido | O cadastro foi realizado com sucesso e o usuário foi direcionado para a tela principal da aplicação. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF001-01](img/CT-RF001-01.jpeg)  |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF001-01" src="img/CT-RF001-01.jpeg" />  | 
 
 | **Caso de Teste** | CT-RF001-02 - Validar campos obrigatórios no cadastro |
 |:---:|:---|
@@ -20,7 +20,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O aplicativo VivaFit foi iniciado. Na tela inicial foi selecionada a opção "Criar conta". Foram preenchidos os campos de e-mail, senha e confirmação de senha, e em seguida foi acionado o botão "Cadastrar". |
 | Resultado obtido | O sistema exibiu mensagens de validação solicitando o preenchimento dos campos obrigatórios antes da conclusão do cadastro.. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF001-02](img/CT-RF001-02.jpeg)  |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF001-02" src="img/CT-RF001-02.jpeg" />  | 
 
 ---
 
@@ -32,7 +32,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
 | Resultado obtido | | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF002-01](img/CT-RF002-01.jpeg)  |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF002-01" src="img/CT-RF002-01.jpeg" /> | 
 
 | **Caso de Teste** | CT-RF002-02 - Realizar logout |
 |:---:|:---|
@@ -40,7 +40,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com o usuário autenticado, foi acessado o card "Minha Conta" e selecionada a opção "Sair". |
 | Resultado obtido | A sessão foi encerrada e o sistema retornou para a tela de login.|
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF002-02](img/CT-RF002-02.jpeg)|
+| Registro de evidência | <img width="300" height="666" alt="CT-RF002-02" src="img/CT-RF002-02.jpeg" /> | 
 
 ___
 
@@ -52,7 +52,7 @@ ___
 | Procedimento executado | O aplicativo foi iniciado no emulador Android. A partir da tela inicial, foi utilizada a navegação inferior para acessar a opção **Plano**. |
 | Resultado obtido | A tela **Plano de Treino** foi exibida corretamente, apresentando título, resumo do plano, dados do plano e lista de exercícios cadastrados. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF003-01](img/CT-RF003-01.jpeg) |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF003-01" src="img/CT-RF003-01.jpeg" /> | 
 
 | **Caso de Teste** | **CT-RF003-02 - Registrar dados gerais do plano de treino** |
 |:---:|:---|
@@ -139,7 +139,7 @@ ___
 | Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
 | Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) |
+| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) | 
 
 | **Caso de Teste** | CT-RF005-02 - Validar ordenação cronológica |
 |:---:|:---|
@@ -159,7 +159,7 @@ ___
 | Procedimento executado | Após realizar login, foi acessada a tela "Catálogo de Exercícios".|
 | Resultado obtido | O sistema exibiu corretamente os exercícios contendo nome, grupo muscular e descrição básica. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF006-01](img/CT-RF006-01.jpeg)   |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF006-01" src="img/CT-RF006-01.jpeg" />   | 
 
 ### RF-007
 
