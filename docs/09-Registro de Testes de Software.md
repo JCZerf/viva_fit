@@ -323,7 +323,11 @@ Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de
 
 ### Registro de Evidência (RF-012)
 
-*Inserir GIF ou captura de tela da duplicação do plano.*
+
+
+https://github.com/user-attachments/assets/4fa03727-bb0c-4a22-b997-d62a3391b1b3
+
+
 
 ### Resultado dos Testes
 
