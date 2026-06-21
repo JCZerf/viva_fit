@@ -139,7 +139,7 @@ ___
 | Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
 | Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) | 
+| Registro de evidência | <img width="300" height="666" alt="CT-RF006-02" src="img/CT-RF006-02.jpg" /> | 
 
 | **Caso de Teste** | CT-RF005-02 - Validar ordenação cronológica |
 |:---:|:---|
@@ -147,7 +147,7 @@ ___
 | Procedimento executado | Foram registrados treinos em datas distintas e posteriormente acessada a tela "Histórico". |
 | Resultado obtido | Os treinos foram exibidos em ordem cronológica, do mais recente para o mais antigo. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF006-02" src="img/CT-RF006-02.jpg" /> | 
 
 ---
 
@@ -159,7 +159,7 @@ ___
 | Procedimento executado | Após realizar login, foi acessada a tela "Catálogo de Exercícios".|
 | Resultado obtido | O sistema exibiu corretamente os exercícios contendo nome, grupo muscular e descrição básica. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF006-01" src="img/CT-RF006-01.jpeg" />   | 
+| Registro de evidência | <img width="300" height="666" alt="CT-RF006-01" src="img/CT-RF006-01.jpeg" />  | 
 
 ### RF-007
 
