@@ -318,7 +318,7 @@ https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 | Procedimento executado | Foi realizado login como administrador. Em seguida foi acessada a área de gerenciamento de exercícios, preenchidos os dados de um novo exercício e acionada a opção de salvar. |
 | Resultado obtido | O exercício foi cadastrado com sucesso e passou a ser exibido no catálogo. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF013-01](img/CT-RF013-01.jpg)   |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF013-01" src="img/CT-RF013-01.jpg" />   | 
 
 | **Caso de Teste** | CT-RF013-02 - Validar campos obrigatórios no cadastro de exercício |
 |:---:|:---|
@@ -326,7 +326,7 @@ https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 | Procedimento executado | Foi acessada a área de gerenciamento de exercícios e os campos obrigatórios foram deixados em branco antes de tentar salvar o cadastro. |
 | Resultado obtido | O sistema impediu o cadastro e apresentou mensagens de validação para os campos obrigatórios. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF013-02](img/CT-RF013-02.jpeg)   |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF013-02" src="img/CT-RF013-02.jpeg" />   | 
 
 ___
 
@@ -337,7 +337,7 @@ ___
 | Procedimento executado | Foi realizado login com perfil de administrador e acessada a tela "Relatórios". |
 | Resultado obtido | O sistema exibiu corretamente as informações consolidadas contendo o total de usuários cadastrados e o total de treinos registrados. |
 | Status | Aprovado |
-| Registro de evidência | ![CT-RF014-01](img/CT-RF014-01.jpeg)  |
+| Registro de evidência | <img width="300" height="666" alt="CT-RF014-01" src="img/CT-RF014-01.jpeg" />  | 
 
 ---
 
