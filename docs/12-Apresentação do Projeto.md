@@ -1,29 +1,27 @@
 # Apresentação
 
-<span style="color:red">Pré-requisitos: Todos os demais artefatos</span>
-
-Conjunto de slides em um arquivo PowerPoint ou PDF com a apresentação do projeto contemplando todos os itens trabalhados nos demais artefatos.
+O Viva Fit é uma aplicação mobile voltada para a promoção da saúde, bem-estar e qualidade de vida dos usuários. A solução foi idealizada para oferecer recursos que incentivem hábitos saudáveis, acompanhamento de atividades físicas e acesso facilitado a informações relacionadas à saúde. Esta apresentação reúne todas as etapas do projeto, contemplando os artefatos desenvolvidos, as decisões tomadas pela equipe e os requisitos atendidos ao longo do processo.
 
 ## Título do Projeto
 
-Nome e marca do projeto
+Viva Fit é o nome da aplicação desenvolvida pelo grupo, representando a proposta de incentivar uma vida mais ativa, equilibrada e saudável. A marca foi criada para transmitir motivação, bem-estar e proximidade com os usuários, reforçando o propósito da solução de promover hábitos saudáveis por meio da tecnologia.
 
-## Identidade Visual (Marca, Design)
+## Identidade Visual
 
-O grupo deve ter o cuidado em utilizar figuras, imagens, e cores dentro do contexto da solução proposta, de forma a manter a temática do problema.
+![IDV - VivaFit](img/IDVVivaFit.jpg)
 
-> **Links Úteis**:
-> - [10 dicas de design para slides](https://rockcontent.com/blog/design-para-slides/)
-> - [7 dicas de design para criar apresentações de PowerPoint incríveis e eficientes](https://www.shutterstock.com/pt/blog/7-dicas-de-design-para-criar-apresentacoes-de-powerpoint-incriveis-e-eficientes)
-> - [Especialista do TED dá 10 dicas para criar slides eficazes e bonitos](https://soap.com.br/blog/especialista-do-ted-da-10-dicas-para-criar-slides-eficazes-e-bonitos)
+A identidade visual do Viva Fit foi desenvolvida para representar os conceitos de saúde, movimento, bem-estar e qualidade de vida. O logotipo utiliza formas orgânicas e fluidas que remetem à figura humana em movimento, simbolizando energia, equilíbrio e evolução constante na busca por hábitos mais saudáveis.
 
-## Conjunto de Slides (Estrutura)
+A paleta de cores foi cuidadosamente escolhida para transmitir sensações positivas e alinhadas à proposta da aplicação. Os tons de verde (#0BF96B, #A2FD86 e #A3FD12) representam saúde, vitalidade, crescimento e conexão com um estilo de vida saudável. O amarelo (#FFEC06) adiciona dinamismo, motivação e entusiasmo, incentivando a prática de atividades físicas e o alcance de objetivos pessoais. Já as cores preto (#000000) e branco (#FFFFFF) garantem contraste, modernidade e legibilidade, proporcionando uma experiência visual agradável e acessível.
+
+A tipografia Futura 100 foi selecionada por suas características modernas, limpas e de fácil leitura, reforçando a proposta tecnológica e inovadora da aplicação. Sua utilização contribui para uma comunicação clara e objetiva em todas as interfaces do sistema.
+
+Além disso, a aplicação foi projetada para oferecer suporte aos modos claro e escuro, permitindo que cada usuário personalize a interface de acordo com suas preferências e necessidades de acessibilidade. Essa flexibilidade proporciona maior conforto visual em diferentes ambientes de uso, além de contribuir para uma experiência mais agradável e personalizada. A combinação entre os elementos gráficos, a tipografia e a paleta de cores fortalece a identidade da marca, tornando o Viva Fit uma solução visualmente atrativa, moderna e alinhada ao seu propósito de incentivar uma vida mais ativa, saudável e equilibrada.
+
+## Conjunto de Slides 
 
 O grupo deve distribuir de forma coerente o conteúdo a ser apresentado, dentro do tempo determinado. Importante ressaltar a importância da descrição clara de todo o andamento do projeto, insumos gerados e requisitos atendidos.
 
-Video de Apresentação do App: http://bit.ly/44mDFTP
- 
-> **Links Úteis**:
-> - [A regra 10-20-30 para apresentações de sucesso](https://revistapegn.globo.com/Noticias/noticia/2014/07/regra-10-20-30-para-apresentacoes-de-sucesso.html)
-> - [Top Tips for Effective Presentations](https://www.skillsyouneed.com/present/presentation-tips.html)
-> - [How to make a great presentation](https://www.ted.com/playlists/574/how_to_make_a_great_presentation)
+Vídeo de Apresentação do Projeto:
+Vídeo de Apresentação do App: http://bit.ly/44mDFTP
+
