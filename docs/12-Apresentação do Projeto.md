@@ -1,21 +1,17 @@
 # Apresentação
 
-<span style="color:red">Pré-requisitos: Todos os demais artefatos</span>
+O Viva Fit é uma aplicação mobile voltada para a promoção da saúde, bem-estar e qualidade de vida dos usuários. A solução foi idealizada para oferecer recursos que incentivem hábitos saudáveis, acompanhamento de atividades físicas e acesso facilitado a informações relacionadas à saúde. Esta apresentação reúne todas as etapas do projeto, contemplando os artefatos desenvolvidos, as decisões tomadas pela equipe e os requisitos atendidos ao longo do processo.
 
-Conjunto de slides em um arquivo PowerPoint ou PDF com a apresentação do projeto contemplando todos os itens trabalhados nos demais artefatos.
 
 ## Título do Projeto
 
-Nome e marca do projeto
+Viva Fit é o nome da aplicação desenvolvida pelo grupo, representando a proposta de incentivar uma vida mais ativa, equilibrada e saudável. A marca foi criada para transmitir motivação, bem-estar e proximidade com os usuários, reforçando o propósito da solução de promover hábitos saudáveis por meio da tecnologia.
 
-## Identidade Visual (Marca, Design)
+## Identidade Visual
 
-O grupo deve ter o cuidado em utilizar figuras, imagens, e cores dentro do contexto da solução proposta, de forma a manter a temática do problema.
+A identidade visual do Viva Fit foi desenvolvida com foco em transmitir saúde, energia e qualidade de vida. A escolha das cores, elementos gráficos e tipografia busca criar uma experiência moderna, agradável e intuitiva para o usuário.
 
-> **Links Úteis**:
-> - [10 dicas de design para slides](https://rockcontent.com/blog/design-para-slides/)
-> - [7 dicas de design para criar apresentações de PowerPoint incríveis e eficientes](https://www.shutterstock.com/pt/blog/7-dicas-de-design-para-criar-apresentacoes-de-powerpoint-incriveis-e-eficientes)
-> - [Especialista do TED dá 10 dicas para criar slides eficazes e bonitos](https://soap.com.br/blog/especialista-do-ted-da-10-dicas-para-criar-slides-eficazes-e-bonitos)
+Todo o design foi planejado para manter a coerência com a proposta da aplicação, fortalecendo a comunicação visual e a temática do projeto.
 
 ## Conjunto de Slides (Estrutura)
 
