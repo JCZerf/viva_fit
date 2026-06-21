@@ -255,6 +255,12 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Guia de Exercícios".<br>4. Selecionar um exercício.<br>5. Retornar à lista. <br> 6. Selecionar outro exercício. |
 | **Critério de Êxito** | O sistema exibe corretamente o tutorial correspondente ao exercício selecionado. |
 
+| **Caso de Teste** | CT-RF011-03 – Verificar legibilidade das instruções |
+|:---:|:---|
+| **Objetivo** | Verificar se as instruções apresentadas para os exercícios possuem boa legibilidade e organização visual. |
+| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela "Guia de Exercícios".<br>4. Selecionar um plano de treino disponível.<br>5. Ler as instruções exibidas nos exercícios apresentados. |
+| **Critério de Êxito** | As instruções são exibidas de forma clara, organizada e legível para o usuário. |
+
 ---
 ## RF-012 — Duplicar Plano de Treino
 **Requisito:** O sistema deve permitir duplicar um plano de treino existente para criar variações.
