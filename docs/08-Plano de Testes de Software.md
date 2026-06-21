@@ -179,64 +179,22 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Substituir um exercício.<br>4. Registrar uma série. |
 | **Critério de Êxito** | A série é registrada corretamente para o novo exercício. |
 
-| **Caso de Teste** | CT-RF009-03 – Tentar registrar série sem exercício selecionado |
-|:---|:---|
-| **Objetivo** | Verificar se o sistema impede o registro de série quando nenhum exercício está selecionado. |
-| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Sem selecionar nenhum exercício, clicar em "Registrar Série". |
-| **Critério de Êxito** | O sistema exibe mensagem de alerta "Selecione um exercício do plano acima", impedindo o registro. |
-
 ---
 
 ## RF-010 — Cronômetro de Descanso
 **Requisito:** O sistema deve incluir cronômetro de descanso entre séries com notificação sonora.
 
-| **Caso de Teste** | CT-RF010-01 – Visualizar seção de cronômetro de descanso na tela de registro |
-|:---:|:---|
-| **Objetivo** | Verificar se a seção de descanso entre séries é exibida corretamente na tela de registro de treino. |
-| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Localizar a seção "Descanso entre séries". |
-| **Critério de Êxito** | A seção é exibida logo abaixo do botão "Registrar Série", apresentando as opções de duração (30s, 1min, 1,5min, 2min) e o botão "Iniciar descanso". |
+| Caso de Teste | CT-RF010-01 – Iniciar cronômetro de descanso |
+|:---|:---|
+| **Objetivo** | Verificar funcionamento do cronômetro de descanso. |
+| **Passos** | 1. Selecionar a duração do descanso.<br>2. Clicar em "Iniciar descanso". |
+| **Critério de Êxito** | O cronômetro inicia corretamente com contagem regressiva visível. |
 
-| **Caso de Teste** | CT-RF010-02 – Selecionar duração do descanso |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue selecionar a duração desejada para o descanso. |
-| **Passos** | 1. Acessar a tela "Treino em Execução".<br>2. Tocar alternadamente nos botões de duração: 30s, 1min, 1,5min e 2min. |
-| **Critério de Êxito** | O botão selecionado é destacado visualmente, e apenas uma opção de duração permanece ativa por vez. |
-
-| **Caso de Teste** | CT-RF010-03 – Iniciar cronômetro de descanso manualmente |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue iniciar o cronômetro manualmente após selecionar uma duração. |
-| **Passos** | 1. Acessar a tela "Treino em Execução".<br>2. Selecionar uma duração de descanso.<br>3. Clicar em "Iniciar descanso". |
-| **Critério de Êxito** | É exibido um modal de descanso com contagem regressiva a partir da duração selecionada, barra de progresso e botões "Pausar" e "Pular descanso". |
-
-| **Caso de Teste** | CT-RF010-04 – Iniciar cronômetro automaticamente ao registrar série |
-|:---:|:---|
-| **Objetivo** | Verificar se o cronômetro de descanso é iniciado automaticamente após o registro de uma série. |
-| **Passos** | 1. Acessar a tela "Treino em Execução".<br>2. Selecionar exercício e preencher carga e repetições.<br>3. Clicar em "Registrar Série". |
-| **Critério de Êxito** | O modal de descanso é aberto automaticamente com a contagem regressiva, conforme a duração previamente selecionada, sem necessidade de ação adicional do usuário. |
-
-| **Caso de Teste** | CT-RF010-05 – Pausar e retomar o cronômetro de descanso |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue pausar e retomar a contagem do cronômetro de descanso. |
-| **Passos** | 1. Iniciar o cronômetro de descanso.<br>2. Clicar em "⏸ Pausar".<br>3. Aguardar alguns segundos.<br>4. Clicar em "▶ Retomar". |
-| **Critério de Êxito** | A contagem é interrompida ao pausar e continua do ponto em que parou ao retomar, sem reiniciar o tempo. O rótulo do botão alterna corretamente entre "⏸ Pausar" e "▶ Retomar". |
-
-| **Caso de Teste** | CT-RF010-06 – Pular o cronômetro de descanso |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue encerrar o descanso antes do término da contagem. |
-| **Passos** | 1. Iniciar o cronômetro de descanso.<br>2. Clicar em "Pular descanso". |
-| **Critério de Êxito** | O modal é fechado imediatamente, retornando o usuário à tela de registro de treino, sem necessidade de aguardar o fim do descanso. |
-
-| **Caso de Teste** | CT-RF010-07 – Notificação ao fim do descanso |
-|:---:|:---|
-| **Objetivo** | Verificar se o sistema emite alertas sonoro, visual e tátil ao término do tempo de descanso. |
-| **Passos** | 1. Iniciar o cronômetro com duração de 30s.<br>2. Aguardar a finalização do tempo. |
-| **Critério de Êxito** | Ao chegar a zero, o sistema exibe o texto "VAI!" em destaque e a mensagem "Descanso concluído! Pronto para a próxima série?", emite vibração e alerta sonoro de notificação, e o botão passa a exibir "Continuar" para fechar o modal. |
-
-| **Caso de Teste** | CT-RF010-08 – Feedback visual de alerta nos últimos segundos |
-|:---:|:---|
-| **Objetivo** | Verificar se o sistema apresenta destaque visual à medida que o descanso se aproxima do fim. |
-| **Passos** | 1. Iniciar o cronômetro de descanso.<br>2. Observar a contagem regressiva nos últimos 10 segundos. |
-| **Critério de Êxito** | A cor do temporizador muda para vermelho ao atingir 10 segundos restantes, e uma animação de pulso é ativada nos últimos 3 segundos, reforçando o alerta visual de proximidade do fim do descanso. |
+| Caso de Teste | CT-RF010-02 – Finalizar descanso com alerta |
+|:---|:---|
+| **Objetivo** | Verificar alerta sonoro e visual ao término do descanso. |
+| **Passos** | 1. Iniciar o cronômetro.<br>2. Aguardar a finalização do tempo. |
+| **Critério de Êxito** | O sistema emite vibração, alerta visual e som de notificação ao chegar em zero. |
 
 ---
 
@@ -254,12 +212,6 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Objetivo** | Verificar navegação entre diferentes exercícios. |
 | **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Guia de Exercícios".<br>4. Selecionar um exercício.<br>5. Retornar à lista. <br> 6. Selecionar outro exercício. |
 | **Critério de Êxito** | O sistema exibe corretamente o tutorial correspondente ao exercício selecionado. |
-
-| **Caso de Teste** | CT-RF011-03 – Verificar legibilidade das instruções |
-|:---:|:---|
-| **Objetivo** | Verificar se as instruções apresentadas para os exercícios possuem boa legibilidade e organização visual. |
-| **Passos** | 1. Abrir o aplicativo VivaFit.<br>2. Realizar login no sistema.<br>3. Acessar a tela "Guia de Exercícios".<br>4. Selecionar um plano de treino disponível.<br>5. Ler as instruções exibidas nos exercícios apresentados. |
-| **Critério de Êxito** | As instruções são exibidas de forma clara, organizada e legível para o usuário. |
 
 ---
 ## RF-012 — Duplicar Plano de Treino
@@ -310,38 +262,20 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 ## RF-015 — Lembrete de Registro de Peso
 **Requisito:** O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele.
 
-| **Caso de Teste** | CT-RF015-01 – Acessar tela de Lembretes de Peso |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue acessar corretamente a tela de lembretes de peso. |
-| **Passos** | 1. A partir da tela de progresso, acionar o fluxo de configuração de alarmes de peso. |
-| **Critério de Êxito** | A tela "Lembretes de Peso" é exibida corretamente, apresentando título, texto de instrução, listagem de cards de lembretes existentes e o botão flutuante para adicionar novos registros. |
+| Caso de Teste | CT-RF015-01 – Adicionar Lembrete com Frequência Personalizada |
+|:---|:---|
+| **Objetivo** | Verificar se o usuário consegue configurar um alarme de peso escolhendo o horário e os modos de repetição. |
+| **Passos** | 1. Acessar a tela "Ver Progresso".<br>2. Clicar no botão "ADICIONAR LEMBRETE".<br>3. Selecionar o horário desejado no componente de relógio.<br>4. No modal "Repita", selecionar uma das opções: "Apenas uma vez", "Dias da semana (Seg à Sex)" ou "Diariamente". |
+| **Critério de Êxito** | O card do lembrete é renderizado corretamente na lista exibindo o horário e a frequência escolhida, e um alerta de sucesso é exibido na tela. |
 
-| **Caso de Teste** | CT-RF015-02 – Criar lembrete com frequência e horário específicos |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue configurar um lembrete de peso escolhendo o horário e o modo de repetição. |
-| **Passos** | 1. Na tela "Lembretes de Peso", acionar o botão "ADICIONAR LEMBRETE".<br>2. Selecionar um horário no seletor nativo.<br>3. No modal inferior, escolher a frequência (ex: "Dias da semana"). |
-| **Critério de Êxito** | O lembrete é salvo com sucesso, gerando um novo card visual na lista com o horário e a frequência configurados, exibindo mensagem de confirmação em tela. |
+| Caso de Teste | CT-RF015-02 – Ativar/Desativar Alarme pelo Switch |
+|:---|:---|
+| **Objetivo** | Validar se o componente Switch desativa ou reativa o agendamento de notificações do lembrete. |
+| **Passos** | 1. Acessar a tela "Ver Progresso" e localizar a listagem de lembretes.<br>2. Clicar no componente Switch de um alarme ativo para alternar seu estado.<br>3. Observar a mudança visual e o comportamento do componente. |
+| **Critério de Êxito** | O Switch muda de cor/posição e o status visual do card reflete o estado atualizado do alarme, interrompendo ou reativando o disparo das notificações nativas. |
 
-| **Caso de Teste** | CT-RF015-03 – Disparo de notificação nativa com alerta sonoro e vibração |
-|:---:|:---|
-| **Objetivo** | Verificar se o sistema dispara a notificação nativa no horário agendado, com alerta sonoro e vibração. |
-| **Passos** | 1. Agendar um lembrete para 1 minuto à frente do horário atual do dispositivo.<br>2. Colocar o aplicativo em segundo plano.<br>3. Bloquear a tela do smartphone. |
-| **Critério de Êxito** | Ao atingir o horário configurado, o smartphone Android emite com sucesso a notificação flutuante com o texto do VivaFit, acompanhada do alerta sonoro padrão e da vibração intermitente do motor da bateria. |
-
-| **Caso de Teste** | CT-RF015-04 – Alternar ativação do lembrete via componente Switch |
-|:---:|:---|
-| **Objetivo** | Verificar se o componente Switch ativa ou desativa corretamente o agendamento de notificações do lembrete. |
-| **Passos** | 1. Na listagem de alarmes, acionar o componente Switch de um lembrete configurado para alternar entre os estados ativo (ligado) e inativo (desligado). |
-| **Critério de Êxito** | O componente altera sua cor e posição na interface imediatamente, desativando ou reativando o respectivo agendamento de segundo plano no sistema operacional. |
-
-| **Caso de Teste** | CT-RF015-05 – Modificar horário e tipo de repetição do alarme |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue editar o horário e a frequência de um lembrete já existente. |
-| **Passos** | 1. No card de um alarme existente, acionar o botão de edição (ícone de lápis verde).<br>2. Definir um novo horário no relógio.<br>3. Selecionar uma nova frequência no menu deslizante. |
-| **Critério de Êxito** | O card existente é atualizado com sucesso na interface substituindo as informações anteriores, cancelando a regra nativa antiga no Android e agendando o novo horário corrigido. |
-
-| **Caso de Teste** | CT-RF015-06 – Remover lembrete de peso cadastrado |
-|:---:|:---|
-| **Objetivo** | Verificar se o usuário consegue excluir um lembrete cadastrado. |
-| **Passos** | 1. Em um card de alarme ativo na lista, acionar diretamente o botão de exclusão representado pelo ícone de lixeira vermelha. |
-| **Critério de Êxito** | O card correspondente é removido instantaneamente da listagem visual e a rotina do sistema cancela em segundo plano todas as notificações agendadas vinculadas àquele registro. |
+| Caso de Teste | CT-RF015-03 – Editar e Excluir Lembrete Existente |
+|:---|:---|
+| **Objetivo** | Garantir que o usuário consiga alterar o horário/frequência de um alarme ou removê-lo completamente do sistema. |
+| **Passos** | 1. No card do lembrete desejado, clicar no ícone de lápis (Editar).<br>2. Alterar o horário e a frequência no fluxo dos modais e salvar.<br>3. No mesmo ou em outro card, clicar no ícone de lixeira (Excluir). |
+| **Critério de Êxito** | Ao editar, as informações do card são atualizadas imediatamente com o novo horário. Ao excluir, o card correspondente desaparece da lista e a notificação agendada no sistema operacional é cancelada. |

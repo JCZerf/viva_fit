@@ -16,11 +16,7 @@ import { useAuth } from "../../context/AuthContext";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import * as Notifications from "expo-notifications";
 import { SchedulableTriggerInputTypes } from "expo-notifications";
-
-// IMPORTAÇÃO PARA PERSISTÊNCIA DE DADOS LOCAL OFFLINE
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-// IMPORTAÇÃO DA BARRA DE NAVEGAÇÃO FLUTUANTE DO GRUPO
 import { DevNavBar } from "../../components";
 
 type RepeatType = "Apenas uma vez" | "Dias da semana" | "Diariamente";
@@ -54,9 +50,13 @@ export default function ReminderManagementScreen() {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
 
-  // CARREGA OS LEMBRETES SALVOS LOGO NA INICIALIZAÇÃO DA TELA
   useEffect(() => {
-    const loadReminders = async () => {
+    const init = async () => {
+      const { status } = await Notifications.requestPermissionsAsync();
+      if (status !== "granted") {
+        console.warn("Permissão de notificação negada.");
+      }
+
       try {
         const jsonValue = await AsyncStorage.getItem("@vivafit_reminders");
         if (jsonValue != null) {
@@ -66,7 +66,7 @@ export default function ReminderManagementScreen() {
         console.error("Erro ao ler dados do AsyncStorage:", error);
       }
     };
-    loadReminders();
+    init();
   }, []);
 
   const scheduleNotificationGroup = async (
@@ -89,15 +89,16 @@ export default function ReminderManagementScreen() {
 
     try {
       if (codeType === "Apenas uma vez") {
+        const triggerDate = new Date();
+        triggerDate.setHours(hours, minutes, 0, 0);
+        if (triggerDate <= new Date()) {
+          triggerDate.setDate(triggerDate.getDate() + 1);
+        }
         const id = await Notifications.scheduleNotificationAsync({
           content,
-
-          // CORRIGIDO: Agora passamos o tipo explicitamente para o formato moderno do Expo
           trigger: {
-            type: SchedulableTriggerInputTypes.CALENDAR,
-            hour: hours,
-            minute: minutes,
-            repeats: false,
+            type: SchedulableTriggerInputTypes.DATE,
+            date: triggerDate,
           },
         });
         ids.push(id);

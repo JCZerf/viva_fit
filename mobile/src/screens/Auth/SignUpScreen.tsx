@@ -146,7 +146,12 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
         especialidade: role === "PROFESSOR" ? especialidade : null,
         documentoFotoUrl: role === "PROFESSOR" ? documentoFotoUrl : null,
       });
-      // Aluno: navegacao automatica pelo RootNavigator
+      // Aluno: cadastro concluído — exibe feedback e redireciona para login
+      showModal(
+        "Cadastro realizado!",
+        "Sua conta foi criada com sucesso. Faca login para continuar.",
+        true
+      );
     } catch (error) {
       const isPendingApproval =
         error instanceof PendingApprovalError ||

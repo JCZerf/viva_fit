@@ -12,7 +12,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Foi acessada a tela de cadastro e os campos obrigatórios foram deixados em branco. Em seguida foi acionado o botão "Cadastrar".|
 | Resultado obtido | O cadastro foi realizado com sucesso e o usuário foi direcionado para a tela principal da aplicação. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF001-01" src="img/CT-RF001-01.jpeg" />  | 
+| Registro de evidência | ![CT-RF001-01](img/CT-RF001-01.jpeg)  |
 
 | **Caso de Teste** | CT-RF001-02 - Validar campos obrigatórios no cadastro |
 |:---:|:---|
@@ -20,7 +20,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O aplicativo VivaFit foi iniciado. Na tela inicial foi selecionada a opção "Criar conta". Foram preenchidos os campos de e-mail, senha e confirmação de senha, e em seguida foi acionado o botão "Cadastrar". |
 | Resultado obtido | O sistema exibiu mensagens de validação solicitando o preenchimento dos campos obrigatórios antes da conclusão do cadastro.. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF001-02" src="img/CT-RF001-02.jpeg" />  | 
+| Registro de evidência | ![CT-RF001-02](img/CT-RF001-02.jpeg)  |
 
 ---
 
@@ -32,7 +32,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
 | Resultado obtido | | Procedimento executado | O aplicativo foi iniciado e foram informados e-mail e senha válidos. Em seguida foi acionado o botão "Entrar". |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF002-01" src="img/CT-RF002-01.jpeg" /> | 
+| Registro de evidência | ![CT-RF002-01](img/CT-RF002-01.jpeg)  |
 
 | **Caso de Teste** | CT-RF002-02 - Realizar logout |
 |:---:|:---|
@@ -40,7 +40,7 @@ Este documento registra os testes realizados nas funcionalidades implementadas e
 | Procedimento executado | Com o usuário autenticado, foi acessado o card "Minha Conta" e selecionada a opção "Sair". |
 | Resultado obtido | A sessão foi encerrada e o sistema retornou para a tela de login.|
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF002-02" src="img/CT-RF002-02.jpeg" /> | 
+| Registro de evidência | ![CT-RF002-02](img/CT-RF002-02.jpeg)|
 
 ___
 
@@ -52,7 +52,7 @@ ___
 | Procedimento executado | O aplicativo foi iniciado no emulador Android. A partir da tela inicial, foi utilizada a navegação inferior para acessar a opção **Plano**. |
 | Resultado obtido | A tela **Plano de Treino** foi exibida corretamente, apresentando título, resumo do plano, dados do plano e lista de exercícios cadastrados. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF003-01" src="img/CT-RF003-01.jpeg" /> | 
+| Registro de evidência | ![CT-RF003-01](img/CT-RF003-01.jpeg) |
 
 | **Caso de Teste** | **CT-RF003-02 - Registrar dados gerais do plano de treino** |
 |:---:|:---|
@@ -139,7 +139,7 @@ ___
 | Procedimento executado | Após realizar login no sistema, foi acessada a tela "Histórico".|
 | Resultado obtido | O sistema exibiu corretamente os treinos realizados contendo data, exercícios executados e cargas registradas. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF006-02" src="img/CT-RF006-02.jpg" /> | 
+| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) |
 
 | **Caso de Teste** | CT-RF005-02 - Validar ordenação cronológica |
 |:---:|:---|
@@ -147,7 +147,7 @@ ___
 | Procedimento executado | Foram registrados treinos em datas distintas e posteriormente acessada a tela "Histórico". |
 | Resultado obtido | Os treinos foram exibidos em ordem cronológica, do mais recente para o mais antigo. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF006-02" src="img/CT-RF006-02.jpg" /> | 
+| Registro de evidência | ![CT-RF006-02](img/CT-RF006-02.jpg) |
 
 ---
 
@@ -159,7 +159,7 @@ ___
 | Procedimento executado | Após realizar login, foi acessada a tela "Catálogo de Exercícios".|
 | Resultado obtido | O sistema exibiu corretamente os exercícios contendo nome, grupo muscular e descrição básica. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF006-01" src="img/CT-RF006-01.jpeg" />  | 
+| Registro de evidência | ![CT-RF006-01](img/CT-RF006-01.jpeg)   |
 
 ### RF-007
 
@@ -308,25 +308,9 @@ ___
 
 https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 
----
+### Resultado dos Testes
 
-### RF-012
-
-| **Caso de Teste** | CT-RF012-01 - Duplicar plano de treino |
-|:---:|:---|
-| Requisito Associado | RF-012 - O sistema deve permitir duplicar um plano de treino existente para criar variações. |
-| Procedimento executado | Foi acessada a listagem de planos de treino. Foi selecionado um plano existente e acionada a opção "Duplicar Plano". |
-| Resultado obtido | O sistema criou uma cópia do plano selecionado, exibindo-a corretamente na listagem de planos. |
-| Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da duplicação do plano. |
-
-| **Caso de Teste** | CT-RF012-02 - Editar plano duplicado |
-|:---:|:---|
-| Requisito Associado | RF-012 - O sistema deve permitir duplicar um plano de treino existente para criar variações. |
-| Procedimento executado | Após duplicar um plano existente, a cópia gerada foi editada (alteração de exercícios e/ou dados gerais) e as alterações foram salvas. Em seguida, o plano original foi conferido. |
-| Resultado obtido | As alterações foram salvas corretamente na cópia, enquanto o plano original permaneceu inalterado, confirmando a independência entre os dois planos. |
-| Status | Aprovado |
-| Registro de evidência | Pendente de anexação: inserir link para print ou screencast confirmando que o plano original permaneceu inalterado. |
+Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente juntamente com seus respectivos tutoriais visuais e instruções textuais. Durante a navegação pela lista, foi possível visualizar diferentes exercícios sem falhas de carregamento ou exibição. Além disso, as instruções apresentaram boa legibilidade e organização visual, permitindo a compreensão adequada da execução dos exercícios.
 
 ---
 
@@ -338,7 +322,7 @@ https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 | Procedimento executado | Foi realizado login como administrador. Em seguida foi acessada a área de gerenciamento de exercícios, preenchidos os dados de um novo exercício e acionada a opção de salvar. |
 | Resultado obtido | O exercício foi cadastrado com sucesso e passou a ser exibido no catálogo. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF013-01" src="img/CT-RF013-01.jpg" />   | 
+| Registro de evidência | ![CT-RF013-01](img/CT-RF013-01.jpg)   |
 
 | **Caso de Teste** | CT-RF013-02 - Validar campos obrigatórios no cadastro de exercício |
 |:---:|:---|
@@ -346,7 +330,7 @@ https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 | Procedimento executado | Foi acessada a área de gerenciamento de exercícios e os campos obrigatórios foram deixados em branco antes de tentar salvar o cadastro. |
 | Resultado obtido | O sistema impediu o cadastro e apresentou mensagens de validação para os campos obrigatórios. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF013-02" src="img/CT-RF013-02.jpeg" />   | 
+| Registro de evidência | ![CT-RF013-02](img/CT-RF013-02.jpeg)   |
 
 ___
 
@@ -357,7 +341,7 @@ ___
 | Procedimento executado | Foi realizado login com perfil de administrador e acessada a tela "Relatórios". |
 | Resultado obtido | O sistema exibiu corretamente as informações consolidadas contendo o total de usuários cadastrados e o total de treinos registrados. |
 | Status | Aprovado |
-| Registro de evidência | <img width="300" height="666" alt="CT-RF014-01" src="img/CT-RF014-01.jpeg" />  | 
+| Registro de evidência | ![CT-RF014-01](img/CT-RF014-01.jpeg)  |
 
 ---
 

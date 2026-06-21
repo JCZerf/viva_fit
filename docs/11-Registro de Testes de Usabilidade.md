@@ -253,36 +253,6 @@ O usuário deve acessar o fluxo de lembretes na tela de progresso, cadastrar um 
 | Cenário 17 - Visualizar Relatório Gerencial (RF-014)                  | 100%            | 14,6              | 2,6                     | 0,0            | 0%               |
 | Cenário 18 - Configurar e Receber Alarme Customizado de Peso (RF-015) | 100%            | 21,2              | 3,6                     | 0,2            | 0%               |
 
-## Nível de Satisfação (Escala de 1 a 5)
-
-Ao final da sessão de testes, cada participante atribuiu uma nota de 1 a 5 para a experiência geral de uso do aplicativo, considerando facilidade de navegação, clareza das informações e satisfação com o fluxo das tarefas realizadas.
-
-| Cenário | Usuário 1 | Usuário 2 | Usuário 3 | Usuário 4 | Usuário 5 | Média |
-|---|---|---|---|---|---|---|
-| Cenário 1 - Realizar Cadastro na Aplicação (RF-001) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 2 - Realizar Login e Logout (RF-002) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 3 - Visualizar Plano de Treino (RF-003) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 4 - Editar Dados do Plano de Treino (RF-003) | 4 | 5 | 3 | 5 | 4 | 4,2 |
-| Cenário 5 - Adicionar Exercício ao Plano (RF-003) | 4 | 5 | 3 | 5 | 4 | 4,2 |
-| Cenário 6 - Registrar Série Durante o Treino (RF-004) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 7 - Utilizar Botões Rápidos de Ajuste (RF-004) | 4 | 5 | 3 | 5 | 5 | 4,4 |
-| Cenário 8 - Consultar Histórico de Treinos (RF-005) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 9 - Consultar Catálogo de Exercícios (RF-006) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 10 - Visualizar Gráfico de Evolução de Carga (RF-007) | 5 | 5 | 4 | 4 | 5 | 4,6 |
-| Cenário 11 - Registrar e Consultar Histórico de Peso (RF-008) | 5 | 5 | 5 | 4 | — | 4,75 |
-| Cenário 12 - Substituir Exercício Durante o Treino (RF-009) | 4 | 5 | 3 | 5 | 5 | 4,4 |
-| Cenário 13 - Utilizar Cronômetro de Descanso (RF-010) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 14 - Visualizar Tutorial de Exercício (RF-011)* | 5 | 5 | 3 | 5 | 5 | 4,5 |
-| Cenário 15 - Duplicar Plano de Treino (RF-012) | 4 | 5 | 4 | 5 | 5 | 4,6 |
-| Cenário 16 - Adicionar Exercício ao Catálogo (RF-013) | 4 | 5 | 4 | 5 | 5 | 4,6 |
-| Cenário 17 - Visualizar Relatório Gerencial (RF-014) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-| Cenário 18 - Configurar e Receber Alarme Customizado de Peso (RF-015) | 5 | 5 | 4 | 5 | 5 | 4,8 |
-
-> *Observação: no Cenário 14 participaram 6 usuários. O Usuário 6 atribuiu nota 5, resultando em uma média recalculada de 4,67 considerando os 6 participantes.*
-
-**Satisfação média geral do aplicativo: 4,6 / 5**
-
-As notas mais baixas concentraram-se nos cenários relacionados a preenchimento de campos de texto (Cenário 4 e 5) e à substituição de exercícios (Cenário 12), refletindo o mesmo padrão de dificuldade já identificado pelo Usuário 3 nos relatos qualitativos. Os cenários de consulta (histórico, catálogo, relatórios) e os fluxos de ação rápida (registro de série, cronômetro) obtiveram as notas mais altas, indicando boa aceitação geral da interface.
 
 ## Relatório dos testes de usabilidade
 
