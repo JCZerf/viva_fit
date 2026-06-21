@@ -26,6 +26,7 @@ import { borderRadius, spacing, typography } from "../../config/styles";
 import { AppTheme } from "../../config/colors";
 
 import { useAuth } from "../../context/AuthContext";
+import { UserRole } from "../../integrations/firebase/firebaseUserProfile";
 import { useTheme } from "../../context/ThemeContext";
 
 interface EditProfileScreenProps {
@@ -59,9 +60,9 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
   const [dataNascimento, setDataNascimento] = useState("");
   const [email, setEmail] = useState("");
   const [novaSenha, setNovaSenha] = useState("");
-  const [perfil, setPerfil] = useState<"COMUM" | "ADMIN">("COMUM");
+  const [perfil, setPerfil] = useState<UserRole>("ALUNO");
   const [pesoAtual, setPesoAtual] = useState("");
-  const [cargo, setCargo] = useState("");
+  const [especialidade, setEspecialidade] = useState("");
 
   const showAttentionModal = (message: string) => {
     setModalMessage(message);
@@ -76,9 +77,9 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
     setNome(user.nome);
     setDataNascimento(user.dataNascimento || "");
     setEmail(user.email);
-    setPerfil(user.perfil);
+    setPerfil(user.role);
     setPesoAtual(user.pesoAtual !== null ? String(user.pesoAtual) : "");
-    setCargo(user.cargo || "");
+    setEspecialidade(user.especialidade || "");
     setNovaSenha("");
   }, [user]);
 
@@ -88,13 +89,13 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
       return;
     }
 
-    if (perfil === "COMUM" && !pesoAtual) {
+    if (perfil === "ALUNO" && !pesoAtual) {
       showAttentionModal("Informe o peso atual.");
       return;
     }
 
-    if (perfil === "ADMIN" && !cargo) {
-      showAttentionModal("Informe o cargo.");
+    if (perfil === "PROFESSOR" && !especialidade) {
+      showAttentionModal("Informe a especialidade.");
       return;
     }
 
@@ -103,9 +104,9 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
         nome,
         email,
         dataNascimento,
-        perfil,
-        pesoAtual: perfil === "COMUM" ? Number(pesoAtual) : null,
-        cargo: perfil === "ADMIN" ? cargo : null,
+        role: perfil,
+        pesoAtual: perfil === "ALUNO" ? Number(pesoAtual) : null,
+        especialidade: perfil === "PROFESSOR" ? especialidade : null,
         novaSenha: novaSenha || undefined,
       });
 
@@ -181,7 +182,7 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
               />
             </View>
 
-            {perfil === "COMUM" && (
+            {perfil === "ALUNO" && (
               <View style={styles.inputContainer}>
                 <Text style={styles.label}>Peso atual</Text>
 
@@ -196,15 +197,15 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
               </View>
             )}
 
-            {perfil === "ADMIN" && (
+            {perfil === "PROFESSOR" && (
               <View style={styles.inputContainer}>
-                <Text style={styles.label}>Cargo</Text>
+                <Text style={styles.label}>Especialidade</Text>
 
                 <TextInput
                   style={styles.input}
-                  value={cargo}
-                  onChangeText={setCargo}
-                  placeholder="Digite seu cargo"
+                  value={especialidade}
+                  onChangeText={setEspecialidade}
+                  placeholder="Ex: Musculação, Funcional..."
                   placeholderTextColor={theme.placeholder}
                 />
               </View>

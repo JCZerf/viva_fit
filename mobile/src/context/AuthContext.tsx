@@ -3,6 +3,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -199,6 +200,9 @@ export function AuthProvider({
   const [user, setUser] =
     useState<User | null>(null);
 
+  // Impede que onAuthStateChanged restaure sessão durante o fluxo de cadastro
+  const isSigningUp = useRef(false);
+
   const [
     isInitializing,
     setIsInitializing,
@@ -296,8 +300,10 @@ export function AuthProvider({
   async function signUp(
     payload: SignUpPayload
   ) {
+    isSigningUp.current = true;
     const auth = getFirebaseAuth();
 
+    try {
     const credential =
       await createUserWithEmailAndPassword(
         auth,
@@ -361,13 +367,19 @@ export function AuthProvider({
     if (payload.role === 'PROFESSOR') {
       // Professor nao entra no app imediatamente — aguarda aprovacao
       await firebaseSignOut(auth);
+      isSigningUp.current = false;
       throw new PendingApprovalError(
         'Cadastro realizado! Seu acesso sera liberado apos a aprovacao da nossa equipe.'
       );
     }
 
-    setShouldShowWelcomeModal(true);
-    setUser(toSessionUser(remoteProfile));
+    // Aluno cadastrado com sucesso — faz logout para forçar login manual
+    await firebaseSignOut(auth);
+    isSigningUp.current = false;
+    } catch (error) {
+      isSigningUp.current = false;
+      throw error;
+    }
   }
 
   async function updateProfile(
@@ -405,19 +417,23 @@ export function AuthProvider({
         currentUser.uid
       );
 
-    const remoteProfile =
-      buildRemoteProfile(
-        currentUser.uid,
-        {
-          nome: payload.nome,
-          email,
-          role: payload.role,
-          dataNascimento: payload.dataNascimento,
-          pesoAtual: payload.pesoAtual,
-          especialidade: payload.especialidade,
-        },
-        existingProfile?.createdAt
-      );
+    if (!existingProfile) {
+      throw new Error('Perfil não encontrado.');
+    }
+
+    // Preserva campos sensíveis (role, status, approvedBy, approvedAt) para não
+    // disparar a regra do Firestore que bloqueia alterações nesses campos.
+    const now = new Date().toISOString();
+    const remoteProfile: FirebaseUserProfile = {
+      ...existingProfile,
+      nome: payload.nome,
+      email,
+      dataNascimento: payload.dataNascimento ?? null,
+      pesoAtual: existingProfile.role === 'ALUNO' ? (payload.pesoAtual ?? null) : null,
+      especialidade:
+        existingProfile.role === 'PROFESSOR' ? (payload.especialidade ?? null) : null,
+      updatedAt: now,
+    };
 
     await saveFirebaseUserProfile(remoteProfile);
     setUser(toSessionUser(remoteProfile));
@@ -485,6 +501,9 @@ export function AuthProvider({
             if (!firebaseUser) {
               setUser(null);
             } else {
+              // Ignora eventos disparados durante o cadastro
+              if (isSigningUp.current) return;
+
               const remoteProfile =
                 await getFirebaseUserProfile(firebaseUser.uid);
 
