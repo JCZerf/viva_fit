@@ -312,6 +312,23 @@ https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 
 Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente juntamente com seus respectivos tutoriais visuais e instruções textuais. Durante a navegação pela lista, foi possível visualizar diferentes exercícios sem falhas de carregamento ou exibição. Além disso, as instruções apresentaram boa legibilidade e organização visual, permitindo a compreensão adequada da execução dos exercícios.
 
+## RF-012 — Duplicar Plano de Treino
+
+| **Caso de Teste** | CT-RF012-01 - Duplicar plano existente |
+|:---:|:---|
+| **Requisito Associado** | RF-012 — O sistema deve permitir duplicar um plano de treino existente para criar variações. |
+| **Objetivo do Teste** | Verificar se um plano de treino pode ser duplicado corretamente. |
+| **Passos** | 1. Realizar login como administrador.<br>2. Acessar a tela de planos de treino.<br>3. Selecionar um plano existente.<br>4. Acionar a opção de duplicação. |
+| **Critério de Êxito** | Um novo plano é criado com os mesmos dados do plano original. |
+
+### Registro de Evidência (RF-012)
+
+*Inserir GIF ou captura de tela da duplicação do plano.*
+
+### Resultado dos Testes
+
+A funcionalidade de duplicação de planos foi validada com sucesso. O sistema criou corretamente uma cópia do plano selecionado, preservando suas informações e permitindo a criação de variações de treino.
+
 ---
 
 ### RF-013
