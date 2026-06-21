@@ -190,17 +190,53 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 ## RF-010 — Cronômetro de Descanso
 **Requisito:** O sistema deve incluir cronômetro de descanso entre séries com notificação sonora.
 
-| Caso de Teste | CT-RF010-01 – Iniciar cronômetro de descanso |
-|:---|:---|
-| **Objetivo** | Verificar funcionamento do cronômetro de descanso. |
-| **Passos** | 1. Selecionar a duração do descanso.<br>2. Clicar em "Iniciar descanso". |
-| **Critério de Êxito** | O cronômetro inicia corretamente com contagem regressiva visível. |
+| **Caso de Teste** | CT-RF010-01 – Visualizar seção de cronômetro de descanso na tela de registro |
+|:---:|:---|
+| **Objetivo** | Verificar se a seção de descanso entre séries é exibida corretamente na tela de registro de treino. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Localizar a seção "Descanso entre séries". |
+| **Critério de Êxito** | A seção é exibida logo abaixo do botão "Registrar Série", apresentando as opções de duração (30s, 1min, 1,5min, 2min) e o botão "Iniciar descanso". |
 
-| Caso de Teste | CT-RF010-02 – Finalizar descanso com alerta |
-|:---|:---|
-| **Objetivo** | Verificar alerta sonoro e visual ao término do descanso. |
-| **Passos** | 1. Iniciar o cronômetro.<br>2. Aguardar a finalização do tempo. |
-| **Critério de Êxito** | O sistema emite vibração, alerta visual e som de notificação ao chegar em zero. |
+| **Caso de Teste** | CT-RF010-02 – Selecionar duração do descanso |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue selecionar a duração desejada para o descanso. |
+| **Passos** | 1. Acessar a tela "Treino em Execução".<br>2. Tocar alternadamente nos botões de duração: 30s, 1min, 1,5min e 2min. |
+| **Critério de Êxito** | O botão selecionado é destacado visualmente, e apenas uma opção de duração permanece ativa por vez. |
+
+| **Caso de Teste** | CT-RF010-03 – Iniciar cronômetro de descanso manualmente |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue iniciar o cronômetro manualmente após selecionar uma duração. |
+| **Passos** | 1. Acessar a tela "Treino em Execução".<br>2. Selecionar uma duração de descanso.<br>3. Clicar em "Iniciar descanso". |
+| **Critério de Êxito** | É exibido um modal de descanso com contagem regressiva a partir da duração selecionada, barra de progresso e botões "Pausar" e "Pular descanso". |
+
+| **Caso de Teste** | CT-RF010-04 – Iniciar cronômetro automaticamente ao registrar série |
+|:---:|:---|
+| **Objetivo** | Verificar se o cronômetro de descanso é iniciado automaticamente após o registro de uma série. |
+| **Passos** | 1. Acessar a tela "Treino em Execução".<br>2. Selecionar exercício e preencher carga e repetições.<br>3. Clicar em "Registrar Série". |
+| **Critério de Êxito** | O modal de descanso é aberto automaticamente com a contagem regressiva, conforme a duração previamente selecionada, sem necessidade de ação adicional do usuário. |
+
+| **Caso de Teste** | CT-RF010-05 – Pausar e retomar o cronômetro de descanso |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue pausar e retomar a contagem do cronômetro de descanso. |
+| **Passos** | 1. Iniciar o cronômetro de descanso.<br>2. Clicar em "⏸ Pausar".<br>3. Aguardar alguns segundos.<br>4. Clicar em "▶ Retomar". |
+| **Critério de Êxito** | A contagem é interrompida ao pausar e continua do ponto em que parou ao retomar, sem reiniciar o tempo. O rótulo do botão alterna corretamente entre "⏸ Pausar" e "▶ Retomar". |
+
+| **Caso de Teste** | CT-RF010-06 – Pular o cronômetro de descanso |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue encerrar o descanso antes do término da contagem. |
+| **Passos** | 1. Iniciar o cronômetro de descanso.<br>2. Clicar em "Pular descanso". |
+| **Critério de Êxito** | O modal é fechado imediatamente, retornando o usuário à tela de registro de treino, sem necessidade de aguardar o fim do descanso. |
+
+| **Caso de Teste** | CT-RF010-07 – Notificação ao fim do descanso |
+|:---:|:---|
+| **Objetivo** | Verificar se o sistema emite alertas sonoro, visual e tátil ao término do tempo de descanso. |
+| **Passos** | 1. Iniciar o cronômetro com duração de 30s.<br>2. Aguardar a finalização do tempo. |
+| **Critério de Êxito** | Ao chegar a zero, o sistema exibe o texto "VAI!" em destaque e a mensagem "Descanso concluído! Pronto para a próxima série?", emite vibração e alerta sonoro de notificação, e o botão passa a exibir "Continuar" para fechar o modal. |
+
+| **Caso de Teste** | CT-RF010-08 – Feedback visual de alerta nos últimos segundos |
+|:---:|:---|
+| **Objetivo** | Verificar se o sistema apresenta destaque visual à medida que o descanso se aproxima do fim. |
+| **Passos** | 1. Iniciar o cronômetro de descanso.<br>2. Observar a contagem regressiva nos últimos 10 segundos. |
+| **Critério de Êxito** | A cor do temporizador muda para vermelho ao atingir 10 segundos restantes, e uma animação de pulso é ativada nos últimos 3 segundos, reforçando o alerta visual de proximidade do fim do descanso. |
 
 ---
 
