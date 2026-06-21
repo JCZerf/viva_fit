@@ -304,20 +304,38 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 ## RF-015 — Lembrete de Registro de Peso
 **Requisito:** O sistema deve permitir que o usuário/aluno adicione um lembrete para o registro do seu peso corporal nos dias e horários desejados por ele.
 
-| Caso de Teste | CT-RF015-01 – Adicionar Lembrete com Frequência Personalizada |
-|:---|:---|
-| **Objetivo** | Verificar se o usuário consegue configurar um alarme de peso escolhendo o horário e os modos de repetição. |
-| **Passos** | 1. Acessar a tela "Ver Progresso".<br>2. Clicar no botão "ADICIONAR LEMBRETE".<br>3. Selecionar o horário desejado no componente de relógio.<br>4. No modal "Repita", selecionar uma das opções: "Apenas uma vez", "Dias da semana (Seg à Sex)" ou "Diariamente". |
-| **Critério de Êxito** | O card do lembrete é renderizado corretamente na lista exibindo o horário e a frequência escolhida, e um alerta de sucesso é exibido na tela. |
+| **Caso de Teste** | CT-RF015-01 – Acessar tela de Lembretes de Peso |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue acessar corretamente a tela de lembretes de peso. |
+| **Passos** | 1. A partir da tela de progresso, acionar o fluxo de configuração de alarmes de peso. |
+| **Critério de Êxito** | A tela "Lembretes de Peso" é exibida corretamente, apresentando título, texto de instrução, listagem de cards de lembretes existentes e o botão flutuante para adicionar novos registros. |
 
-| Caso de Teste | CT-RF015-02 – Ativar/Desativar Alarme pelo Switch |
-|:---|:---|
-| **Objetivo** | Validar se o componente Switch desativa ou reativa o agendamento de notificações do lembrete. |
-| **Passos** | 1. Acessar a tela "Ver Progresso" e localizar a listagem de lembretes.<br>2. Clicar no componente Switch de um alarme ativo para alternar seu estado.<br>3. Observar a mudança visual e o comportamento do componente. |
-| **Critério de Êxito** | O Switch muda de cor/posição e o status visual do card reflete o estado atualizado do alarme, interrompendo ou reativando o disparo das notificações nativas. |
+| **Caso de Teste** | CT-RF015-02 – Criar lembrete com frequência e horário específicos |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue configurar um lembrete de peso escolhendo o horário e o modo de repetição. |
+| **Passos** | 1. Na tela "Lembretes de Peso", acionar o botão "ADICIONAR LEMBRETE".<br>2. Selecionar um horário no seletor nativo.<br>3. No modal inferior, escolher a frequência (ex: "Dias da semana"). |
+| **Critério de Êxito** | O lembrete é salvo com sucesso, gerando um novo card visual na lista com o horário e a frequência configurados, exibindo mensagem de confirmação em tela. |
 
-| Caso de Teste | CT-RF015-03 – Editar e Excluir Lembrete Existente |
-|:---|:---|
-| **Objetivo** | Garantir que o usuário consiga alterar o horário/frequência de um alarme ou removê-lo completamente do sistema. |
-| **Passos** | 1. No card do lembrete desejado, clicar no ícone de lápis (Editar).<br>2. Alterar o horário e a frequência no fluxo dos modais e salvar.<br>3. No mesmo ou em outro card, clicar no ícone de lixeira (Excluir). |
-| **Critério de Êxito** | Ao editar, as informações do card são atualizadas imediatamente com o novo horário. Ao excluir, o card correspondente desaparece da lista e a notificação agendada no sistema operacional é cancelada. |
+| **Caso de Teste** | CT-RF015-03 – Disparo de notificação nativa com alerta sonoro e vibração |
+|:---:|:---|
+| **Objetivo** | Verificar se o sistema dispara a notificação nativa no horário agendado, com alerta sonoro e vibração. |
+| **Passos** | 1. Agendar um lembrete para 1 minuto à frente do horário atual do dispositivo.<br>2. Colocar o aplicativo em segundo plano.<br>3. Bloquear a tela do smartphone. |
+| **Critério de Êxito** | Ao atingir o horário configurado, o smartphone Android emite com sucesso a notificação flutuante com o texto do VivaFit, acompanhada do alerta sonoro padrão e da vibração intermitente do motor da bateria. |
+
+| **Caso de Teste** | CT-RF015-04 – Alternar ativação do lembrete via componente Switch |
+|:---:|:---|
+| **Objetivo** | Verificar se o componente Switch ativa ou desativa corretamente o agendamento de notificações do lembrete. |
+| **Passos** | 1. Na listagem de alarmes, acionar o componente Switch de um lembrete configurado para alternar entre os estados ativo (ligado) e inativo (desligado). |
+| **Critério de Êxito** | O componente altera sua cor e posição na interface imediatamente, desativando ou reativando o respectivo agendamento de segundo plano no sistema operacional. |
+
+| **Caso de Teste** | CT-RF015-05 – Modificar horário e tipo de repetição do alarme |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue editar o horário e a frequência de um lembrete já existente. |
+| **Passos** | 1. No card de um alarme existente, acionar o botão de edição (ícone de lápis verde).<br>2. Definir um novo horário no relógio.<br>3. Selecionar uma nova frequência no menu deslizante. |
+| **Critério de Êxito** | O card existente é atualizado com sucesso na interface substituindo as informações anteriores, cancelando a regra nativa antiga no Android e agendando o novo horário corrigido. |
+
+| **Caso de Teste** | CT-RF015-06 – Remover lembrete de peso cadastrado |
+|:---:|:---|
+| **Objetivo** | Verificar se o usuário consegue excluir um lembrete cadastrado. |
+| **Passos** | 1. Em um card de alarme ativo na lista, acionar diretamente o botão de exclusão representado pelo ícone de lixeira vermelha. |
+| **Critério de Êxito** | O card correspondente é removido instantaneamente da listagem visual e a rotina do sistema cancela em segundo plano todas as notificações agendadas vinculadas àquele registro. |
