@@ -179,6 +179,12 @@ Este documento descreve os cenários de testes utilizados para validar os requis
 | **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Substituir um exercício.<br>4. Registrar uma série. |
 | **Critério de Êxito** | A série é registrada corretamente para o novo exercício. |
 
+| **Caso de Teste** | CT-RF009-03 – Tentar registrar série sem exercício selecionado |
+|:---|:---|
+| **Objetivo** | Verificar se o sistema impede o registro de série quando nenhum exercício está selecionado. |
+| **Passos** | 1. Abrir o aplicativo.<br>2. Realizar login.<br>3. Acessar a tela "Treino em Execução".<br>4. Sem selecionar nenhum exercício, clicar em "Registrar Série". |
+| **Critério de Êxito** | O sistema exibe mensagem de alerta "Selecione um exercício do plano acima", impedindo o registro. |
+
 ---
 
 ## RF-010 — Cronômetro de Descanso
