@@ -310,6 +310,26 @@ https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 
 ---
 
+### RF-012
+
+| **Caso de Teste** | CT-RF012-01 - Duplicar plano de treino |
+|:---:|:---|
+| Requisito Associado | RF-012 - O sistema deve permitir duplicar um plano de treino existente para criar variações. |
+| Procedimento executado | Foi acessada a listagem de planos de treino. Foi selecionado um plano existente e acionada a opção "Duplicar Plano". |
+| Resultado obtido | O sistema criou uma cópia do plano selecionado, exibindo-a corretamente na listagem de planos. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast da duplicação do plano. |
+
+| **Caso de Teste** | CT-RF012-02 - Editar plano duplicado |
+|:---:|:---|
+| Requisito Associado | RF-012 - O sistema deve permitir duplicar um plano de treino existente para criar variações. |
+| Procedimento executado | Após duplicar um plano existente, a cópia gerada foi editada (alteração de exercícios e/ou dados gerais) e as alterações foram salvas. Em seguida, o plano original foi conferido. |
+| Resultado obtido | As alterações foram salvas corretamente na cópia, enquanto o plano original permaneceu inalterado, confirmando a independência entre os dois planos. |
+| Status | Aprovado |
+| Registro de evidência | Pendente de anexação: inserir link para print ou screencast confirmando que o plano original permaneceu inalterado. |
+
+---
+
 ### RF-013
 
 | **Caso de Teste** | CT-RF013-01 - Adicionar exercício ao catálogo |
