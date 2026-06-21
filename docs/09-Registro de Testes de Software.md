@@ -308,10 +308,6 @@ ___
 
 https://github.com/user-attachments/assets/96d21fea-f43d-441d-8616-9b2604e093da
 
-### Resultado dos Testes
-
-Os testes executados para o requisito RF-011 confirmaram que a funcionalidade de guia de exercícios opera conforme o esperado. Os exercícios são exibidos corretamente juntamente com seus respectivos tutoriais visuais e instruções textuais. Durante a navegação pela lista, foi possível visualizar diferentes exercícios sem falhas de carregamento ou exibição. Além disso, as instruções apresentaram boa legibilidade e organização visual, permitindo a compreensão adequada da execução dos exercícios.
-
 ---
 
 ### RF-013
