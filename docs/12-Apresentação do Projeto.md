@@ -9,9 +9,16 @@ Viva Fit é o nome da aplicação desenvolvida pelo grupo, representando a propo
 
 ## Identidade Visual
 
-A identidade visual do Viva Fit foi desenvolvida com foco em transmitir saúde, energia e qualidade de vida. A escolha das cores, elementos gráficos e tipografia busca criar uma experiência moderna, agradável e intuitiva para o usuário.
+![IDV - VivaFit](img/IDVVivaFit.jpg)
 
-Todo o design foi planejado para manter a coerência com a proposta da aplicação, fortalecendo a comunicação visual e a temática do projeto.
+A identidade visual do Viva Fit foi desenvolvida para representar os conceitos de saúde, movimento, bem-estar e qualidade de vida. O logotipo utiliza formas orgânicas e fluidas que remetem à figura humana em movimento, simbolizando energia, equilíbrio e evolução constante na busca por hábitos mais saudáveis.
+
+A paleta de cores foi cuidadosamente escolhida para transmitir sensações positivas e alinhadas à proposta da aplicação. Os tons de verde (#0BF96B, #A2FD86 e #A3FD12) representam saúde, vitalidade, crescimento e conexão com um estilo de vida saudável. O amarelo (#FFEC06) adiciona dinamismo, motivação e entusiasmo, incentivando a prática de atividades físicas e o alcance de objetivos pessoais. Já as cores preto (#000000) e branco (#FFFFFF) garantem contraste, modernidade e legibilidade, proporcionando uma experiência visual agradável e acessível.
+
+A tipografia Futura 100 foi selecionada por suas características modernas, limpas e de fácil leitura, reforçando a proposta tecnológica e inovadora da aplicação. Sua utilização contribui para uma comunicação clara e objetiva em todas as interfaces do sistema.
+
+Além disso, a aplicação foi projetada para oferecer suporte aos modos claro e escuro, permitindo que cada usuário personalize a interface de acordo com suas preferências e necessidades de acessibilidade. Essa flexibilidade proporciona maior conforto visual em diferentes ambientes de uso, além de contribuir para uma experiência mais agradável e personalizada. A combinação entre os elementos gráficos, a tipografia e a paleta de cores fortalece a identidade da marca, tornando o Viva Fit uma solução visualmente atrativa, moderna e alinhada ao seu propósito de incentivar uma vida mais ativa, saudável e equilibrada.
+
 
 ## Conjunto de Slides (Estrutura)
 
