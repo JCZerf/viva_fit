@@ -20,8 +20,11 @@ Além disso, a aplicação foi projetada para oferecer suporte aos modos claro e
 
 ## Conjunto de Slides 
 
-O grupo deve distribuir de forma coerente o conteúdo a ser apresentado, dentro do tempo determinado. Importante ressaltar a importância da descrição clara de todo o andamento do projeto, insumos gerados e requisitos atendidos.
+A apresentação foi estruturada de forma clara e objetiva, com o propósito de apresentar uma visão geral de todo o processo de desenvolvimento do projeto VivaFit. Ao longo dos slides, são apresentados o contexto do problema, os objetivos da solução, as etapas de análise e especificação, os principais artefatos produzidos, as decisões de design e desenvolvimento, bem como os resultados obtidos durante a execução do projeto.
 
-Vídeo de Apresentação do Projeto:
-Vídeo de Apresentação do App: http://bit.ly/44mDFTP
+[Viva Fit - Apresentação de Slides] ()
+
+**Vídeo de Apresentação do Projeto:**
+
+**Vídeo de Apresentação do App: http://bit.ly/44mDFTP**
 
