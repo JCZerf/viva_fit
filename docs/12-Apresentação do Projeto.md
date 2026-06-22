@@ -22,9 +22,9 @@ Além disso, a aplicação foi projetada para oferecer suporte aos modos claro e
 
 A apresentação foi estruturada de forma clara e objetiva, com o propósito de apresentar uma visão geral de todo o processo de desenvolvimento do projeto VivaFit. Ao longo dos slides, são apresentados o contexto do problema, os objetivos da solução, as etapas de análise e especificação, os principais artefatos produzidos, as decisões de design e desenvolvimento, bem como os resultados obtidos durante a execução do projeto.
 
-[Viva Fit - Apresentação de Slides](https://sgapucminasbr-my.sharepoint.com/personal/1577784_sga_pucminas_br/_layouts/15/guestaccess.aspx?share=IQBklJUL8debTrh5IiFATzITAXwpFhwF6JSY_XIfjQc1wZY&e=Pa6fu4))
+**[Viva Fit - Apresentação de Slides](https://sgapucminasbr-my.sharepoint.com/personal/1577784_sga_pucminas_br/_layouts/15/guestaccess.aspx?share=IQBklJUL8debTrh5IiFATzITAXwpFhwF6JSY_XIfjQc1wZY&e=Pa6fu4)**
 
-**Vídeo de Apresentação do Projeto:**
+**Vídeo de Apresentação do Projeto: https://sl1nk.com/da4zhyh**
 
 **Vídeo de Apresentação do App: http://bit.ly/44mDFTP**
 
